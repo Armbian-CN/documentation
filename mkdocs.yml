@@ -1,9 +1,8 @@
-
-site_name: Armbian Documentation
+site_name: Armbian 中文文档
 site_author: "Armbian team"
 site_url: https://docs.armbian.com
 site_description: Official documentation for Armbian OS and Armbian build framework
-copyright: Copyright &copy; 2013 - 2024 Armbian.com
+copyright: armbian.com.cn (Armbian 中文文档)
 repo_url: https://github.com/armbian/documentation
 edit_uri: edit/main/docs/
 repo_name: armbian/documentation
@@ -112,67 +111,67 @@ markdown_extensions:
 
 nav:
 
-  - 'ARMBIAN OS':
-        - 'Introduction': 'index.md'
+  - 'ARMBIAN 操作系统':
+        - '简介': 'index.md'
         - 'Getting Started' : 'User-Guide_Getting-Started.md'
-        - 'Advanced Usage' :
-            - 'Advanced Configuration': 'User-Guide_Advanced-Configuration.md'
-            - 'Networking' : 'User-Guide_Networking.md'
-            - 'Firstboot config': 'User-Guide_Autoconfig.md'
+        - '高级使用' :
+            - '高级配置': 'User-Guide_Advanced-Configuration.md'
+            - '网络': 'User-Guide_Networking.md'
+            - '首次启动配置': 'User-Guide_Autoconfig.md'
             #- 'Device tree overlays' : 'User-Guide_Armbian_overlays.md'
-        - 'Troubleshooting and Recovery' : 'User-Guide_Troubleshooting.md'
+        - '故障排除和恢复' : 'User-Guide_Troubleshooting.md'
         #- 'Recovery' : 'User-Guide_Recovery.md'
         - 'FAQ' : 'User-Guide_FAQ.md'
-        - 'Appendix' :
-            - 'Changelog' : 'Release_Changelog.md'
-            - 'Release Model' : 'Process_Release-Model.md'
-            - 'Unit Test Status' : '/'
-  - 'ARMBIAN CONFIG':
-        - 'Overview': 'User-Guide_Armbian-Config.md'
-        - 'System': 'User-Guide_Armbian-Config/System.md'
-        - 'Network': 'User-Guide_Armbian-Config/Network.md'
-        - 'Localisation': 'User-Guide_Armbian-Config/Localisation.md'
-  - 'ARMBIAN SOFTWARE':
-        - 'Overview': 'User-Guide_Armbian-Software.md'
+        - '附录' :
+            - '更新日志' : 'Release_Changelog.md'
+            - '发布模型' : 'Process_Release-Model.md'
+            - '单元测试状态' : '/'
+  - 'ARMBIAN 配置':
+        - '概述': 'User-Guide_Armbian-Config.md'
+        - '系统': 'User-Guide_Armbian-Config/System.md'
+        - '网络': 'User-Guide_Armbian-Config/Network.md'
+        - '本地化': 'User-Guide_Armbian-Config/Localisation.md'
+  - 'ARMBIAN 软件':
+        - '概述': 'User-Guide_Armbian-Software.md'
         - 'Armbian': 'User-Guide_Armbian-Software/Armbian.md'
-        - 'Backup': 'User-Guide_Armbian-Software/Backup.md'
-        - 'Containers': 'User-Guide_Armbian-Software/Containers.md'
-        - 'Database': 'User-Guide_Armbian-Software/Database.md'
-        - 'Development tools': 'User-Guide_Armbian-Software/DevTools.md'
-        - 'DNS blockers': 'User-Guide_Armbian-Software/DNS.md'
-        - 'Downloaders': 'User-Guide_Armbian-Software/Downloaders.md'
-        - 'Finance': 'User-Guide_Armbian-Software/Finance.md'
-        - 'Home automation': 'User-Guide_Armbian-Software/HomeAutomation.md'
-        - 'Management': 'User-Guide_Armbian-Software/Management.md'
-        - 'Media': 'User-Guide_Armbian-Software/Media.md'
-        - 'Monitoring': 'User-Guide_Armbian-Software/Monitoring.md'
-        - 'Music': 'User-Guide_Armbian-Software/Music.md'
+        - '备份': 'User-Guide_Armbian-Software/Backup.md'
+        - '容器': 'User-Guide_Armbian-Software/Containers.md'
+        - '数据库': 'User-Guide_Armbian-Software/Database.md'
+        - '开发工具': 'User-Guide_Armbian-Software/DevTools.md'
+        - 'DNS 阻塞器': 'User-Guide_Armbian-Software/DNS.md'
+        - '下载器': 'User-Guide_Armbian-Software/Downloaders.md'
+        - '财务': 'User-Guide_Armbian-Software/Finance.md'
+        - '家庭自动化': 'User-Guide_Armbian-Software/HomeAutomation.md'
+        - '管理': 'User-Guide_Armbian-Software/Management.md'
+        - '媒体': 'User-Guide_Armbian-Software/Media.md'
+        - '监控': 'User-Guide_Armbian-Software/Monitoring.md'
+        - '音乐': 'User-Guide_Armbian-Software/Music.md'
         - 'Netconfig': 'User-Guide_Armbian-Software/Netconfig.md'        
-        - 'Printing': 'User-Guide_Armbian-Software/Printing.md'
+        - '打印': 'User-Guide_Armbian-Software/Printing.md'
         - 'VPN': 'User-Guide_Armbian-Software/VPN.md'
-        - 'Web hosting': 'User-Guide_Armbian-Software/WebHosting.md'
+        - 'Web 托管': 'User-Guide_Armbian-Software/WebHosting.md'
 #        - 'Desktops': 'User-Guide_Armbian-Software/Desktops.md'
-  - 'ARMBIAN BUILD FRAMEWORK' :
-        - 'Overview' : 'Developer-Guide_Overview.md'
-        - 'Getting Started' : 'Developer-Guide_Build-Preparation.md'
-        - 'Build Commands' : 'Developer-Guide_Build-Commands.md'
-        - 'Build Switches' : 'Developer-Guide_Build-Switches.md'
-        - 'User Configurations' : 'Developer-Guide_User-Configurations.md'
-        - 'Extensions Hooks' : 'Developer-Guide_Extensions-Hooks.md'
-        - 'Building with Multipass' : 'Developer-Guide_Building-with-Multipass.md'
-        - 'Building with Docker' : 'Developer-Guide_Building-with-Docker.md'
-        - 'Extensions' : 'Developer-Guide_Extensions.md'
+  - 'ARMBIAN 构建框架' :
+        - '概述' : 'Developer-Guide_Overview.md'
+        - '开始' : 'Developer-Guide_Build-Preparation.md'
+        - '构建命令' : 'Developer-Guide_Build-Commands.md'
+        - '构建开关' : 'Developer-Guide_Build-Switches.md'
+        - '用户配置' : 'Developer-Guide_User-Configurations.md'
+        - '扩展钩子' : 'Developer-Guide_Extensions-Hooks.md'
+        - '使用 Multipass 构建' : 'Developer-Guide_Building-with-Multipass.md'
+        - '使用 Docker 构建' : 'Developer-Guide_Building-with-Docker.md'
+        - '扩展' : 'Developer-Guide_Extensions.md'
 
-  - 'ARMBIAN COMMUNITY' :
-        - 'Forums' : 'Community_Forums.md'
+  - 'ARMBIAN 社区' :
+        - '论坛' : 'Community_Forums.md'
         - 'Github' : 'Community_Github.md'
-        - 'Chat'   : 'Community_IRC.md'
+        - '聊天'   : 'Community_IRC.md'
 
-  - 'CONTRIBUTE' :
-        - 'Contribute' : 'Process_Contribute.md'
-        - 'Armbian config': 'Contribute/Armbian-config.md'
-        - 'Wifi performance tests': 'WifiPerformance.md'
-        - 'Mirrors' : 'Mirrors.md'
-        - 'Automation' : 'Process_CI.md'
-        - 'Board Support Rules' : 'User-Guide_Board-Support-Rules.md'
+  - '贡献' :
+        - '贡献' : 'Process_Contribute.md'
+        - 'Armbian 配置': 'Contribute/Armbian-config.md'
+        - 'Wifi 性能测试': 'WifiPerformance.md'
+        - '镜像' : 'Mirrors.md'
+        - '自动化' : 'Process_CI.md'
+        - '板卡支持规则' : 'User-Guide_Board-Support-Rules.md'
 
