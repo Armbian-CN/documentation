@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Tools for printing and 3D printing
+# 用于打印和 3D 打印的工具
 
 ## OctoPrint
 
 
-OctoPrint web-based 3D printers management tool
+OctoPrint 基于 Web 的 3D 打印机管理工具
 
 
 <!--- section image START from tools/include/images/OCT001.png --->
@@ -16,7 +16,7 @@ OctoPrint web-based 3D printers management tool
 
 
 <!--- header START from tools/include/markdown/OCT001-header.md --->
-OctoPrint is an open source 3D printer controller application, which provides a web interface for the connected printers. It displays printers status and key parameters and allows user to schedule prints and remotely control the printer.
+OctoPrint 是一个开源的 3D 打印机控制器应用程序，为连接的打印机提供 Web 界面。它显示打印机状态和关键参数，并允许用户安排打印并远程控制打印机。
 <!--- header STOP from tools/include/markdown/OCT001-header.md --->
 
 __Edit:__ [footer](https://github.com/armbian/configng/edit/main/tools/include/markdown/OCT001-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/OCT001-header.md)  
@@ -31,17 +31,17 @@ armbian-config --cmd OCT001
 
 
 <!--- footer START from tools/include/markdown/OCT001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **7981**:
+    Web 界面可通过端口 **7981** 访问：
 
     - URL: `https://<your.IP>:7981`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/octoprint`
+    - 安装目录：`/armbian/octoprint`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f octoprint
@@ -50,14 +50,13 @@ armbian-config --cmd OCT001
 <!--- footer STOP from tools/include/markdown/OCT001-footer.md --->
 
 
-~~~ bash title="OctoPrint remove:"
+~~~ bash title="移除 OctoPrint:"
 armbian-config --cmd OCT002
 ~~~
 
 
-~~~ bash title="OctoPrint purge with data folder:"
+~~~ bash title="清除 OctoPrint 及数据文件夹:"
 armbian-config --cmd OCT003
 ~~~
-
 
 

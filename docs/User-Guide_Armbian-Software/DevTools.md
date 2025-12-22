@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Applications and tools for development
+# 用于开发的应用程序和工具
 
 ## Git CLI
 
 
-Install tools for cloning and managing repositories (git)
+安装用于克隆和管理仓库的工具 (git)
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/GIT001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/GIT001-header.md)  
 __Status:__ Stable  
@@ -20,8 +20,7 @@ armbian-config --cmd GIT001
 ~~~
 
 
-~~~ bash title="Remove tools for cloning and managing repositories (git):"
+~~~ bash title="移除用于克隆和管理仓库的工具 (git):"
 armbian-config --cmd GIT002
 ~~~
-
 

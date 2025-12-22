@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Media servers, organizers and editors
+# 媒体服务器、组织器和编辑器
 
 ## Emby
 
 
-Emby organizes video, music, live TV, and photos
+Emby 组织视频、音乐、直播电视和照片
 
 
 <!--- section image START from tools/include/images/EMB001.png --->
@@ -16,7 +16,7 @@ Emby organizes video, music, live TV, and photos
 
 
 <!--- header START from tools/include/markdown/EMB001-header.md --->
-Emby organizes video, music, live TV, and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. This container is packaged as a standalone emby Media Server.
+Emby 组织视频、音乐、直播电视和照片 from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. This container is packaged as a standalone emby Media Server.
 
 <!--- header STOP from tools/include/markdown/EMB001-header.md --->
 
@@ -32,19 +32,19 @@ armbian-config --cmd EMB001
 
 
 <!--- footer START from tools/include/markdown/EMB001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8091**:
+    Web 界面可通过端口 **8091**:
 
     - URL: `https://<your.IP>:8091`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/emby`
-    - Site configuration directory: `/armbian/emby/config`
-    - Data directory: `/armbian/emby/tvshows` `/armbian/emby/movies`
+    - 安装目录： `/armbian/emby`
+    - 站点配置目录： `/armbian/emby/config`
+    - 数据目录： `/armbian/emby/tvshows` `/armbian/emby/movies`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f emby
@@ -53,12 +53,12 @@ armbian-config --cmd EMB001
 <!--- footer STOP from tools/include/markdown/EMB001-footer.md --->
 
 
-~~~ bash title="Emby server remove:"
+~~~ bash title="移除 Emby server:"
 armbian-config --cmd EMB002
 ~~~
 
 
-~~~ bash title="Emby server purge with data folder:"
+~~~ bash title="清除 Emby server 及数据文件夹:"
 armbian-config --cmd EMB003
 ~~~
 
@@ -68,7 +68,7 @@ armbian-config --cmd EMB003
 ## Filebrowser
 
 
-Filebrowser provides a web-based file manager accessible via a browser
+Filebrowser 提供可通过浏览器访问的基于 Web 的文件管理器
 
 
 <!--- section image START from tools/include/images/FIL001.png --->
@@ -104,22 +104,22 @@ armbian-config --cmd FIL001
 
 
 <!--- footer START from tools/include/markdown/FIL001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8095**:
+    Web 界面可通过端口 **8095**:
 
     - URL: `http://<your.IP>:8095`
-    - Username/Password: admin / admin
+    - 用户名/密码： admin / admin
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/filebrowser`
-    - Root directory: `/armbian/filebrowser/srv`
-    - Database directory: `/armbian/filebrowser/database`
-    - Configuration file: `/armbian/filebrowser/filebrowser.json`
-    - Branding directory: `/armbian/filebrowser/branding`
+    - 安装目录： `/armbian/filebrowser`
+    - 根目录： `/armbian/filebrowser/srv`
+    - 数据库目录： `/armbian/filebrowser/database`
+    - 配置文件： `/armbian/filebrowser/filebrowser.json`
+    - 品牌目录： `/armbian/filebrowser/branding`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f filebrowser
@@ -128,12 +128,12 @@ armbian-config --cmd FIL001
 <!--- footer STOP from tools/include/markdown/FIL001-footer.md --->
 
 
-~~~ bash title="Filebrowser container remove:"
+~~~ bash title="移除 Filebrowser container:"
 armbian-config --cmd FIL002
 ~~~
 
 
-~~~ bash title="Filebrowser container purge with data folder:"
+~~~ bash title="清除 Filebrowser container 及数据文件夹:"
 armbian-config --cmd FIL003
 ~~~
 
@@ -143,7 +143,7 @@ armbian-config --cmd FIL003
 ## Hastebin
 
 
-Hastebin Paste Server
+Hastebin 粘贴服务器
 
 
 <!--- section image START from tools/include/images/HPS001.png --->
@@ -167,12 +167,12 @@ armbian-config --cmd HPS001
 ~~~
 
 
-~~~ bash title="Hastebin remove:"
+~~~ bash title="移除 Hastebin:"
 armbian-config --cmd HPS002
 ~~~
 
 
-~~~ bash title="Hastebin purge with data folder:"
+~~~ bash title="清除 Hastebin 及数据文件夹:"
 armbian-config --cmd HPS003
 ~~~
 
@@ -182,7 +182,7 @@ armbian-config --cmd HPS003
 ## Immich
 
 
-Immich - high-performance self-hosted photo and video backup solution
+Immich - 高性能自托管照片和视频备份解决方案
 
 
 <!--- section image START from tools/include/images/IMM001.png --->
@@ -220,7 +220,7 @@ armbian-config --cmd IMM001
 
 
 <!--- footer START from tools/include/markdown/IMM001-footer.md --->
-=== "Access to the service"
+=== "访问服务"
 
     Immich is accessible via HTTP on port **8077**:
 
@@ -228,19 +228,19 @@ armbian-config --cmd IMM001
 
 === "Default credentials"
 
-    - Email: *(set during initial setup)*
-    - Password: *(set during initial setup)*
+    - 邮箱：*（在初始设置时设置）*
+    - 密码：*（在初始设置时设置）*
 
-=== "Directories"
+=== "目录"
 
-    - Uploads: `/armbian/immich/photos/upload/`
-    - Thumbnails: `/armbian/immich/photos/thumbs/`
-    - Profile images: `/armbian/immich/photos/profile/`
-    - Library: `/armbian/immich/photos/library/`
-    - Encoded videos: `/armbian/immich/photos/encoded-video/`
-    - Backups: `/armbian/immich/photos/backups/`
+    - 上传： `/armbian/immich/photos/upload/`
+    - 缩略图： `/armbian/immich/photos/thumbs/`
+    - 个人资料图片： `/armbian/immich/photos/profile/`
+    - 库： `/armbian/immich/photos/library/`
+    - 编码视频： `/armbian/immich/photos/encoded-video/`
+    - 备份： `/armbian/immich/photos/backups/`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f immich
@@ -268,12 +268,12 @@ armbian-config --cmd IMM001
 <!--- footer STOP from tools/include/markdown/IMM001-footer.md --->
 
 
-~~~ bash title="Immich remove:"
+~~~ bash title="移除 Immich:"
 armbian-config --cmd IMM002
 ~~~
 
 
-~~~ bash title="Immich purge with data folder:"
+~~~ bash title="清除 Immich 及数据文件夹:"
 armbian-config --cmd IMM003
 ~~~
 
@@ -283,7 +283,7 @@ armbian-config --cmd IMM003
 ## Jellyfin
 
 
-Jellyfin Media System
+Jellyfin 媒体系统
 
 
 <!--- section image START from tools/include/images/JMS001.png --->
@@ -308,21 +308,21 @@ armbian-config --cmd JMS001
 
 
 <!--- footer START from tools/include/markdown/JMS001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8096**:
+    Web 界面可通过端口 **8096**:
 
     - URL: `http://<your.IP>:8096`
-    - Username and password are set at first login
+    用户名和密码在首次登录时设置
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/jellyfin`
-    - Site configuration directory: `/armbian/jellyfin/config`
-    - TV shows directory: `/armbian/jellyfin/tvseries`
-    - Movies directory: `/armbian/jellyfin/movies`
+    - 安装目录： `/armbian/jellyfin`
+    - 站点配置目录： `/armbian/jellyfin/config`
+    - 电视节目目录： `/armbian/jellyfin/tvseries`
+    - 电影目录： `/armbian/jellyfin/movies`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f jellyfin
@@ -331,12 +331,12 @@ armbian-config --cmd JMS001
 <!--- footer STOP from tools/include/markdown/JMS001-footer.md --->
 
 
-~~~ bash title="Jellyfin remove:"
+~~~ bash title="移除 Jellyfin:"
 armbian-config --cmd JMS002
 ~~~
 
 
-~~~ bash title="Jellyfin purge with data folder:"
+~~~ bash title="清除 Jellyfin 及数据文件夹:"
 armbian-config --cmd JMS003
 ~~~
 
@@ -346,7 +346,7 @@ armbian-config --cmd JMS003
 ## Navidrome
 
 
-Navidrome music server and streamer compatible with Subsonic/Airsonic
+Navidrome 音乐服务器和流媒体，兼容 Subsonic/Airsonic
 
 
 <!--- section image START from tools/include/images/NAV001.png --->
@@ -370,12 +370,12 @@ armbian-config --cmd NAV001
 ~~~
 
 
-~~~ bash title="Navidrome remove:"
+~~~ bash title="移除 Navidrome:"
 armbian-config --cmd NAV002
 ~~~
 
 
-~~~ bash title="Navidrome purge with data folder:"
+~~~ bash title="清除 Navidrome 及数据文件夹:"
 armbian-config --cmd NAV003
 ~~~
 
@@ -385,7 +385,7 @@ armbian-config --cmd NAV003
 ## Nextcloud
 
 
-Nextcloud content collaboration platform
+Nextcloud 内容协作平台
 
 
 <!--- section image START from tools/include/images/NCT001.png --->
@@ -410,20 +410,20 @@ armbian-config --cmd NCT001
 
 
 <!--- footer START from tools/include/markdown/NCT001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **1443**:
+    Web 界面可通过端口 **1443**:
 
     - URL: `https://<your.IP>:1443`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码： admin / generate at first web interface login
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/nextcloud`
-    - Site configuration directory: `/armbian/nextcloud/config`
-    - Data directory: `/armbian/nextcloud/data`
+    - 安装目录： `/armbian/nextcloud`
+    - 站点配置目录： `/armbian/nextcloud/config`
+    - 数据目录： `/armbian/nextcloud/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f nextcloud
@@ -432,12 +432,12 @@ armbian-config --cmd NCT001
 <!--- footer STOP from tools/include/markdown/NCT001-footer.md --->
 
 
-~~~ bash title="Nextcloud remove:"
+~~~ bash title="移除 Nextcloud:"
 armbian-config --cmd NCT002
 ~~~
 
 
-~~~ bash title="Nextcloud purge with data folder:"
+~~~ bash title="清除 Nextcloud 及数据文件夹:"
 armbian-config --cmd NCT003
 ~~~
 
@@ -447,7 +447,7 @@ armbian-config --cmd NCT003
 ## OMV
 
 
-Deploy NAS using OpenMediaVault
+使用 OpenMediaVault 部署 NAS
 
 
 <!--- section image START from tools/include/images/OMV001.png --->
@@ -479,14 +479,14 @@ armbian-config --cmd OMV001
 
 
 <!--- footer START from tools/include/markdown/OMV001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
     The OpenMediaVault web interface is accessible via the default HTTP port:
 
     - URL: `http://<your.IP>:80`
-    - Username/Password: admin / openmediavault (change after first login)
+    - 用户名/密码： admin / openmediavault (change after first login)
 
-=== "Directories"
+=== "目录"
 
     - Default config directory: `/etc/openmediavault/`
     - Shared folders base path: `/srv/dev-disk-by-.../`
@@ -509,7 +509,7 @@ armbian-config --cmd OMV001
 
     Install plugins through the web interface after enabling OMV-Extras.
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     journalctl -u openmediavault-engined
@@ -519,7 +519,7 @@ armbian-config --cmd OMV001
 <!--- footer STOP from tools/include/markdown/OMV001-footer.md --->
 
 
-~~~ bash title="OpenMediaVault remove:"
+~~~ bash title="移除 OpenMediaVault:"
 armbian-config --cmd OMV002
 ~~~
 
@@ -528,7 +528,7 @@ armbian-config --cmd OMV002
 ## Owncloud
 
 
-Owncloud share files and folders, easy and secure
+Owncloud 共享文件和文件夹，简单安全
 
 
 <!--- section image START from tools/include/images/OWC001.png --->
@@ -553,20 +553,20 @@ armbian-config --cmd OWC001
 
 
 <!--- footer START from tools/include/markdown/OWC001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **7787**:
+    Web 界面可通过端口 **7787**:
 
     - URL: `http://<your.IP>:7787`
-    - Username/Password: admin / admin
+    - 用户名/密码： admin / admin
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/owncloud`
-    - Site configuration directory: `/armbian/owncloud/config`
-    - Data directory: `/armbian/owncloud/data`
+    - 安装目录： `/armbian/owncloud`
+    - 站点配置目录： `/armbian/owncloud/config`
+    - 数据目录： `/armbian/owncloud/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f owncloud
@@ -575,12 +575,12 @@ armbian-config --cmd OWC001
 <!--- footer STOP from tools/include/markdown/OWC001-footer.md --->
 
 
-~~~ bash title="Owncloud remove:"
+~~~ bash title="移除 Owncloud:"
 armbian-config --cmd OWC002
 ~~~
 
 
-~~~ bash title="Owncloud purge with data folder:"
+~~~ bash title="清除 Owncloud 及数据文件夹:"
 armbian-config --cmd OWC003
 ~~~
 
@@ -590,7 +590,7 @@ armbian-config --cmd OWC003
 ## Syncthing
 
 
-Syncthing continuous file synchronization
+Syncthing 连续文件同步
 
 
 <!--- section image START from tools/include/images/STC001.png --->
@@ -615,20 +615,20 @@ armbian-config --cmd STC001
 
 
 <!--- footer START from tools/include/markdown/STC001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8884**:
+    Web 界面可通过端口 **8884**:
 
     - URL: `https://<your.IP>:8884`
-    - Username/Password: There is none, but it is highly suggested setting a password for this container. To do this go to Actions -> Settings -> set user/password for the webUI.
+    - 用户名/密码： There is none, but it is highly suggested setting a password for this container. To do this go to Actions -> Settings -> set user/password for the webUI.
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/syncthing`
-    - Site configuration directory: `/armbian/syncthing/config`
-    - Data directory: `/armbian/syncthing/data1` `/armbian/syncthing/data2`
+    - 安装目录： `/armbian/syncthing`
+    - 站点配置目录： `/armbian/syncthing/config`
+    - 数据目录： `/armbian/syncthing/data1` `/armbian/syncthing/data2`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f syncthing
@@ -637,12 +637,12 @@ armbian-config --cmd STC001
 <!--- footer STOP from tools/include/markdown/STC001-footer.md --->
 
 
-~~~ bash title="Syncthing remove:"
+~~~ bash title="移除 Syncthing:"
 armbian-config --cmd STC002
 ~~~
 
 
-~~~ bash title="Syncthing purge with data folder:"
+~~~ bash title="清除 Syncthing 及数据文件夹:"
 armbian-config --cmd STC003
 ~~~
 
@@ -652,7 +652,7 @@ armbian-config --cmd STC003
 ## Stirling
 
 
-Stirling PDF tools for viewing and editing PDF files
+Stirling PDF 用于查看和编辑 PDF 文件的工具
 
 
 <!--- section image START from tools/include/images/STR001.png --->
@@ -677,17 +677,17 @@ armbian-config --cmd STR001
 
 
 <!--- footer START from tools/include/markdown/STR001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8075**:
+    Web 界面可通过端口 **8075**:
 
     - URL: `https://<your.IP>:8075`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/stirling`
+    - 安装目录： `/armbian/stirling`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f stirling-pdf
@@ -696,12 +696,12 @@ armbian-config --cmd STR001
 <!--- footer STOP from tools/include/markdown/STR001-footer.md --->
 
 
-~~~ bash title="Stirling PDF remove:"
+~~~ bash title="移除 Stirling PDF:"
 armbian-config --cmd STR002
 ~~~
 
 
-~~~ bash title="Stirling PDF purge with data folder:"
+~~~ bash title="清除 Stirling PDF 及数据文件夹:"
 armbian-config --cmd STR003
 ~~~
 

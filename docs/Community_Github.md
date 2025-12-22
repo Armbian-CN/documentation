@@ -1,40 +1,40 @@
-# Main project repositories
+# 主要项目仓库
 
 ## Armbian Build
 
 <https://github.com/armbian/build>
 
-Framework can build generic Armbian or custom Linux image.
+框架可以构建通用 Armbian 或自定义 Linux 镜像。
 
 ## Armbian Config
 
 <https://github.com/armbian/configng>
 
-Utility for configuring:
+用于配置的实用工具：
 
-- hardware, 
-- adjusting services,
-- installing applications.
+- 硬件， 
+- 调整服务，
+- 安装应用程序。
 
 ## Armbian OS
 <https://github.com/armbian/os>
 
-Armbian OS assembly line:
+Armbian OS 装配线：
 
-- [daily rolling releases](https://github.com/armbian/os/releases) for supported build targets
-- [point releases](https://www.armbian.com/download/?device_support=Standard%20support) for supported build targets
+- [每日滚动发布](https://github.com/armbian/os/releases) 适用于支持的构建目标
+- [点发布](https://www.armbian.com/download/?device_support=Standard%20support) 适用于支持的构建目标
 
 ## Armbian Community
 <https://github.com/armbian/community>
 
-Armbian OS community assembly line:
+Armbian OS 社区装配线：
 
-- [weekly rolling releases](https://github.com/armbian/community/releases) for build targets without a dedicated mainteiner.
+- [每周滚动发布](https://github.com/armbian/community/releases) 适用于没有专门维护者的构建目标。
 
 ## Armbian Distribution
 <https://github.com/armbian/distribution>
 
-Armbian OS with pre-installed applications:
+预装应用程序的 Armbian OS：
 
 - [HomeAssistant](https://www.home-assistant.io/),
 - [OpenHab](https://www.openhab.org/),

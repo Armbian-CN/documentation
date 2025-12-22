@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Download apps for movies, TV shows, music and subtitles
+# 用于电影、电视节目、音乐和字幕的下载应用程序
 
 ## Bazarr
 
 
-Bazarr automatic subtitles downloader for Sonarr and Radarr
+Bazarr 用于 Sonarr 和 Radarr 的自动字幕下载器
 
 
 <!--- section image START from tools/include/images/BAZ001.png --->
@@ -16,7 +16,7 @@ Bazarr automatic subtitles downloader for Sonarr and Radarr
 
 
 <!--- header START from tools/include/markdown/BAZ001-header.md --->
-Bazarr is a companion application to Sonarr and Radarr. It can manage and download subtitles based on your requirements. You define your preferences by TV show or movie and Bazarr takes care of everything for you.
+Bazarr 是 Sonarr 和 Radarr 的配套应用程序。它可以根据您的需求管理和下载字幕。您可以为电视节目或电影定义您的偏好，Bazarr 会为您处理一切。
 
 <!--- header STOP from tools/include/markdown/BAZ001-header.md --->
 
@@ -32,20 +32,20 @@ armbian-config --cmd BAZ001
 
 
 <!--- footer START from tools/include/markdown/BAZ001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **6767**:
+    Web 界面可通过端口 **6767** 访问：
 
     - URL: `https://<your.IP>:6767`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/bazarr`
-    - Site configuration directory: `/armbian/bazarr/config`
-    - Download directory: `/armbian/bazarr/movies` `/armbian/bazarr/tv`
+    - 安装目录：`/armbian/bazarr`
+    - 站点配置目录：`/armbian/bazarr/config`
+    - 下载目录：`/armbian/bazarr/movies` `/armbian/bazarr/tv`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f bazarr
@@ -54,12 +54,12 @@ armbian-config --cmd BAZ001
 <!--- footer STOP from tools/include/markdown/BAZ001-footer.md --->
 
 
-~~~ bash title="Bazarr remove:"
+~~~ bash title="移除 Bazarr:"
 armbian-config --cmd BAZ002
 ~~~
 
 
-~~~ bash title="Bazarr purge with data folder:"
+~~~ bash title="清除 Bazarr 及数据文件夹:"
 armbian-config --cmd BAZ003
 ~~~
 
@@ -69,7 +69,7 @@ armbian-config --cmd BAZ003
 ## Deluge
 
 
-Deluge BitTorrent client
+Deluge BitTorrent 客户端
 
 
 <!--- section image START from tools/include/images/DEL001.png --->
@@ -78,7 +78,7 @@ Deluge BitTorrent client
 
 
 <!--- header START from tools/include/markdown/DEL001-header.md --->
-Deluge⁠ is a lightweight, Free Software, cross-platform BitTorrent client.
+Deluge⁠ 是一个轻量级、免费软件、跨平台的 BitTorrent 客户端。
 
 <!--- header STOP from tools/include/markdown/DEL001-header.md --->
 
@@ -94,20 +94,20 @@ armbian-config --cmd DEL001
 
 
 <!--- footer START from tools/include/markdown/DEL001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8112**:
+    Web 界面可通过端口 **8112** 访问：
 
     - URL: `https://<your.IP>:8112`
-    - Username/Password: default user/password of admin/deluge
+    - 用户名/密码：默认用户/密码为 admin/deluge
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/deluge`
-    - Site configuration directory: `/armbian/deluge/config`
-    - Download directory: `/armbian/deluge/downloads`
+    - 安装目录：`/armbian/deluge`
+    - 站点配置目录：`/armbian/deluge/config`
+    - 下载目录：`/armbian/deluge/downloads`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f deluge
@@ -116,12 +116,12 @@ armbian-config --cmd DEL001
 <!--- footer STOP from tools/include/markdown/DEL001-footer.md --->
 
 
-~~~ bash title="Deluge remove:"
+~~~ bash title="移除 Deluge:"
 armbian-config --cmd DEL002
 ~~~
 
 
-~~~ bash title="Deluge purge with data folder:"
+~~~ bash title="清除 Deluge 及数据文件夹:"
 armbian-config --cmd DEL003
 ~~~
 
@@ -131,7 +131,7 @@ armbian-config --cmd DEL003
 ## qBittorrent
 
 
-qBittorrent BitTorrent client 
+qBittorrent BitTorrent 客户端 
 
 
 <!--- section image START from tools/include/images/DOW001.png --->
@@ -140,7 +140,7 @@ qBittorrent BitTorrent client
 
 
 <!--- header START from tools/include/markdown/DOW001-header.md --->
-The Qbittorrent⁠ project aims to provide an open-source software alternative to µTorrent. qBittorrent is based on the Qt toolkit and libtorrent-rasterbar library.
+Qbittorrent⁠ 项目旨在提供 µTorrent 的开源软件替代品。qBittorrent 基于 Qt 工具包和 libtorrent-rasterbar 库。
 
 <!--- header STOP from tools/include/markdown/DOW001-header.md --->
 
@@ -156,20 +156,20 @@ armbian-config --cmd DOW001
 
 
 <!--- footer START from tools/include/markdown/DOW001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8090**:
+    Web 界面可通过端口 **8090** 访问：
 
     - URL: `https://<your.IP>:8090`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/qbittorrent`
-    - Site configuration directory: `/armbian/qbittorrent/config`
-    - Download directory: `/armbian/qbittorrent/downloads`
+    - 安装目录：`/armbian/qbittorrent`
+    - 站点配置目录：`/armbian/qbittorrent/config`
+    - 下载目录：`/armbian/qbittorrent/downloads`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f qbittorrent
@@ -178,12 +178,12 @@ armbian-config --cmd DOW001
 <!--- footer STOP from tools/include/markdown/DOW001-footer.md --->
 
 
-~~~ bash title="qBittorrent remove:"
+~~~ bash title="移除 qBittorrent:"
 armbian-config --cmd DOW002
 ~~~
 
 
-~~~ bash title="qBittorrent purge with data folder:"
+~~~ bash title="清除 qBittorrent 及数据文件夹:"
 armbian-config --cmd DOW003
 ~~~
 
@@ -194,19 +194,19 @@ armbian-config --cmd DOW025
 
 
 <!--- footer START from tools/include/markdown/DOW025-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **9696**:
+    Web 界面可通过端口 **9696** 访问：
 
     - URL: `https://<your.IP>:9696`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/prowlarr`
-    - Site configuration directory: `/armbian/prowlarr/config`
+    - 安装目录：`/armbian/prowlarr`
+    - 站点配置目录：`/armbian/prowlarr/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f prowlarr
@@ -215,12 +215,12 @@ armbian-config --cmd DOW025
 <!--- footer STOP from tools/include/markdown/DOW025-footer.md --->
 
 
-~~~ bash title="Prowlarr remove:"
+~~~ bash title="移除 Prowlarr:"
 armbian-config --cmd DOW026
 ~~~
 
 
-~~~ bash title="Prowlarr purge with data folder:"
+~~~ bash title="清除 Prowlarr 及数据文件夹:"
 armbian-config --cmd DOW027
 ~~~
 
@@ -233,7 +233,7 @@ armbian-config --cmd DOW027
 ## Jellyseerr
 
 
-Jellyseerr Jellyfin/Emby/Plex integration install
+Jellyseerr Jellyfin/Emby/Plex 集成安装
 
 
 <!--- section image START from tools/include/images/JEL001.png --->
@@ -242,7 +242,7 @@ Jellyseerr Jellyfin/Emby/Plex integration install
 
 
 <!--- header START from tools/include/markdown/JEL001-header.md --->
-Jellyseerr is a free and open source software application for managing requests for your media library. It is a fork of Overseerr built to bring support for Jellyfin & Emby media servers!
+Jellyseerr 是一个免费的开源软件应用程序，用于管理您的媒体库请求。它是 Overseerr 的一个分支，旨在为 Jellyfin 和 Emby 媒体服务器提供支持！
 
 <!--- header STOP from tools/include/markdown/JEL001-header.md --->
 
@@ -257,12 +257,12 @@ armbian-config --cmd JEL001
 ~~~
 
 
-~~~ bash title="Jellyseerr remove:"
+~~~ bash title="移除 Jellyseerr:"
 armbian-config --cmd JEL002
 ~~~
 
 
-~~~ bash title="Jellyseerr purge with data folder:"
+~~~ bash title="清除 Jellyseerr 及数据文件夹:"
 armbian-config --cmd JEL003
 ~~~
 
@@ -272,7 +272,7 @@ armbian-config --cmd JEL003
 ## Lidarr
 
 
-Lidarr automatic music downloader
+Lidarr 自动音乐下载器
 
 
 <!--- section image START from tools/include/images/LID001.png --->
@@ -281,7 +281,7 @@ Lidarr automatic music downloader
 
 
 <!--- header START from tools/include/markdown/LID001-header.md --->
-Lidarr is a music collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new tracks from your favorite artists and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
+Lidarr 是面向 Usenet 和 BitTorrent 用户的音乐收藏管理器。它可以监控多个 RSS 源以获取您喜爱的艺术家的新曲目，并会抓取、排序和重命名它们。它还可以配置为在更好的质量格式可用时自动升级已下载文件的质量。
 
 <!--- header STOP from tools/include/markdown/LID001-header.md --->
 
@@ -297,20 +297,20 @@ armbian-config --cmd LID001
 
 
 <!--- footer START from tools/include/markdown/LID001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8686**:
+    Web 界面可通过端口 **8686** 访问：
 
     - URL: `https://<your.IP>:8686`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/lidarr`
-    - Site configuration directory: `/armbian/lidarr/config`
-    - Download directory: `/armbian/lidarr/downloads` `/armbian/lidarr/music`
+    - 安装目录：`/armbian/lidarr`
+    - 站点配置目录：`/armbian/lidarr/config`
+    - 下载目录：`/armbian/lidarr/downloads` `/armbian/lidarr/music`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f lidarr
@@ -319,12 +319,12 @@ armbian-config --cmd LID001
 <!--- footer STOP from tools/include/markdown/LID001-footer.md --->
 
 
-~~~ bash title="Lidarr remove:"
+~~~ bash title="移除 Lidarr:"
 armbian-config --cmd LID002
 ~~~
 
 
-~~~ bash title="Lidarr purge with data folder:"
+~~~ bash title="清除 Lidarr 及数据文件夹:"
 armbian-config --cmd LID003
 ~~~
 
@@ -334,11 +334,11 @@ armbian-config --cmd LID003
 ## Medusa
 
 
-Medusa automatic downloader for TV shows
+Medusa 电视节目自动下载器
 
 
 <!--- header START from tools/include/markdown/MDS001-header.md --->
-Medusa is an automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.
+Medusa 是一个用于电视节目的自动视频库管理器。它监视您喜爱的节目的新剧集，当它们发布时，它会发挥其魔力。
 
 <!--- header STOP from tools/include/markdown/MDS001-header.md --->
 
@@ -354,20 +354,20 @@ armbian-config --cmd MDS001
 
 
 <!--- footer START from tools/include/markdown/MDS001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8081**:
+    Web 界面可通过端口 **8081** 访问：
 
     - URL: `https://<your.IP>:8081`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/medusa`
-    - Site configuration directory: `/armbian/medusa/config`
-    - Download directory: `/armbian/medusa/downloads`
-    - Download directory TV shows: `/armbian/medusa/downloads/tv`
+    - 安装目录：`/armbian/medusa`
+    - 站点配置目录：`/armbian/medusa/config`
+    - 下载目录：`/armbian/medusa/downloads`
+    - 电视节目下载目录：`/armbian/medusa/downloads/tv`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f medusa
@@ -376,12 +376,12 @@ armbian-config --cmd MDS001
 <!--- footer STOP from tools/include/markdown/MDS001-footer.md --->
 
 
-~~~ bash title="Medusa TV shows downloader remove:"
+~~~ bash title="移除 Medusa 电视节目下载器:"
 armbian-config --cmd MDS002
 ~~~
 
 
-~~~ bash title="Medusa TV shows downloader purge:"
+~~~ bash title="清除 Medusa 电视节目下载器:"
 armbian-config --cmd MDS003
 ~~~
 
@@ -391,7 +391,7 @@ armbian-config --cmd MDS003
 ## Radarr
 
 
-Radarr automatic downloader for movies
+Radarr 电影自动下载器
 
 
 <!--- section image START from tools/include/images/RAD001.png --->
@@ -400,7 +400,7 @@ Radarr automatic downloader for movies
 
 
 <!--- header START from tools/include/markdown/RAD001-header.md --->
-Radarr - A fork of Sonarr to work with movies à la Couchpotato.
+Radarr - Sonarr 的一个分支，用于处理电影，类似于 Couchpotato。
 
 <!--- header STOP from tools/include/markdown/RAD001-header.md --->
 
@@ -416,21 +416,21 @@ armbian-config --cmd RAD001
 
 
 <!--- footer START from tools/include/markdown/RAD001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **7878**:
+    Web 界面可通过端口 **7878** 访问：
 
     - URL: `https://<your.IP>:7878`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/radarr`
-    - Site configuration directory: `/armbian/radarr/config`
-    - Download directory: `/armbian/radarr/movies`
-    - Client download directory: `/armbian/radarr/client`
+    - 安装目录：`/armbian/radarr`
+    - 站点配置目录：`/armbian/radarr/config`
+    - 下载目录：`/armbian/radarr/movies`
+    - 客户端下载目录：`/armbian/radarr/client`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f radarr
@@ -439,12 +439,12 @@ armbian-config --cmd RAD001
 <!--- footer STOP from tools/include/markdown/RAD001-footer.md --->
 
 
-~~~ bash title="Radarr remove:"
+~~~ bash title="移除 Radarr:"
 armbian-config --cmd RAD002
 ~~~
 
 
-~~~ bash title="Radarr purge with data folder:"
+~~~ bash title="清除 Radarr 及数据文件夹:"
 armbian-config --cmd RAD003
 ~~~
 
@@ -454,7 +454,7 @@ armbian-config --cmd RAD003
 ## Readarr
 
 
-Readarr automatic downloader for Ebooks
+Readarr 电子书自动下载器
 
 
 <!--- section image START from tools/include/images/RDR001.png --->
@@ -463,7 +463,7 @@ Readarr automatic downloader for Ebooks
 
 
 <!--- header START from tools/include/markdown/RDR001-header.md --->
-Readarr - Book Manager and Automation (Sonarr for Ebooks)
+Readarr - 图书管理器和自动化（电子书的 Sonarr）
 
 <!--- header STOP from tools/include/markdown/RDR001-header.md --->
 
@@ -479,20 +479,20 @@ armbian-config --cmd RDR001
 
 
 <!--- footer START from tools/include/markdown/RDR001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8787**:
+    Web 界面可通过端口 **8787** 访问：
 
     - URL: `https://<your.IP>:8787`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/readarr`
-    - Site configuration directory: `/armbian/readarr/config`
-    - Download directory: `/armbian/readarr/books` `/armbian/readarr/client`
+    - 安装目录：`/armbian/readarr`
+    - 站点配置目录：`/armbian/readarr/config`
+    - 下载目录：`/armbian/readarr/books` `/armbian/readarr/client`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f readarr
@@ -501,12 +501,12 @@ armbian-config --cmd RDR001
 <!--- footer STOP from tools/include/markdown/RDR001-footer.md --->
 
 
-~~~ bash title="Readarr remove:"
+~~~ bash title="移除 Readarr:"
 armbian-config --cmd RDR002
 ~~~
 
 
-~~~ bash title="Readarr purge with data folder:"
+~~~ bash title="清除 Readarr 及数据文件夹:"
 armbian-config --cmd RDR003
 ~~~
 
@@ -516,7 +516,7 @@ armbian-config --cmd RDR003
 ## SABnzbd
 
 
-SABnzbd newsgroup downloader
+SABnzbd 新闻组下载器
 
 
 <!--- section image START from tools/include/images/SABN01.png --->
@@ -525,7 +525,7 @@ SABnzbd newsgroup downloader
 
 
 <!--- header START from tools/include/markdown/SABN01-header.md --->
-Sabnzbd⁠ makes Usenet as simple and streamlined as possible by automating everything we can. All you have to do is add an .nzb. SABnzbd takes over from there, where it will be automatically downloaded, verified, repaired, extracted and filed away with zero human interaction.
+Sabnzbd⁠ 通过自动化一切可能的功能，使 Usenet 尽可能简单和高效。您只需要添加一个 .nzb 文件。SABnzbd 会从那里接管，自动下载、验证、修复、解压和归档，无需人工干预。
 
 <!--- header STOP from tools/include/markdown/SABN01-header.md --->
 
@@ -541,21 +541,21 @@ armbian-config --cmd SABN01
 
 
 <!--- footer START from tools/include/markdown/SABN01-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8380**:
+    Web 界面可通过端口 **8380** 访问：
 
     - URL: `https://<your.IP>:8380`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/sabnzbd`
-    - Site configuration directory: `/armbian/sabnzbd/config`
-    - Download directory: `/armbian/sabnzbd/downloads`
-    - Incomplete downloads: `/armbian/sabnzbd/incomplete`
+    - 安装目录：`/armbian/sabnzbd`
+    - 站点配置目录：`/armbian/sabnzbd/config`
+    - 下载目录：`/armbian/sabnzbd/downloads`
+    - 未完成的下载：`/armbian/sabnzbd/incomplete`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f sabnzbd
@@ -564,12 +564,12 @@ armbian-config --cmd SABN01
 <!--- footer STOP from tools/include/markdown/SABN01-footer.md --->
 
 
-~~~ bash title="SABnzbd remove:"
+~~~ bash title="移除 SABnzbd:"
 armbian-config --cmd SABN02
 ~~~
 
 
-~~~ bash title="SABnzbd purge with data folder:"
+~~~ bash title="清除 SABnzbd 及数据文件夹:"
 armbian-config --cmd SABN03
 ~~~
 
@@ -579,7 +579,7 @@ armbian-config --cmd SABN03
 ## Sonarr
 
 
-Sonarr automatic downloader for TV shows
+Sonarr 电视节目自动下载器
 
 
 <!--- section image START from tools/include/images/SON001.png --->
@@ -588,7 +588,7 @@ Sonarr automatic downloader for TV shows
 
 
 <!--- header START from tools/include/markdown/SON001-header.md --->
-Sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
+Sonarr（以前称为 NZBdrone）是面向 usenet 和 bittorrent 用户的 PVR。它可以监控多个 RSS 源以获取您喜爱的节目的新剧集，并会抓取、排序和重命名它们。它还可以配置为在更好的质量格式可用时自动升级已下载文件的质量。
 
 <!--- header STOP from tools/include/markdown/SON001-header.md --->
 
@@ -604,20 +604,20 @@ armbian-config --cmd SON001
 
 
 <!--- footer START from tools/include/markdown/SON001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8989**:
+    Web 界面可通过端口 **8989** 访问：
 
     - URL: `https://<your.IP>:8989`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/sonarr`
-    - Site configuration directory: `/armbian/sonarr/config`
-    - Download directory: `/armbian/sonarr/tvseries`
-    - Client download directory: `/armbian/sonarr/client`
+    - 安装目录：`/armbian/sonarr`
+    - 站点配置目录：`/armbian/sonarr/config`
+    - 下载目录：`/armbian/sonarr/tvseries`
+    - 客户端下载目录：`/armbian/sonarr/client`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f sonarr
@@ -626,12 +626,12 @@ armbian-config --cmd SON001
 <!--- footer STOP from tools/include/markdown/SON001-footer.md --->
 
 
-~~~ bash title="Sonarr remove:"
+~~~ bash title="移除 Sonarr:"
 armbian-config --cmd SON002
 ~~~
 
 
-~~~ bash title="Sonarr purge with data folder:"
+~~~ bash title="清除 Sonarr 及数据文件夹:"
 armbian-config --cmd SON003
 ~~~
 
@@ -641,7 +641,7 @@ armbian-config --cmd SON003
 ## Transmission
 
 
-Transmission BitTorrent client
+Transmission BitTorrent 客户端
 
 
 <!--- section image START from tools/include/images/TRA001.png --->
@@ -650,7 +650,7 @@ Transmission BitTorrent client
 
 
 <!--- header START from tools/include/markdown/TRA001-header.md --->
-Transmission⁠ is designed for easy, powerful use. Transmission has the features you want from a BitTorrent client: encryption, a web interface, peer exchange, magnet links, DHT, µTP, UPnP and NAT-PMP port forwarding, webseed support, watch directories, tracker editing, global and per-torrent speed limits, and more.
+Transmission⁠ 设计用于简单而强大的使用。Transmission 具有您期望的 BitTorrent 客户端功能：加密、Web 界面、对等交换、磁力链接、DHT、µTP、UPnP 和 NAT-PMP 端口转发、webseed 支持、监视目录、跟踪器编辑、全局和每个种子的速度限制等。
 
 <!--- header STOP from tools/include/markdown/TRA001-header.md --->
 
@@ -666,21 +666,21 @@ armbian-config --cmd TRA001
 
 
 <!--- footer START from tools/include/markdown/TRA001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **9091**:
+    Web 界面可通过端口 **9091** 访问：
 
     - URL: `https://<your.IP>:9091`
-    - Username/Password: admin / generate at first web interface login
+    - 用户名/密码：admin / 首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/transmission`
-    - Site configuration directory: `/armbian/transmission/config`
-    - Download directory: `/armbian/transmission/downloads`
-    - Watch directory: `/armbian/transmission/watch`
+    - 安装目录：`/armbian/transmission`
+    - 站点配置目录：`/armbian/transmission/config`
+    - 下载目录：`/armbian/transmission/downloads`
+    - 监视目录：`/armbian/transmission/watch`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f transmission
@@ -689,12 +689,12 @@ armbian-config --cmd TRA001
 <!--- footer STOP from tools/include/markdown/TRA001-footer.md --->
 
 
-~~~ bash title="Transmission remove:"
+~~~ bash title="移除 Transmission:"
 armbian-config --cmd TRA002
 ~~~
 
 
-~~~ bash title="Transmission purge with data folder:"
+~~~ bash title="清除 Transmission 及数据文件夹:"
 armbian-config --cmd TRA003
 ~~~
 

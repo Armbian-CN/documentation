@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Web server, LEMP, reverse proxy, Let's Encrypt SSL
+# Web 服务器、LEMP、反向代理、Let's Encrypt SSL
 
 ## SWAG
 
 
-SWAG reverse proxy
+SWAG 反向代理
 
 
 <!--- section image START from tools/include/images/SWAG01.png --->
@@ -26,9 +26,9 @@ After entering required information, your server will have auto updating SSL sec
     - your domain name (myserver.mydomain.com) DNS server should point to your router WAN address
     - make sure to set additional .htpasswd username and password as you don't want to expose your services without password
 
-=== "Directories"
+=== "目录"
 
-    - Config directory: `/armbian/swag/config/`
+    - 配置目录： `/armbian/swag/config/`
     - Website root folder: `/armbian/swag/config/www/`
     - Reverse proxy configuration samples: `/armbian/swag/config/nginx/proxy-confs/`
 
@@ -49,17 +49,17 @@ armbian-config --cmd SWAG01
 ~~~
 
 
-~~~ bash title="SWAG reverse proxy .htpasswd set:"
+~~~ bash title="SWAG 反向代理 .htpasswd set:"
 armbian-config --cmd SWAG02
 ~~~
 
 
-~~~ bash title="SWAG remove:"
+~~~ bash title="移除 SWAG:"
 armbian-config --cmd SWAG03
 ~~~
 
 
-~~~ bash title="SWAG purge with data folder:"
+~~~ bash title="清除 SWAG 及数据文件夹:"
 armbian-config --cmd SWAG04
 ~~~
 
@@ -70,7 +70,7 @@ armbian-config --cmd SWAG04
 ## Ghost
 
 
-Ghost CMS install
+Ghost CMS 安装
 
 
 <!--- section image START from tools/include/images/GHOST1.png --->
@@ -105,11 +105,11 @@ armbian-config --cmd GHOST1
     - Admin URL: `http://<your.IP>:9190/ghost` (or behind reverse proxy like SWAG)
     - Site: `http://<your.IP>:9190`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/ghost`
+    - 安装目录： `/armbian/ghost`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f ghost
@@ -118,12 +118,12 @@ armbian-config --cmd GHOST1
 <!--- footer STOP from tools/include/markdown/GHOST1-footer.md --->
 
 
-~~~ bash title="Ghost CMS remove:"
+~~~ bash title="移除 Ghost CMS:"
 armbian-config --cmd GHOST2
 ~~~
 
 
-~~~ bash title="Ghost CMS purge with data folder:"
+~~~ bash title="清除 Ghost CMS 及数据文件夹:"
 armbian-config --cmd GHOST3
 ~~~
 

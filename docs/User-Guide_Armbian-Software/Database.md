@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# SQL database servers and web interface managers
+# SQL 数据库服务器和 Web 界面管理器
 
 ## MySQL
 
 
-MySQL SQL database server
+MySQL SQL 数据库服务器
 
 
 <!--- section image START from tools/include/images/MYSQL1.png --->
@@ -16,7 +16,7 @@ MySQL SQL database server
 
 
 <!--- header START from tools/include/markdown/MYSQL1-header.md --->
-MySQL is one of the world’s most widely used open-source database servers. Trusted for decades in web, cloud, and enterprise applications.
+MySQL 是世界上使用最广泛的开源数据库服务器之一。在 Web、云和企业应用中已受信任数十年。
 
 <!--- header STOP from tools/include/markdown/MYSQL1-header.md --->
 
@@ -32,23 +32,23 @@ armbian-config --cmd MYSQL1
 
 
 <!--- footer START from tools/include/markdown/MYSQL1-footer.md --->
-=== "Configuration"
+=== "配置"
 
-    Database access configuration is done at first install:
+    数据库访问配置在首次安装时完成：
 
-    - create root password
-    - create database
-    - create normal user
-    - create password for normal user
+    - 创建 root 密码
+    - 创建数据库
+    - 创建普通用户
+    - 创建普通用户密码
 
-    - Database host: `<your.IP>`
+    - 数据库主机：`<your.IP>`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/mysql`
-    - Data volume mounted to: `/armbian/mysql/data`
+    - 安装目录：`/armbian/mysql`
+    - 数据卷挂载到：`/armbian/mysql/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f mysql
@@ -57,22 +57,21 @@ armbian-config --cmd MYSQL1
 <!--- footer STOP from tools/include/markdown/MYSQL1-footer.md --->
 
 
-~~~ bash title="MySQL remove:"
+~~~ bash title="移除 MySQL:"
 armbian-config --cmd MYSQL2
 ~~~
 
 
-~~~ bash title="MySQL purge with data folder:"
+~~~ bash title="清除 MySQL 及数据文件夹:"
 armbian-config --cmd MYSQL3
 ~~~
-
 
 
 
 ## Mariadb
 
 
-Mariadb SQL database server
+Mariadb SQL 数据库服务器
 
 
 <!--- section image START from tools/include/images/DAT001.png --->
@@ -81,10 +80,9 @@ Mariadb SQL database server
 
 
 <!--- header START from tools/include/markdown/DAT001-header.md --->
-**MariaDB** is a fast, open-source relational database server developed by the original creators of MySQL. It is designed to be fully compatible with MySQL while offering improved performance, enhanced security, and additional features.
+**MariaDB** 是一个快速的开源关系数据库服务器，由 MySQL 的原始创建者开发。它旨在与 MySQL 完全兼容，同时提供改进的性能、增强的安全性和附加功能。
 
-MariaDB supports a wide range of storage engines, advanced SQL capabilities, and both single-node and clustered deployments. It is widely used in web, cloud, and
-
+MariaDB 支持广泛的存储引擎、高级 SQL 功能以及单节点和集群部署。它广泛用于 Web、云和
 
 <!--- header STOP from tools/include/markdown/DAT001-header.md --->
 
@@ -100,22 +98,22 @@ armbian-config --cmd DAT001
 
 
 <!--- footer START from tools/include/markdown/DAT001-footer.md --->
-=== "Configuration"
+=== "配置"
 
-    Database access configuration is done at first install:
-    - create root password
-    - create database
-    - create normal user
-    - create password for normal user
+    数据库访问配置在首次安装时完成：
+    - 创建 root 密码
+    - 创建数据库
+    - 创建普通用户
+    - 创建普通用户密码
 
-    - Database host: `<your.IP>:3307`
+    - 数据库主机：`<your.IP>:3307`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/mariadb`
-    - Site configuration directory: `/armbian/mariadb/config`
+    - 安装目录：`/armbian/mariadb`
+    - 站点配置目录：`/armbian/mariadb/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f mariadb
@@ -124,22 +122,21 @@ armbian-config --cmd DAT001
 <!--- footer STOP from tools/include/markdown/DAT001-footer.md --->
 
 
-~~~ bash title="Mariadb remove:"
+~~~ bash title="移除 Mariadb:"
 armbian-config --cmd DAT002
 ~~~
 
 
-~~~ bash title="Mariadb purge with data folder:"
+~~~ bash title="清除 Mariadb 及数据文件夹:"
 armbian-config --cmd DAT003
 ~~~
-
 
 
 
 ## phpMyAdmin
 
 
-phpMyAdmin web interface manager
+phpMyAdmin Web 界面管理器
 
 
 <!--- section image START from tools/include/images/MYA001.png --->
@@ -157,22 +154,21 @@ armbian-config --cmd MYA001
 ~~~
 
 
-~~~ bash title="phpMyAdmin remove:"
+~~~ bash title="移除 phpMyAdmin:"
 armbian-config --cmd MYA002
 ~~~
 
 
-~~~ bash title="phpMyAdmin purge with data folder:"
+~~~ bash title="清除 phpMyAdmin 及数据文件夹:"
 armbian-config --cmd MYA003
 ~~~
-
 
 
 
 ## PostgreSQL
 
 
-PostgreSQL install
+PostgreSQL 安装
 
 
 <!--- section image START from tools/include/images/PGSQL1.png --->
@@ -181,18 +177,18 @@ PostgreSQL install
 
 
 <!--- header START from tools/include/markdown/PGSQL1-header.md --->
-PostgreSQL is a powerful, open-source object-relational database system known for its robustness, feature richness, and reliability.
+PostgreSQL 是一个强大的开源对象关系数据库系统，以其健壮性、功能丰富性和可靠性而闻名。
 
-It is designed for everyone, including:
+它适合所有人使用，包括：
 
-- Developers needing advanced SQL support and extensibility.
-- System administrators requiring reliable data storage for mission-critical applications.
-- Enterprises seeking a high-performance, standards-compliant relational database.
+- 需要高级 SQL 支持和可扩展性的开发人员。
+- 需要为关键任务应用程序提供可靠数据存储的系统管理员。
+- 寻求高性能、符合标准的关系数据库的企业。
 
-PostgreSQL offers strong ACID compliance, concurrency, rich data types, full-text search, JSON support, and extensibility through stored procedures and custom functions.  
-It is trusted globally in financial, government, and web-scale applications.
+PostgreSQL 提供强大的 ACID 合规性、并发性、丰富的数据类型、全文搜索、JSON 支持以及通过存储过程和自定义函数实现的可扩展性。  
+它在金融、政府和 Web 规模应用中受到全球信任。
 
-Thanks to its proven architecture and open-source nature, PostgreSQL fits seamlessly in projects of all sizes.
+得益于其经过验证的架构和开源性质，PostgreSQL 可以无缝融入各种规模的项目。
 
 <!--- header STOP from tools/include/markdown/PGSQL1-header.md --->
 
@@ -208,20 +204,20 @@ armbian-config --cmd PGSQL1
 
 
 <!--- footer START from tools/include/markdown/PGSQL1-footer.md --->
-=== "Access to the database"
+=== "访问数据库"
 
-    PostgreSQL is accessible via port **5432**:
+    PostgreSQL 可通过端口 **5432** 访问：
 
-    - Host: `postgresql://<your.IP>:5432`
-    - Default user: `armbian`
-    - Default password: `armbian`
-    - Default database: `armbian`
+    - 主机：`postgresql://<your.IP>:5432`
+    - 默认用户：`armbian`
+    - 默认密码：`armbian`
+    - 默认数据库：`armbian`
 
-=== "Directories"
+=== "目录"
 
-    - Data directory: `/armbian/postgres/data`
+    - 数据目录：`/armbian/postgres/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f postgres
@@ -230,22 +226,21 @@ armbian-config --cmd PGSQL1
 <!--- footer STOP from tools/include/markdown/PGSQL1-footer.md --->
 
 
-~~~ bash title="PostgreSQL remove:"
+~~~ bash title="移除 PostgreSQL:"
 armbian-config --cmd PGSQL2
 ~~~
 
 
-~~~ bash title="PostgreSQL purge with data folder:"
+~~~ bash title="清除 PostgreSQL 及数据文件夹:"
 armbian-config --cmd PGSQL3
 ~~~
-
 
 
 
 ## Redis
 
 
-Redis install
+Redis 安装
 
 
 <!--- section image START from tools/include/images/REDIS1.png --->
@@ -254,17 +249,17 @@ Redis install
 
 
 <!--- header START from tools/include/markdown/REDIS1-header.md --->
-Redis is an open-source, in-memory data structure store, used as a database, cache, and message broker.  
-It supports a variety of data structures such as strings, hashes, lists, sets, and sorted sets.
+Redis 是一个开源的内存数据结构存储，用作数据库、缓存和消息代理。  
+它支持多种数据结构，如字符串、哈希、列表、集合和有序集合。
 
-**Key Features:**
-- Extremely fast performance with in-memory storage
-- Persistence options (snapshotting and AOF)
-- Pub/Sub messaging capabilities
-- Built-in replication and high availability
-- Simple API and wide client support
+**主要功能：**
+- 内存存储的极快性能
+- 持久化选项（快照和 AOF）
+- 发布/订阅消息功能
+- 内置复制和高可用性
+- 简单的 API 和广泛的客户端支持
 
-Redis is widely used for real-time applications, caching layers, session stores, and lightweight queues across industries and platforms.
+Redis 广泛用于实时应用程序、缓存层、会话存储和跨行业和平台的轻量级队列。
 
 <!--- header STOP from tools/include/markdown/REDIS1-header.md --->
 
@@ -280,17 +275,17 @@ armbian-config --cmd REDIS1
 
 
 <!--- footer START from tools/include/markdown/REDIS1-footer.md --->
-=== "Access to the service"
+=== "访问服务"
 
-    Redis server is accessible on port **6379**:
+    Redis 服务器可通过端口 **6379** 访问：
 
-    - Host: `redis://<your.IP>:6379`
+    - 主机：`redis://<your.IP>:6379`
 
-=== "Directories"
+=== "目录"
 
-    - Data directory: `/armbian/redis/data`
+    - 数据目录：`/armbian/redis/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f redis
@@ -299,14 +294,13 @@ armbian-config --cmd REDIS1
 <!--- footer STOP from tools/include/markdown/REDIS1-footer.md --->
 
 
-~~~ bash title="Redis remove:"
+~~~ bash title="移除 Redis:"
 armbian-config --cmd REDIS2
 ~~~
 
 
-~~~ bash title="Redis purge with data folder:"
+~~~ bash title="清除 Redis 及数据文件夹:"
 armbian-config --cmd REDIS3
 ~~~
-
 
 

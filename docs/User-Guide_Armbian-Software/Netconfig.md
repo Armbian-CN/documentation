@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Console network tools for measuring load and bandwidth
+# 用于测量负载和带宽的控制台网络工具
 
 ## avahi-daemon
 
 
-avahi-daemon hostname broadcast via mDNS
+avahi-daemon 通过 mDNS 广播主机名
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/AVH001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/AVH001-header.md)  
 __Status:__ Stable  
@@ -20,7 +20,7 @@ armbian-config --cmd AVH001
 ~~~
 
 
-~~~ bash title="avahi-daemon remove:"
+~~~ bash title="移除 avahi-daemon:"
 armbian-config --cmd AVH002
 ~~~
 
@@ -29,7 +29,7 @@ armbian-config --cmd AVH002
 ## iperf3
 
 
-iperf3 bandwidth measuring tool
+iperf3 带宽测量工具
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/IPR001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/IPR001-header.md)  
 __Status:__ Stable  
@@ -42,7 +42,7 @@ armbian-config --cmd IPR001
 ~~~
 
 
-~~~ bash title="iperf3 remove:"
+~~~ bash title="移除 iperf3:"
 armbian-config --cmd IPR002
 ~~~
 
@@ -51,7 +51,7 @@ armbian-config --cmd IPR002
 ## iptraf-ng
 
 
-iptraf-ng IP LAN monitor
+iptraf-ng IP 局域网监控器
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/IPT001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/IPT001-header.md)  
 __Status:__ Stable  
@@ -64,7 +64,7 @@ armbian-config --cmd IPT001
 ~~~
 
 
-~~~ bash title="iptraf-ng remove:"
+~~~ bash title="移除 iptraf-ng:"
 armbian-config --cmd IPT002
 ~~~
 
@@ -73,7 +73,7 @@ armbian-config --cmd IPT002
 ## nload
 
 
-nload - realtime console network usage monitor
+nload - 实时控制台网络使用监控器
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/NLD001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/NLD001-header.md)  
 __Status:__ Stable  
@@ -86,8 +86,7 @@ armbian-config --cmd NLD001
 ~~~
 
 
-~~~ bash title="nload - remove:"
+~~~ bash title="移除 nload:"
 armbian-config --cmd NLD002
 ~~~
-
 

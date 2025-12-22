@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Virtual Private Network tools
+# 虚拟专用网络工具
 
 ## WireGuard
 
 
-WireGuard VPN server
+WireGuard VPN 服务器
 
 
 <!--- section image START from tools/include/images/WRG001.png --->
@@ -31,28 +31,28 @@ armbian-config --cmd WRG001
 
 
 <!--- footer START from tools/include/markdown/WRG001-footer.md --->
-=== "Server"
+=== "服务器"
 
-    1. Launch `armbian-config --cmd WRG001`.
+    1. 启动 `armbian-config --cmd WRG001`。
 
-    2. When prompted, enter a comma-separated list of peer names (e.g., laptop,phone,router).
+    2. 当提示时，输入以逗号分隔的对等体名称列表 (e.g., laptop,phone,router).
 
-    3. Peer configuration files will be created in
+    3. 对等体配置文件将创建在
 
         ```
         /armbian/wireguard/config/wg_confs/peer_laptop.conf
         ```
-    4. Scan the QR code (for mobile) or transfer .conf to your client system.
+    4. 扫描二维码（用于移动设备）或将 .conf 传输到您的客户端系统。
 
-    5. Connect the client using the configuration.
+    5. 使用配置连接客户端。
 
-=== "Client"
+=== "客户端"
 
     1. Launch `armbian-config --cmd WRG002`.
 
-    2. You will be asked to edit or paste a valid WireGuard configuration.
+    2. 系统将要求您编辑或粘贴有效的 WireGuard 配置。
 
-    3. Provide the client configuration in this format:
+    3. 以以下格式提供客户端配置：
 
     ```sh
     [Interface]
@@ -67,28 +67,28 @@ armbian-config --cmd WRG001
     PersistentKeepalive = 25
     ```
 
-    4. The configuration will be saved to:
+    4. 配置将保存到：
 
         ```
         /armbian/wireguard/config/wg_confs/client.conf
         ```
 
-    5. When prompted, enter the local LAN subnets you wish to route via VPN (e.g., `10.0.10.0/24,192.168.0.0/16`).
+    5. 当提示时，输入您希望通过 VPN 路由的本地 LAN 子网 (e.g., `10.0.10.0/24,192.168.0.0/16`).
 
-    6. The VPN container will be started and routing rules will be generated accordingly.
+    6. VPN 容器将启动，路由规则将相应生成。
 
-    7. Routing will be restored automatically on boot via systemd service.
+    7. 路由将通过 systemd 服务在启动时自动恢复。
 
-=== "Access to the server from internet"
+=== "从互联网访问服务器"
 
-    Remember to open/forward the port 51820 (UDP) through NAT on your router.
+    记住在路由器上通过 NAT 打开/转发端口 51820 (UDP)。
     
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/wireguard`
-    - Site configuration directory: `/armbian/wireguard/config`
+    - 安装目录： `/armbian/wireguard`
+    - 站点配置目录： `/armbian/wireguard/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f wireguard
@@ -96,22 +96,22 @@ armbian-config --cmd WRG001
 <!--- footer STOP from tools/include/markdown/WRG001-footer.md --->
 
 
-~~~ bash title="WireGuard VPN client:"
+~~~ bash title="WireGuard VPN 客户端："
 armbian-config --cmd WRG002
 ~~~
 
 
-~~~ bash title="WireGuard remove:"
+~~~ bash title="移除 WireGuard:"
 armbian-config --cmd WRG003
 ~~~
 
 
-~~~ bash title="WireGuard VPN server QR codes for clients:"
+~~~ bash title="WireGuard VPN 服务器客户端二维码："
 armbian-config --cmd WRG004
 ~~~
 
 
-~~~ bash title="WireGuard purge with data folder:"
+~~~ bash title="清除 WireGuard 及数据文件夹:"
 armbian-config --cmd WRG005
 ~~~
 
@@ -123,7 +123,7 @@ armbian-config --cmd WRG005
 ## ZeroTier
 
 
-ZeroTier connect devices over your own private network in the world.
+ZeroTier 通过您自己的全球私有网络连接设备。
 
 
 <!--- section image START from tools/include/images/ZTR001.png --->

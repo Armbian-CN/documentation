@@ -1,25 +1,25 @@
-# Build Switches
+# 构建开关
 
-These parameters are meant to be applied to the `./compile.sh` command. They are **all** optional. They can also be added to your [build configuration file](Developer-Guide_Build-Preparation.md#providing-build-configuration) to save time. Default values are marked **bold** if applicable.
+这些参数旨在应用于 `./compile.sh` 命令。它们**全部**是可选的。它们也可以添加到您的[构建配置文件](Developer-Guide_Build-Preparation.md#providing-build-configuration)中以节省时间。如果适用，默认值标记为**粗体**。
 
-### User space
+### 用户空间
 
 **BOARD** ( `string` )
 
-Set the name of the board manually to skip the dialog prompt. Name of the board is [a filename without extension](https://github.com/armbian/build/tree/main/config/boards).
+手动设置板卡名称以跳过对话框提示。板卡名称是[不带扩展名的文件名](https://github.com/armbian/build/tree/main/config/boards)。
 
 **BRANCH** ( `string` )
 
 - `vendor`
 - `legacy`
-- `current` (recommended)
+- `current` (推荐)
 - `edge`
 
-Set kernel and U-Boot branch manually to skip dialog prompt
+手动设置内核和 U-Boot 分支以跳过对话框提示
 
-!!! tip "Note"
+!!! tip "注意"
 
-    Some branches may not be available for all devices.
+    某些分支可能不适用于所有设备。
 
 **RELEASE** ( `string` )
 
@@ -29,38 +29,38 @@ Set kernel and U-Boot branch manually to skip dialog prompt
 - `jammy`
 - `noble`
 
-Set packages release base manually to skip dialog prompt. Check here for [currently available releases](https://github.com/armbian/build/tree/main/config/distributions).
+手动设置软件包发布基础以跳过对话框提示。在此处查看[当前可用的发布版本](https://github.com/armbian/build/tree/main/config/distributions)。
 
-!!! tip "Note"
+!!! tip "注意"
 
-    Only stable and/or LTS upstream Debian or Ubuntu releases are officially supported. Others might work or not.
+    仅正式支持稳定和/或 LTS 上游 Debian 或 Ubuntu 发布版本。其他可能有效或无效。
 
 **BUILD_MINIMAL** ( `string` )
 
-- `yes`: build a bare CLI image suitable for application deployment. This option is **not compatible** with `BUILD_DESKTOP="yes"`
-- `no`: (default)
+- `yes`: 构建适合应用程序部署的裸 CLI 镜像。此选项**与** `BUILD_DESKTOP="yes"` **不兼容**
+- `no`: (默认)
 
 **BSPFREEZE** ( `string` )
 
-- `yes`: freeze (from upgrade) armbian firmware packages when building images (U-Boot, kernel, DTB, BSP)
-- `no`: (default)
+- `yes`: 在构建镜像时冻结（从升级）armbian 固件包（U-Boot、内核、DTB、BSP）
+- `no`: (默认)
 
 **INSTALL_HEADERS** ( `string` )
 
-- `yes`: pre-install kernel headers
-- `no`: (default)
+- `yes`: 预安装内核头文件
+- `no`: (默认)
 
 <hr>
 
-### Networking
+### 网络
 
 **NETWORKING_STACK** ( `string` )
 
 - `network-manager`
 - `systemd-networkd`
-- `none` (to not-add any networking extensions)
+- `none` (不添加任何网络扩展)
 
-Installs desired networking stack. If the parameter is undefined, it sets `systemd-networkd` for minimal images (MINIMAL=yes) and `network-manager` for the rest. Time synchronization is also changed; chrony is installed with network-manager, while systemd-timesyncd is used with systemd-networkd. In both cases, we control network settings using **Netplan**.
+安装所需的网络堆栈。如果参数未定义，它为最小镜像（MINIMAL=yes）设置 `systemd-networkd`，为其余镜像设置 `network-manager`。时间同步也会更改；chrony 与 network-manager 一起安装，而 systemd-timesyncd 与 systemd-networkd 一起使用。在这两种情况下，我们使用 **Netplan** 控制网络设置。
 
 !!! example "Build switch example"
 
@@ -70,13 +70,13 @@ Installs desired networking stack. If the parameter is undefined, it sets `syste
 
 <hr>
 
-### Host environment
+### 主机环境
 
 **EXPERT** ( `string` )
 
 - `yes`
 
-Show development features and boards regardless of their support status in interactive mode.
+在交互模式下显示开发功能和板卡，无论其支持状态如何。
 
 **CLEAN_LEVEL** ( `comma-separated list` )
 
@@ -160,18 +160,18 @@ Example:
 
 <hr>
 
-### Filesystem
+### 文件系统
 
 **ROOTFS_TYPE** ( `string` )
 
-- `ext4` (default)
+- `ext4` (默认)
 - `f2fs`
 - `btrfs`
 - `nilfs2`
 - `xfs`
 - `nfs`
 
-Create image with different root filesystems instead of default `ext4`. Requires setting `FIXED_IMAGE_SIZE` to something smaller than the size of your SD card for `F2FS`
+使用不同的根文件系统创建镜像，而不是默认的 `ext4`。对于 `F2FS`，需要将 `FIXED_IMAGE_SIZE` 设置为小于 SD 卡大小的值
 
 **BTRFS_COMPRESSION** ( `string` )
 
@@ -226,18 +226,18 @@ CRYPTROOT_PARAMETERS="custom cryptsetup options" # Default: --pbkdf pbkdf2
 
 <hr>
 
-### Advanced
+### 高级
 
 **INCLUDE_HOME_DIR** ( `string` )
 
 - `yes`
-- `no` (default)
+- `no` (默认)
 
-Include directories created inside /home in final image.
+在最终镜像中包含在 /home 内创建的目录。
 
-**ENABLE_EXTENSIONS** ( `comma-separated list` )
+**ENABLE_EXTENSIONS** ( `逗号分隔列表` )
 
-[Extensions](/Developer-Guide_Extensions/) allows to extend the Armbian build system without overloading the core with specific functionality. Extensions, stored in folder `extensions` are called
+[扩展](/Developer-Guide_Extensions/)允许扩展 Armbian 构建系统，而不会用特定功能使核心过载。存储在 `extensions` 文件夹中的扩展被调用
 
 !!! example "Build switch example"
 
@@ -320,9 +320,9 @@ Example:
 ./compile.sh SHARE_LOG=yes
 ```
 
-# Build options below need to be retested and added above (COULD BE DEPRECATED)
+# 下面的构建选项需要重新测试并添加到上面（可能已弃用）
 
-:warning: DO NOT USE! Obsolete documentation, new documentation above is in progress.
+:warning: 请勿使用！过时的文档，上面的新文档正在进行中。
 
 - **KERNEL_KEEP_CONFIG** ( yes | no ):
   - yes: use kernel config file from previous compilation for the same branch, device family, and version
@@ -334,12 +334,12 @@ Example:
   - yes: prompt right before the compilation starts to make changes to the source code for both U-Boot and kernel. From these changes, patch files will be created and placed in the `output` directory. If you want these patches included in a normal run (without CREATE_PATCHES to say), these files must be copied to the appropriate directories. Also, see [user-provided patches](https://docs.armbian.com/Developer-Guide_User-Configurations/#user-provided-patches).
 - **EXT=rkdevflash** to flash Rockchip images to eMMC either during image build or separately with flash CLI command ([only works bare Linux, not Docker](https://github.com/armbian/build/pull/5058))
 
-## Hidden options to minimize user input for build automation
+## 用于最小化构建自动化用户输入的隐藏选项
 
-- **ARMBIAN_CACHE_ROOTFS_PATH** ( `string` ): bind mount cache/rootfs to defined folder
-- **ARMBIAN_CACHE_TOOLCHAIN_PATH** ( `string` ): bind mount cache/toolchain path to defined folder
+- **ARMBIAN_CACHE_ROOTFS_PATH** ( `string` ): 将 cache/rootfs 绑定挂载到定义的文件夹
+- **ARMBIAN_CACHE_TOOLCHAIN_PATH** ( `string` ): 将 cache/toolchain 路径绑定挂载到定义的文件夹
 
-## Hidden options for advanced users (default values are marked **bold**)
+## 高级用户的隐藏选项（默认值标记为**粗体**）
 
 - **USERPATCHES_PATH** ( **userpatches/** ): set alternate path for the location of the `userpatches` folder
 - **SKIP_EXTERNAL_TOOLCHAINS** ( yes | **no** ): don't download and use Linaro toolchains, by default placed in cache/toolchain (and configurable with **ARMBIAN_CACHE_TOOLCHAIN_PATH**)

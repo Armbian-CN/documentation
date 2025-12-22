@@ -1,84 +1,84 @@
-<h2>Board Maintainers Procedures and Guidelines</h2>
+<h2>板卡维护者程序和指南</h2>
 <p>
-	This topic should give you as new board maintainers a brief overview about what you should do, must do, and can do. What you as maintainer can expect from Armbian and what we expect from you.
+	本主题旨在为新板卡维护者提供简要概述，说明您应该做什么、必须做什么以及可以做什么。作为维护者，您可以从 Armbian 获得什么，以及我们对您的期望。
 </p>
 
 <p>
-<h2><strong>Requirements:</strong></h2>
+<h2><strong>要求：</strong></h2>
 </p>
 
 <p>
-	Even though you became a maintainer already just to make sure everything is set.
+	即使您已经成为维护者，也请确保一切已设置妥当。
 </p>
 
 
 <ul>
 	<li>
-		You <strong>must </strong>have access to the hardware you applied to maintain
+		您<strong>必须</strong>拥有您申请维护的硬件设备
 	</li>
 	<li>
-		You <strong>must </strong>have a Github ID which should be listed in the <a href="https://docs.armbian.com/Release_Board-Maintainers/" rel="external nofollow">documentation</a>
+		您<strong>必须</strong>拥有一个 Github ID，该 ID 应列在<a href="https://docs.armbian.com/Release_Board-Maintainers/" rel="external nofollow">文档</a>中
 	</li>
 	<li>
-		You <strong>must </strong>have a forums account (you already have obviously) which should be listed in the <a href="https://docs.armbian.com/Release_Board-Maintainers/" rel="external nofollow">documentation</a>. If not let me know.
+		您<strong>必须</strong>拥有一个论坛账户（显然您已经有了），该账户应列在<a href="https://docs.armbian.com/Release_Board-Maintainers/" rel="external nofollow">文档</a>中。如果没有，请告知我。
 	</li>
-    <li>You <strong>must </strong> have an Jira account and keep track of issues filed for your board</li>
-        <li> You <strong>must </strong> make sure Armbian Management has been informed of all of the above IDs for our documentation</li>
+    <li>您<strong>必须</strong>拥有一个 Jira 账户，并跟踪为您的板卡提交的问题</li>
+        <li> 您<strong>必须</strong>确保 Armbian 管理团队已获知上述所有 ID，以便我们的文档记录</li>
     <li>
-		You <strong>should </strong>know Armbian basics like how to get an Armbian image run on your hardware and do basic debugging, ideally via serial console
+		您<strong>应该</strong>了解 Armbian 基础知识，例如如何在您的硬件上运行 Armbian 镜像并进行基本调试，最好通过串口控制台
 	</li>
 	<li>
-		Knowledge in development, writing code and so on is optional (but of course welcome ;-))
+		开发、编写代码等方面的知识是可选的（但当然欢迎 ;-)）
 	</li>
 </ul>
 
-<i><b>If you are a new maintainer, please make sure you have submitted your IDs and information using our maintainer registry form: <a href="https://www.armbian.com/maintainer-registry/">Here</a></b></i>
+<i><b>如果您是新维护者，请确保您已使用我们的维护者注册表提交了您的 ID 和信息：<a href="https://www.armbian.com/maintainer-registry/">这里</a></b></i>
 
 <p>
-<h2><strong>Maintaining:</strong></h2>
+<h2><strong>维护工作：</strong></h2>
 </p>
 
 <p>
-    <b>So all requirements are met and you are a maintainer now. Now what?</b>
+    <b>所有要求都已满足，您现在是一名维护者了。接下来该做什么？</b>
 </p>
 
 <p>
-	Maintainers must not necessarily be persons with development experience. They act as a intersection between end-users and the development team and serve the developers in<em> best-effort</em> manner. They are encouraged to answer basic/simple user questions (if possible, also<em> best effort</em>) without having to bother the development team. They are allowed to record bugs but are not allowed to escalate bugs. Team leaders do.
+	维护者不一定需要具备开发经验。他们充当最终用户和开发团队之间的桥梁，以<em>尽力而为</em>的方式为开发团队服务。鼓励他们回答基本/简单的用户问题（如果可能，也是<em>尽力而为</em>），而不必打扰开发团队。他们可以记录错误，但不允许升级错误。团队负责人可以这样做。
 </p>
 
 <p>
-	Take note that it is still up to development team&#39;s discretion what gets attention since Armbian has to plan carefully how to spend its very limited resources.
+	请注意，由于 Armbian 必须仔细规划如何使用其非常有限的资源，因此哪些问题会得到关注仍由开发团队决定。
 </p>
 
 <ul>
 	<li>
-		You <strong>must </strong>participate in release process:<br>
-		Ideally you attend to the release meetings that usually happen four times a year about a month before release date (end of February, May, August, November). On that occasion you are given the chance to point out critical issues with your board. A typical agenda looks like this: <a href="https://docs.armbian.com/Process_Release-Model/#agenda" ipsnoembed="true" rel="external nofollow"> https://docs.armbian.com/Process_Release-Model/#agenda</a><br>
+		您<strong>必须</strong>参与发布流程：<br>
+		理想情况下，您应参加通常在发布日期前一个月（2 月底、5 月、8 月、11 月）举行的发布会议，每年四次。届时，您有机会指出您板卡的关键问题。典型的议程如下：<a href="https://docs.armbian.com/Process_Release-Model/#agenda" ipsnoembed="true" rel="external nofollow"> https://docs.armbian.com/Process_Release-Model/#agenda</a><br>
 		<br>
-		However, while the meeting participation is optional you &quot;<strong>must </strong>sign-off that device has been tested, is stable, and ready for release during release process&quot;.
-		This basically means you take the <abbr title="Release candidate">RC</abbr>-images we provide and test them as best as you can for their functionality hardware-wise:
+		但是，虽然参加会议是可选的，但您<strong>必须</strong>在发布流程中签署确认设备已测试、稳定并准备好发布。
+		这基本上意味着您需要获取我们提供的<abbr title="Release candidate">RC</abbr>（候选发布）镜像，并尽可能测试其硬件功能：
         <ul>
-            <li>Does the board boot to both CLI and Desktop?</li>
-            <li>Is the desktop usable?</li>
-            <li>Does USB work? (at all or partially)</li>
-            <li>Other common use cases</li>
+            <li>板卡能否启动到 CLI 和桌面环境？</li>
+            <li>桌面是否可用？</li>
+            <li>USB 是否工作？（完全或部分）</li>
+            <li>其他常见用例</li>
         </ul><br>
-        If something does not work, this is fine also and totally normal. The important part is that it is documented and we get notified about the issues.
+        如果某些功能不工作，这也是正常的。重要的是要记录下来，并通知我们这些问题。
         
-During each release you will be expected to fill out  the following form: <a href="https://www.armbian.com/rc-testing/" ipsnoembed="true" rel="external nofollow">Release Testing Form</a>
+在每次发布期间，您需要填写以下表单：<a href="https://www.armbian.com/rc-testing/" ipsnoembed="true" rel="external nofollow">发布测试表单</a>
     </li>
 </ul>
 <ul>
  <li>
-		You <strong>should </strong>follow the <a href="https://github.com/armbian/build/commits/master" rel="external nofollow">commit history</a> on Github. For once you may learn something about how things work both development-wise and behind the scenes in general and also may notice changes that affect the hardware/board you are dealing with. 
+		您<strong>应该</strong>关注 Github 上的<a href="https://github.com/armbian/build/commits/master" rel="external nofollow">提交历史</a>。这样您可以了解开发方面和幕后工作的一般情况，也可能注意到影响您正在处理的硬件/板卡的更改。
 	</li>
 	<li>
-		While not required, you <strong>should </strong>have a <a href="https://docs.armbian.com/Developer-Guide_Build-Preparation/" rel="external nofollow">build environment</a> setup so you can build images with the most recent images and test them right away. Your feedback, either positive or negative, is very welcome. You are free to add comments to every commit and pull request.
+		虽然不是必需的，但您<strong>应该</strong>设置一个<a href="https://docs.armbian.com/Developer-Guide_Build-Preparation/" rel="external nofollow">构建环境</a>，以便您可以使用最新的镜像构建镜像并立即测试。您的反馈，无论是正面的还是负面的，都非常欢迎。您可以自由地在每次提交和拉取请求中添加评论。
         <br>
         <br>
-		Ideally you have multiple microSD cards laying around to test regular updates on current releases and nightly without having to re-flash the same card every time to switch between branches.<br><br>
-		Alternatively you can grab auto-built images from the build train once available: <a href="https://github.com/armbian/build/releases" rel="external nofollow">https://github.com/armbian/build/releases</a><br><br>
-		Take note that the building process takes quite a while so you might be faster using your own build environment.
+		理想情况下，您应该准备多张 microSD 卡，以便测试当前版本和夜间版本的常规更新，而不必每次切换分支时都重新刷写同一张卡。<br><br>
+		或者，您可以在可用时从构建流水线获取自动构建的镜像：<a href="https://github.com/armbian/build/releases" rel="external nofollow">https://github.com/armbian/build/releases</a><br><br>
+		请注意，构建过程需要相当长的时间，因此使用您自己的构建环境可能会更快。
 	</li>
 </ul>   
 </ul>
@@ -86,91 +86,91 @@ During each release you will be expected to fill out  the following form: <a hre
 
 <ul>
 	<li>
-		You <strong>must</strong> provide <em>&quot;best effort&quot;</em> support in the forum:<br>
-		Do not let that wording intimidate you. This is not a complicated task. Regarding forums this can include things like
+		您<strong>必须</strong>在论坛中提供<em>"尽力而为"</em>的支持：<br>
+		不要让这个措辞吓到您。这不是一项复杂的任务。关于论坛，这可能包括：
 		<ul>
 			<li>
-				answering obvious questions (for example by pointing to our documentation, ideally directly to the solution page),
+				回答明显的问题（例如通过指向我们的文档，最好直接指向解决方案页面），
 			</li>
 			<li>
-				let the questioner know that additional information is needed for further debugging (e.g. request &quot;armbianmonitor -u&quot; output) or
+				让提问者知道需要更多信息以进行进一步调试（例如请求 "armbianmonitor -u" 输出），或
 			</li>
 			<li>
-				for upgrade issues, ask if they can recreate the issue with a fresh untouched image from: <a href="https://www.armbian.com/download/" ipsnoembed="true" rel="external nofollow">https://www.armbian.com/download/</a>
+				对于升级问题，询问他们是否可以使用来自以下地址的全新未修改镜像重现该问题：<a href="https://www.armbian.com/download/" ipsnoembed="true" rel="external nofollow">https://www.armbian.com/download/</a>
 			</li>
-            <li> If you need additional direction on dealing with an issue contact <em>Werner</em> on the forums or Discord.</li>
+            <li> 如果您在处理问题时需要额外指导，请在论坛或 Discord 上联系<em>Werner</em>。</li>
 		</ul>
 	</li>
 </ul>
 <ul>
 	<li>
-		You <strong>must </strong>provide <em>&quot;best effort&quot;</em> support in Jira:<br>
+		您<strong>必须</strong>在 Jira 中提供<em>"尽力而为"</em>的支持：<br>
 		<ul>
 			<li>
-				Review submitted issues for you board made by Armbian's contributors
+				审查 Armbian 贡献者为您的板卡提交的问题
 			</li>
 			<li>
-				For upgrade issues, ask if they can recreate the issue with a fresh untouched image from: <a href="https://www.armbian.com/download/" ipsnoembed="true" rel="external nofollow">https://www.armbian.com/download/</a>
+				对于升级问题，询问他们是否可以使用来自以下地址的全新未修改镜像重现该问题：<a href="https://www.armbian.com/download/" ipsnoembed="true" rel="external nofollow">https://www.armbian.com/download/</a>
 			</li>
-            <li> If you have questions, concerns or are not sure about something, you can tag the issue for <em>@Tenkawa</em> or <em>@TheLinuxBug</em> to review</li>
+            <li> 如果您有疑问、担忧或不确定某些事情，可以在问题中标记<em>@Tenkawa</em>或<em>@TheLinuxBug</em>进行审查</li>
             		</ul>
 	</li>
 </ul>
 
 <p>
-<h2><strong>Jira and Forum expectations:</strong></h2>
+<h2><strong>Jira 和论坛期望：</strong></h2>
 </p>
 
-<strong>Low priority</strong> issues are usually attended to and patched by the community. If the issue has existed for more than a release, you can create a Jira ticket for it. However the expectation is the issue will be low priority and may not be processed for some time. Issues such as, but not limited to, should be considered low priority:
+<strong>低优先级</strong>问题通常由社区关注和修复。如果问题存在超过一个发布周期，您可以为其创建 Jira 工单。但是，预期该问题将是低优先级的，可能在一段时间内不会被处理。以下问题（但不限于）应被视为低优先级：
 <ul>
-    <li>Wifi (this includes missing modules, AP mode, etc)<br></li>
-    <li>Bluetooth<br></li>
+    <li>Wifi（包括缺失模块、AP 模式等）<br></li>
+    <li>蓝牙<br></li>
     <li>GPIO<br></li>
     <li>i2c</li>
-    <li>Hardware accelerators, including crypto or VPU (video acceleration)</li>
-    <li>DTB overlays (required for i2c devices, LCD displays, etc)</li>
+    <li>硬件加速器，包括加密或 VPU（视频加速）</li>
+    <li>DTB 覆盖层（i2c 设备、LCD 显示器等所需）</li>
 </ul>
 
 
 
-For <strong>high priority</strong> items you can create a Jira ticket so that when developers are able, they can process it. If you are going to create a Jira ticket, please be sure to collect as much information about the issue as possible first. If more information will be needed to process the issue, you should reply to the user asking for that additional information and make sure it is included in the ticket. Issues like these should be considered a higher priority:
+对于<strong>高优先级</strong>项目，您可以创建 Jira 工单，以便开发人员能够处理时进行处理。如果您要创建 Jira 工单，请确保首先收集尽可能多的问题信息。如果需要更多信息来处理问题，您应该回复用户要求提供这些额外信息，并确保将其包含在工单中。以下问题应被视为较高优先级：
 <ul>
-    <li>Image does not boot<br></li>
-    <li>Image is corrupt<br></li>
-    <li>Packages in the image are corrupt<br></li>
-    <li>SDcard or eMMc support is not functioning as expected<br></li>
+    <li>镜像无法启动<br></li>
+    <li>镜像损坏<br></li>
+    <li>镜像中的软件包损坏<br></li>
+    <li>SD 卡或 eMMc 支持未按预期工作<br></li>
 </ul>
 
 
-<strong> What should you do if you run into an issue on the forum?</strong>
+<strong> 如果您在论坛上遇到问题，应该怎么做？</strong>
 <ul>
-    <li> If the issues is affecting a lot of people, you can create a Jira ticket for the issue to make sure it is reported and seen by developers.</li>
-    <li> If you report an issue and you feel it is important, after 8 weeks you can tag (@Tenkawa) in an reply to the ticket and ask for him to review. </li>
-    <li> If the issue is important it will be directed to management. If it is deemed not important, you will get a reply stating that we do not have a timeline for the fix and that it will be handled by volunteers when/if possible.</li>
+    <li> 如果问题影响很多人，您可以为该问题创建 Jira 工单，以确保它被报告并被开发人员看到。</li>
+    <li> 如果您报告了一个问题并认为它很重要，8 周后您可以在工单回复中标记 (@Tenkawa) 并要求他审查。</li>
+    <li> 如果问题很重要，它将被转交给管理层。如果被认为不重要，您将收到回复，说明我们没有修复时间表，如果可能，将由志愿者处理。</li>
 </ul>
 
-<strong>What should you do if there is a long standing Jira ticket?</strong>
+<strong>如果有长期存在的 Jira 工单，您应该怎么做？</strong>
 <ul>
-     <li>If you see an issue and you feel it is important, after 8 weeks you can tag (@Tenkawa) in an reply to the ticket and ask for him to review. </li>
-    <li> If the issue is important it will be directed to management, if it is deemed not important, you will get a reply stating that we don't have a timeline for the fix and that it will be handled by volunteers when possible.</li>
+     <li>如果您看到一个问题并认为它很重要，8 周后您可以在工单回复中标记 (@Tenkawa) 并要求他审查。</li>
+    <li> 如果问题很重要，它将被转交给管理层；如果被认为不重要，您将收到回复，说明我们没有修复时间表，如果可能，将由志愿者处理。</li>
 </ul>
 <p>
-<h2><strong>Losing support status:</strong></h2>
+<h2><strong>失去支持状态：</strong></h2>
 </p>
 <p>
-	As mentioned in the board support rules the support status of a board will be revoked for <strong>at least</strong> the current <strong>and </strong>upcoming release cycle(s) if a &quot;<strong>must</strong>&quot; of the Maintaining section above is not fulfilled.
+	如板卡支持规则中所述，如果上述维护部分的"<strong>必须</strong>"要求未得到满足，板卡的支持状态将被撤销，<strong>至少</strong>包括当前<strong>和</strong>即将到来的发布周期。
 </p>
 
 <p>
-    <b><i>As an example:</i></b> August 30th is release date for 22.08 release, sign-off dead line is 21th. If maintainer misses the <abbr title="Release candidate"><abbr title="Release candidate">RC</abbr></abbr> sign-off window the board is demoted to <abbr title="Community supported Chip - no official support"><abbr title="Community supported Chip - no official support">CSC</abbr></abbr> for both 22.08 and 22.11 releases.
+    <b><i>举例：</i></b> 8 月 30 日是 22.08 版本的发布日期，签署截止日期是 21 日。如果维护者错过了<abbr title="Release candidate"><abbr title="Release candidate">RC</abbr></abbr>（候选发布）签署窗口，该板卡将被降级为<abbr title="Community supported Chip - no official support"><abbr title="Community supported Chip - no official support">CSC</abbr></abbr>（社区支持芯片 - 无官方支持），适用于 22.08 和 22.11 两个版本。
 </p>
 
 <p>
-	The development team may grant exceptions on their discretion.
+	开发团队可以根据其判断授予例外。
 </p>
 
 <p>
-<h2><strong>Armbian&#39;s assistance:</strong></h2>
+<h2><strong>Armbian 的协助：</strong></h2>
 </p>
 
-If you have questions about maintainer-ship or want to learn more deeper insights about the build framework and such Armbian will provide you with all information in <em>best-effort</em>. If time allows we can explain and teach you personally various aspects about the project. Otherwise, if  you want to learn more about the build framework, dive in, play with it and <a href="https://docs.armbian.com/Developer-Guide_Build-Preparation/" rel="external nofollow">read the documenenation</a>. Also if you have other concerns please do not hesitate to reach out via forums, IRC or Discord. Armbian cares about the people who care about Armbian&nbsp; <span><img alt=":)" data-emoticon="true" height="20" loading="lazy" src="https://forum.armbian.com/uploads/emoticons/default_smile.png" srcset="https://forum.armbian.com/uploads/emoticons/smile@2x.png 2x" title=":)" width="20"></span>
+如果您对维护工作有疑问，或想了解更多关于构建框架的深入见解，Armbian 将以<em>尽力而为</em>的方式为您提供所有信息。如果时间允许，我们可以亲自向您解释和教授项目的各个方面。否则，如果您想了解更多关于构建框架的信息，请深入其中，尝试使用它并<a href="https://docs.armbian.com/Developer-Guide_Build-Preparation/" rel="external nofollow">阅读文档</a>。另外，如果您有其他担忧，请随时通过论坛、IRC 或 Discord 联系我们。Armbian 关心那些关心 Armbian 的人&nbsp; <span><img alt=":)" data-emoticon="true" height="20" loading="lazy" src="https://forum.armbian.com/uploads/emoticons/default_smile.png" srcset="https://forum.armbian.com/uploads/emoticons/smile@2x.png 2x" title=":)" width="20"></span>

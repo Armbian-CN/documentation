@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Home Automation for control home appliances
+# 用于控制家用电器的家庭自动化
 
 ## Domoticz
 
 
-Domoticz open source home automation
+Domoticz 开源家庭自动化
 
 
 <!--- section image START from tools/include/images/DOM001.png --->
@@ -18,16 +18,16 @@ Domoticz open source home automation
 <!--- header START from tools/include/markdown/DOM001-header.md --->
 Domoticz is an open-source home automation platform that allows you to control and monitor smart devices in your home. It supports a wide range of devices, including lights, sensors, thermostats, and cameras. Through its web interface or mobile app, you can set up automation rules and schedules, providing greater convenience and energy efficiency. It’s customizable, flexible, and can be run on a variety of hardware platforms supported by Armbian.
 
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8780**:
+    Web 界面可通过端口 **8780**:
 
     - URL: `https://<your.IP>:8780`
-    - Username/Password: admin / domoticz
+    - 用户名/密码： admin / domoticz
 
-=== "Directories"
+=== "目录"
 
-    - Config directory: `/armbian/domoticz`
+    - 配置目录： `/armbian/domoticz`
 
 === "Advanced setup"
 
@@ -46,12 +46,12 @@ armbian-config --cmd DOM001
 ~~~
 
 
-~~~ bash title="Domoticz remove:"
+~~~ bash title="移除 Domoticz:"
 armbian-config --cmd DOM002
 ~~~
 
 
-~~~ bash title="Domoticz purge with data folder:"
+~~~ bash title="清除 Domoticz 及数据文件夹:"
 armbian-config --cmd DOM003
 ~~~
 
@@ -61,7 +61,7 @@ armbian-config --cmd DOM003
 ## EVCC
 
 
-EVCC - solar charging automation
+EVCC - 太阳能充电自动化
 
 
 <!--- section image START from tools/include/images/EVCC01.png --->
@@ -85,19 +85,19 @@ armbian-config --cmd EVCC01
 
 
 <!--- footer START from tools/include/markdown/EVCC01-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **7070**:
+    Web 界面可通过端口 **7070**:
 
     - URL: `https://<your.IP>:7070`
-    - Admin password is generated at first web interface login
+    管理员密码在首次 Web 界面登录时生成
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/evcc`
-    - Site configuration directory: `/armbian/evcc/evcc.yaml`
+    - 安装目录： `/armbian/evcc`
+    - 站点配置目录： `/armbian/evcc/evcc.yaml`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f evcc
@@ -106,12 +106,12 @@ armbian-config --cmd EVCC01
 <!--- footer STOP from tools/include/markdown/EVCC01-footer.md --->
 
 
-~~~ bash title="EVCC - solar charging automation remove:"
+~~~ bash title="移除 EVCC - 太阳能充电自动化:"
 armbian-config --cmd EVCC02
 ~~~
 
 
-~~~ bash title="EVCC purge with data folder:"
+~~~ bash title="清除 EVCC 及数据文件夹:"
 armbian-config --cmd EVCC03
 ~~~
 
@@ -121,7 +121,7 @@ armbian-config --cmd EVCC03
 ## openHAB
 
 
-openHAB empowering the smart home
+openHAB 赋能智能家居
 
 
 <!--- section image START from tools/include/images/HAB001.png --->
@@ -140,23 +140,23 @@ armbian-config --cmd HAB001
 
 
 <!--- footer START from tools/include/markdown/HAB001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **2080**:
+    Web 界面可通过端口 **2080**:
 
     - URL: `https://<your.IP>:2080`
-    - Username/Password: Are set at first web interface login
+    - 用户名/密码： Are set at first web interface login
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/openhab`
-    - Site configuration directory: `/armbian/openhab/conf`
+    - 安装目录： `/armbian/openhab`
+    - 站点配置目录： `/armbian/openhab/conf`
     - Userdata directory: `/armbian/openhab/userdata`
     - Addons directory: `/armbian/openhab/addons`
 
     See also [openHAB file locations](https://www.openhab.org/docs/installation/linux.html#file-locations).
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f openhab
@@ -165,12 +165,12 @@ armbian-config --cmd HAB001
 <!--- footer STOP from tools/include/markdown/HAB001-footer.md --->
 
 
-~~~ bash title="openHAB remove:"
+~~~ bash title="移除 openHAB:"
 armbian-config --cmd HAB002
 ~~~
 
 
-~~~ bash title="openHAB purge with data folder:"
+~~~ bash title="清除 openHAB 及数据文件夹:"
 armbian-config --cmd HAB003
 ~~~
 
@@ -180,7 +180,7 @@ armbian-config --cmd HAB003
 ## Home Assistant
 
 
-Home Assistant open source home automation
+Home Assistant 开源家庭自动化
 
 
 <!--- section image START from tools/include/images/HAS001.png --->
@@ -215,18 +215,18 @@ armbian-config --cmd HAS001
 
 
 <!--- footer START from tools/include/markdown/HAS001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8123**:
+    Web 界面可通过端口 **8123**:
 
     - URL: `https://<your.IP>:8123`
-    - Username/Password: Are set at first web interface login
+    - 用户名/密码： Are set at first web interface login
 
-=== "Directories"
+=== "目录"
 
     Home Assistant on Armbian runs supervised in a Docker container. This secures same functionality as stock HAOS.
 
-    - Config directory: `/armbian/haos`
+    - 配置目录： `/armbian/haos`
 
 === "Armbian advantages"
 
@@ -244,12 +244,12 @@ armbian-config --cmd HAS001
 <!--- footer STOP from tools/include/markdown/HAS001-footer.md --->
 
 
-~~~ bash title="Home Assistant remove:"
+~~~ bash title="移除 Home Assistant:"
 armbian-config --cmd HAS002
 ~~~
 
 
-~~~ bash title="Home Assistant purge with data folder:"
+~~~ bash title="清除 Home Assistant 及数据文件夹:"
 armbian-config --cmd HAS003
 ~~~
 

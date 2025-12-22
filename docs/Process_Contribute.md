@@ -1,72 +1,72 @@
-# Collaborate on the project
+# 参与项目协作
 
-## Overview
+## 概述
 
-1. [Fork](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo) the project.
-1. Make one or more well commented and clean commits to the repository. 
-1. Perform a [pull request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) in Github's web interface.
+1. [Fork](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo) 项目。
+1. 向仓库提交一个或多个注释良好且干净的提交。 
+1. 在 Github 的 Web 界面中执行 [pull request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request)。
 
-If it is a new feature request, do not start the coding first. Remember to [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) to discuss the new feature. If you want to [add code to someone else pull request](https://tighten.co/blog/adding-commits-to-a-pull-request/). Also check collection of [git tips](https://github.com/git-tips/tips) which will make your life easier.
+如果是新功能请求，请先不要开始编码。记住要[打开一个 issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) 来讨论新功能。如果您想[向其他人的 pull request 添加代码](https://tighten.co/blog/adding-commits-to-a-pull-request/)。还要查看[git 技巧集合](https://github.com/git-tips/tips)，这将使您的生活更轻松。
 
-If you are struggling, check [WEB](https://www.exchangecore.com/blog/contributing-concrete5-github) or [CLI](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github) step-by-step guide on contributing.
+如果您遇到困难，请查看 [WEB](https://www.exchangecore.com/blog/contributing-concrete5-github) 或 [CLI](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github) 分步贡献指南。
 
-## Source code
+## 源代码
 
-- Armbian build framework: <https://github.com/armbian/build>
-- Armbian configuration utility: <https://github.com/armbian/configng>
-- Armbian documentation: <https://github.com/armbian/documentation>
+- Armbian 构建框架：<https://github.com/armbian/build>
+- Armbian 配置工具：<https://github.com/armbian/configng>
+- Armbian 文档：<https://github.com/armbian/documentation>
 
 
-## Adding a new board?
+## 添加新板卡？
 
-There are no detailed instructions on how to add a new board or even a whole new board family to the build script yet. However there are a few commits / pull requests that give clues how to achieve that like
+目前还没有关于如何向构建脚本添加新板卡甚至整个新板卡系列的详细说明。但是有一些提交/拉取请求提供了如何实现这一点的线索，例如
 
 - [https://github.com/armbian/build/pull/3176/files](https://github.com/armbian/build/pull/3176/files)
 - [https://github.com/armbian/build/pull/3138/files](https://github.com/armbian/build/pull/3138/files)
 
-## Board maintainer
+## 板卡维护者
 
-If you are interested in being a maintainer please review [Board Support Rules](/User-Guide_Board-Support-Rules/). Then [apply here](https://forum.armbian.com/staffapplications/application/8-single-board-computer-maintainer/) and wait for acceptance. Once accepted you will be added to our infrastructure. For this reason we need [additional information](https://www.armbian.com/maintainer-registry/) to complete your registration process.
+如果您有兴趣成为维护者，请查看[板卡支持规则](/User-Guide_Board-Support-Rules/)。然后[在此处申请](https://forum.armbian.com/staffapplications/application/8-single-board-computer-maintainer/)并等待接受。一旦被接受，您将被添加到我们的基础设施中。因此，我们需要[额外信息](https://www.armbian.com/maintainer-registry/)来完成您的注册过程。
 
-!!! question "Requirements?"
+!!! question "要求？"
 
-    - You must have access to the hardware you applied to maintain
-    - You must have a Github ID which should be listed in the documentation
-    - You must have a forums account
-    - You must have an Jira account and keep track of issues filed for your board
-    - You must make sure [Armbian management](https://www.armbian.com/maintainer-registry/) has been informed of all of the above IDs for our documentation
-    - You should know Armbian basics like how to get an Armbian image run on your hardware and do basic debugging, ideally via serial console
-    - Knowledge in development, writing code and so on is optional but welcome
+    - 您必须能够访问您申请维护的硬件
+    - 您必须有一个应在文档中列出的 Github ID
+    - 您必须有一个论坛账户
+    - 您必须有一个 Jira 账户并跟踪为您的板卡提交的问题
+    - 您必须确保 [Armbian 管理](https://www.armbian.com/maintainer-registry/) 已被告知上述所有 ID 以用于我们的文档
+    - 您应该了解 Armbian 基础知识，例如如何在您的硬件上运行 Armbian 镜像并进行基本调试，最好通过串口控制台
+    - 开发、编写代码等方面的知识是可选的，但欢迎
 
-### Expectations
+### 期望
 
-Maintainers must not necessarily be persons with development experience. They act as a intersection between end-users and the development team and serve the developers in best-effort manner. They are encouraged to answer basic/simple user questions (if possible, also best effort) without having to bother the development team. They are allowed to record bugs but are not allowed to escalate bugs. Team leaders do.
+维护者不一定必须是有开发经验的人员。他们充当最终用户和开发团队之间的交集，并以最佳努力为开发人员服务。鼓励他们回答基本/简单的用户问题（如果可能，也是最佳努力），而不必打扰开发团队。他们被允许记录错误，但不允许升级错误。团队负责人可以。
 
-Take note that it is still up to development team's discretion what gets attention since Armbian has to plan carefully how to spend its very limited resources.
+请注意，开发团队仍然可以自行决定关注什么，因为 Armbian 必须仔细计划如何花费其非常有限的资源。
 
-- You must participate in release process. Ideally you attend meetings related to releases. On that occasion you are given the chance to point out critical issues with your board.
-- You must sign-off that device has been tested, is stable, and ready for release during release process. This basically means you test images that are getting prepared for release <https://rsync.armbian.com/incoming/>
+- 您必须参与发布过程。理想情况下，您参加与发布相关的会议。在这种情况下，您有机会指出您的板卡的关键问题。
+- 您必须在发布过程中签署确认设备已测试、稳定并准备好发布。这基本上意味着您测试正在准备发布的镜像 <https://rsync.armbian.com/incoming/>
 
-!!! question "What are we looking for?"
+!!! question "我们在寻找什么？"
 
-    - does the board boot to both CLI and Desktop?
-    - is the desktop usable?
-    - does USB work? (at all or partially)
-    - other things such as wireless, audio
+    - 板卡是否启动到 CLI 和 Desktop？
+    - 桌面是否可用？
+    - USB 是否工作？（完全或部分）
+    - 其他功能，如无线、音频
 
-If something does not work, this is fine and normal. The important part is that it is documented and we get notified about the issues. Known problems should be placed into the Jira ticket and link placed to the board download page. While not required, you should have a build environment setup so you can build images with the most recent images and test them right away. Your feedback, either positive or negative, is very welcome. You are free to add comments to every commit and pull request.
+如果某些功能不工作，这是正常和可以接受的。重要的部分是它被记录并且我们收到有关问题的通知。已知问题应放在 Jira 票证中，并将链接放在板卡下载页面上。虽然不是必需的，但您应该设置构建环境，以便您可以立即使用最新的镜像构建镜像并测试它们。您的反馈，无论是正面的还是负面的，都非常欢迎。您可以自由地向每个提交和拉取请求添加评论。
 
-Ideally you have multiple microSD cards laying around to test regular updates on current releases and nightly without having to re-flash the same card every time to switch between branches.
+理想情况下，您有多张 microSD 卡可以测试当前发布和夜间版本的常规更新，而不必每次都重新刷新同一张卡以在不同分支之间切换。
 
-Alternatively you can use auto-built images - they are placed at the ever end of each board download pages under "Rolling releases".
+或者，您可以使用自动构建的镜像 - 它们位于每个板卡下载页面的最末尾，在"滚动发布"下。
 
-- You must provide "best effort" support in the forum. Do not let that wording intimidate you. This is not a complicated task. Regarding forums this can include things like answering obvious questions (for example by pointing to our documentation, ideally directly to the solution page), let the questioner know that additional information is needed for further debugging (e.g. request "armbianmonitor -u" output) or for upgrade issues, ask if they can recreate the issue with a fresh untouched image from: <https://www.armbian.com/download/>
+- 您必须在论坛中提供"最佳努力"支持。不要让这个措辞吓到您。这不是一项复杂的任务。关于论坛，这可能包括回答明显的问题（例如，通过指向我们的文档，最好直接指向解决方案页面），让提问者知道需要额外信息以进行进一步调试（例如，请求 "armbianmonitor -u" 输出）或对于升级问题，询问他们是否可以使用来自以下位置的新的未接触镜像重新创建问题：<https://www.armbian.com/download/>
 
-- You must provide "best effort" support in Jira. Review submitted issues for you board made by Armbian's contributors
+- 您必须在 Jira 中提供"最佳努力"支持。审查 Armbian 贡献者为您的板卡提交的问题
 
-## Release manager
+## 发布管理员
 
-This role has additional permission that allows preparation of images for release.
+此角色具有允许准备用于发布的镜像的额外权限。
 
-Release managers:
+发布管理员：
 <https://github.com/orgs/armbian/teams/release-manager>

@@ -1,30 +1,30 @@
-# Building with Multipass
+# 使用 Multipass 构建
 
-In order to build an Armbian image from scratch, whether for development purposes or to [apply user customizations](https://docs.armbian.com/Developer-Guide_User-Configurations/) on top of a base image, a build environment is required. Per the Armbian documentation, Ubuntu 24.04 is [the officially supported](https://docs.armbian.com/Developer-Guide_Build-Preparation/) build platform.
+为了从头构建 Armbian 镜像，无论是用于开发目的还是在基础镜像之上[应用用户自定义](https://docs.armbian.com/Developer-Guide_User-Configurations/)，都需要构建环境。根据 Armbian 文档，Ubuntu 24.04 是[官方支持的](https://docs.armbian.com/Developer-Guide_Build-Preparation/)构建平台。
 
-[Multipass](https://multipass.run/) that is designed for quick and painless provisioning of Ubuntu VMs.
+[Multipass](https://multipass.run/) 旨在快速、轻松地配置 Ubuntu VM。
 
 
-### Creating a VM and preparing for build
+### 创建 VM 并准备构建
 
-Multipass is [available](https://multipass.run/install) for macOS, Windows and Linux platforms.
+Multipass 可用于 [macOS、Windows 和 Linux 平台](https://multipass.run/install)。
 
-Once you have multipass installed, a Jammy (22.04) instance with 4 CPUs, 4GB of RAM and 25GB of space available can be provisioned with a single command:
+安装 multipass 后，可以使用单个命令配置一个 Jammy (22.04) 实例，具有 4 个 CPU、4GB RAM 和 25GB 空间：
 
 ```bash
 multipass launch --cpus 4 --disk 25G --mem 4G --name jammy
 ```
 
-### Clone the build repo
+### 克隆构建仓库
 
-You can run commands direct on the instance to clone the build repo:
+您可以直接在实例上运行命令来克隆构建仓库：
 
 ```bash
 multipass exec jammy -- bash -c "git clone --depth 1 https://github.com/armbian/build" 
 ```
 
-### Use an instance
-Then you can get a shell to the instance and run the build as needed:
+### 使用实例
+然后您可以获取实例的 shell 并根据需要运行构建：
 
 ```bash
 C:\> multipass shell armbian
@@ -35,14 +35,14 @@ ubuntu@armbian:~$ cd build
 ubuntu@armbian:~/build$ ./compile.sh BOARD=orangepizero ... etc
 ```
 
-### Share data with an instance
+### 与实例共享数据
 
-The recommended way to share data between your host and an instance with Multipass is the command:mount
+在主机和实例之间使用 Multipass 共享数据的推荐方法是命令：mount
 ```bash
 multipass mount /my/dir jammy
 multipass info jammy
 ```
 
-Mounts:         /my/dir => /my/dir
+挂载：         /my/dir => /my/dir
 
-From this point on will be available inside the instance./my/dir
+从这一点开始，/my/dir 将在实例内可用。

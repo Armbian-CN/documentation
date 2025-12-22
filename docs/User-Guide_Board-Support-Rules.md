@@ -1,95 +1,95 @@
 ---
 comments: true
 ---
-# Board support Rules
+# 开发板支持规则
 
-## Overview
+## 概述
 
-Support definitions, criteria and relationships for:
+支持定义、标准和关系：
 
-- [Platinum Support](#platinum-support)
-- [Standard support](#standard-support)
-- [Community maintained](#community-maintained)
-- [Staging](#)
+- [白金支持](#platinum-support)
+- [标准支持](#standard-support)
+- [社区维护](#community-maintained)
+- [暂存](#)
 
-## Platinum Support
+## 白金支持
 
-Platinum support is reserved for business relationships with the Armbian project and is out of the scope of this document. 
+白金支持保留给与 Armbian 项目的业务关系，不在本文档范围内。
 
-### Contact us
+### 联系我们
 
-Please [contact Armbian](https://www.armbian.com/contact/) management for more information.
+请[联系 Armbian](https://www.armbian.com/contact/) 管理层以获取更多信息。
 
-## Standard Support
+## 标准支持
 
-### Benefits
+### 优势
 
-* Armbian will publish and distribute "stable" images through its [mirror network](https://docs.armbian.com/Mirrors/) (behind automated closest mirror selection)
-* Armbian will publish and distribute "rolling" [images](https://github.com/armbian/os/releases/latest) (on GitHub and individual download page)
-* best-effort support to SBC maintainer to assure compatibility within the [Armbian Build Framework](https://github.com/armbian/build)
-* best-effort team's unique expertise to assist maintainer with general challenges
-* best-effort [automated testing](https://github.com/armbian/os#latest-smoke-tests-results) for basic hardware functionality
-* best-effort compensation will be provided to maintainer from the "Armbian Community Fund" [[1]](https://github.com/sponsors/armbian) [[2]](https://liberapay.com/armbian) [[3]](https://forum.armbian.com/crowdfunding/)
+* Armbian 将通过其[镜像网络](https://docs.armbian.com/Mirrors/)发布和分发"稳定"镜像（通过自动最近镜像选择）
+* Armbian 将发布和分发"滚动"[镜像](https://github.com/armbian/os/releases/latest)（在 GitHub 和单独下载页面上）
+* 为 SBC 维护者提供最佳努力支持，以确保在 [Armbian 构建框架](https://github.com/armbian/build) 内的兼容性
+* 团队独特的专业知识为维护者提供一般挑战的最佳努力协助
+* 为基本硬件功能提供最佳努力的[自动化测试](https://github.com/armbian/os#latest-smoke-tests-results)
+* 将从"Armbian 社区基金"向维护者提供最佳努力补偿 [[1]](https://github.com/sponsors/armbian) [[2]](https://liberapay.com/armbian) [[3]](https://forum.armbian.com/crowdfunding/)
 
-### Requirements
+### 要求
 
-For a SBC to be considered supported:
+对于被视为受支持的 SBC：
 
-* must be beneficial to the Armbian project
-* Armbian team must confirm and agree upon all supported boards statuses
-* a named individual as "*maintainer*" with GitHub ID must be preset in the BOARD_MAINTAINER within [Board Configuration File](https://github.com/armbian/build/tree/main/config/boards)
-* a named individual must commit to providing "*best effort*" support for their SBC on the Armbian forums
-* maintainer must participate in the [Release Process](https://docs.armbian.com/Process_Release-Model/#release-coordinating)
-* maintainer must sign-off that device has been tested, is stable, and ready for release during release process
-* maintainer must have physical access to the SBC they are supporting
-* maintainer can operate under pseudonym but must [reveal his identity](https://www.armbian.com/update-data/) to Armbian management
-* maintainer should attend [developers meetings](https://forum.armbian.com/events/) held every Wednesday 7:00 PM CET
-* when whole support burden is carried by maintainer and Armbian team, it will be labelled as "Pro bono"
+* 必须对 Armbian 项目有益
+* Armbian 团队必须确认并同意所有受支持开发板的状态
+* 必须在 [开发板配置文件](https://github.com/armbian/build/tree/main/config/boards) 中的 BOARD_MAINTAINER 内预设一个名为"*维护者*"的具有 GitHub ID 的个人
+* 指定的个人必须承诺在 Armbian 论坛上为其 SBC 提供"*最佳努力*"支持
+* 维护者必须参与[发布过程](https://docs.armbian.com/Process_Release-Model/#release-coordinating)
+* 维护者必须在发布过程中签署确认设备已测试、稳定并准备好发布
+* 维护者必须能够物理访问他们支持的 SBC
+* 维护者可以使用化名操作，但必须向 Armbian 管理层[透露其身份](https://www.armbian.com/update-data/)
+* 维护者应参加每周三晚上 7:00 CET 举行的[开发者会议](https://forum.armbian.com/events/)
+* 当整个支持负担由维护者和 Armbian 团队承担时，将被标记为"Pro bono"
 
-???+ Info "Additional Caveats"
+???+ Info "附加注意事项"
 
-    * if the burden placed on the maintainer and Armbian team is too high, [crowdfunding campaign](https://forum.armbian.com/crowdfunding/) success will decide support
-    * supported is **not** applied to a "board family" or group of related SBCs. It is per board
-    * a maintainer can support multiple devices but must satisfy all requirements above per SBC
-    * any individual can be a maintainer for a standard support SBC
-    * missed major release will result in immediate forfeit of "Armbian Standard support" status and demotion to "Community maintained" status unless Armbian team grants exemption
+    * 如果维护者和 Armbian 团队的负担过高，[众筹活动](https://forum.armbian.com/crowdfunding/)的成功将决定支持
+    * 支持**不**适用于"开发板系列"或相关 SBC 组。它是按开发板进行的
+    * 维护者可以支持多个设备，但必须满足上述每个 SBC 的所有要求
+    * 任何个人都可以成为标准支持 SBC 的维护者
+    * 错过主要发布将导致立即丧失"Armbian 标准支持"状态并降级为"社区维护"状态，除非 Armbian 团队授予豁免
 
-## Community maintained
+## 社区维护
 
-Community maintained devices are not under active supervision or development. Support status is unknown to Armbian team. It represents combined former CSC (community supported configuration) and EOS (end of support). Can be removed from Armbian code base at any time. Left as a courtesy in case a community member wants to attempt to resurrect maintenance.
+社区维护的设备不受积极监督或开发。支持状态对 Armbian 团队来说是未知的。它代表合并的前 CSC（社区支持配置）和 EOS（支持结束）。可以随时从 Armbian 代码库中删除。作为礼貌保留，以防社区成员想要尝试恢复维护。
 
-Community maintained SBCs are exclusively supported by the community.
+社区维护的 SBC 完全由社区支持。
 
-### Benefits
+### 优势
 
-* Armbian will publish and distribute images through its [mirror network](https://github.com/armbian/mirror)
-* Armbian will publish and distribute daily rolling [images](https://github.com/armbian/os/releases/latest) 
-* periodic packages are built and published into Armbian's apt repository
-* images are untested and Armbian team won't respond on troubles or apply any fixes.
+* Armbian 将通过其[镜像网络](https://github.com/armbian/mirror)发布和分发镜像
+* Armbian 将发布和分发每日滚动[镜像](https://github.com/armbian/os/releases/latest)
+* 定期包被构建并发布到 Armbian 的 apt 仓库
+* 镜像未经测试，Armbian 团队不会对问题做出回应或应用任何修复。
 
-### Requirements
+### 要求
 
-* patch or component does not break Armbian Build Framework
-* patch or component does not break build of supported boards or other CSCs
-* pull requests needs community review. Armbian team will not review any code related to community supported SBC
-* generally considered to "work most of the time"
-* generally considered to receive periodic maintenance from community and upstream
+* 补丁或组件不会破坏 Armbian 构建框架
+* 补丁或组件不会破坏受支持开发板或其他 CSC 的构建
+* 拉取请求需要社区审查。Armbian 团队不会审查与社区支持的 SBC 相关的任何代码
+* 通常被认为"大多数时候都能工作"
+* 通常被认为会从社区和上游获得定期维护
 
-## Staging
+## 暂存
 
-Work in progress (WIP) status is for when a maintainer has committed to a SBC, but is not ready to ship stable images.
+进行中（WIP）状态适用于维护者已承诺支持 SBC，但尚未准备好发布稳定镜像的情况。
 
-### Benefits
+### 优势
 
-All benefits of Community Supported SBCs apply to Staging as well.
+社区支持的 SBC 的所有优势也适用于暂存。
 
-* periodic / nightly CLI images are published by Armbian
-* best-effort support to SBC maintainer to assure compatibility within the [Armbian Build Framework](https://github.com/armbian/build)
-* best-effort team's unique expertise to assist maintainer with general challenges
-* eligible for promotion to Standard Support
+* Armbian 发布定期/夜间 CLI 镜像
+* 为 SBC 维护者提供最佳努力支持，以确保在 [Armbian 构建框架](https://github.com/armbian/build) 内的兼容性
+* 团队独特的专业知识为维护者提供一般挑战的最佳努力协助
+* 有资格晋升为标准支持
 
-### Requirements
+### 要求
 
-* must satisfy standard support criteria
-* must show active development
-* must compile successfully most of the time
+* 必须满足标准支持标准
+* 必须显示积极开发
+* 大多数时候必须成功编译

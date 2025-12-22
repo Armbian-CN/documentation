@@ -1,100 +1,100 @@
-# Frequently asked questions
+# 常见问题
 
-## What is Armbian?
+## 什么是 Armbian？
 
-Armbian is a lightweight Linux distribution optimized for single board computers (SBCs). It provides a reliable, standardized Debian or Ubuntu-based environment tailored to work across many different ARM devices. 
+Armbian 是一个专为单板计算机（SBC）优化的轻量级 Linux 发行版。它提供了一个可靠、标准化的基于 Debian 或 Ubuntu 的环境，适用于多种不同的 ARM 设备。
 
-In addition to prebuilt images, Armbian includes a powerful [build framework](https://github.com/armbian/build) that lets you customize kernel versions, desktop environments, and other system components to fit your needs.
+除了预构建镜像外，Armbian 还包含一个强大的[构建框架](https://github.com/armbian/build)，可让您自定义内核版本、桌面环境和其他系统组件以满足您的需求。
 
-## Why no universal image?
+## 为什么没有通用镜像？
 
-The **x86 architecture includes BIOS or UEFI**, providing a standardized interface. In contrast, **most SBCs lack such consistency**. Although the ARM ecosystem is improving via **ARM ServerReady** and **SystemReady certifications**, adoption is limited. Vendors often have **tight budgets and minimal engineering resources**, and there's little incentive to go beyond basic boot functionality.
+**x86 架构包含 BIOS 或 UEFI**，提供了标准化接口。相比之下，**大多数 SBC 缺乏这种一致性**。尽管 ARM 生态系统通过 **ARM ServerReady** 和 **SystemReady 认证**正在改进，但采用仍然有限。供应商通常**预算紧张且工程资源有限**，除了基本启动功能外，几乎没有动力去做更多。
 
-Instead of following standards, vendors usually **fork U-Boot and apply minimal changes** needed to boot their boards.
+供应商通常不是遵循标准，而是**分叉 U-Boot 并应用启动其板卡所需的最小更改**。
 
-## Why does Armbian need help?
+## 为什么 Armbian 需要帮助？
 
-Building and maintaining support for diverse custom hardware requires substantial **time, infrastructure, and expertise**—similar to commercial software development, but without licensing revenue. Armbian supports **a wide range of ARM-based boards**, often with **minimal or no vendor assistance** and limited user contributions. As a result, our team takes on the full responsibility for **board bring-up, patching, testing, and ongoing maintenance**, largely funded out of pocket.
+构建和维护对各种定制硬件的支持需要大量的**时间、基础设施和专业知识**——类似于商业软件开发，但没有许可收入。Armbian 支持**广泛的基于 ARM 的板卡**，通常**很少或没有供应商协助**，用户贡献也有限。因此，我们的团队承担了**板卡启动、补丁、测试和持续维护**的全部责任，主要由自费资助。
 
-In addition to the software, we maintain **forums, documentation, and user support**, all of which demand consistent effort. A dedicated group of just **10–15 volunteers** sustains the project in their spare time. While some projects repackage and redistribute our work, **the core maintenance responsibility remains with us**.
+除了软件之外，我们还维护**论坛、文档和用户支持**，所有这些都需要持续的努力。只有**10-15 名志愿者**的专门团队在业余时间维持项目。虽然一些项目重新打包和重新分发我们的工作，**但核心维护责任仍然在我们身上**。
 
-We also face **commercial entities** that leverage our work—sometimes contributing only superficial changes—adding further pressure to our limited resources. That’s why we kindly ask for **your support in helping us sustain and grow Armbian**.
+我们还面临**利用我们工作的商业实体**——有时只贡献表面性的更改——这给我们有限的资源增加了进一步的压力。这就是为什么我们恳请**您支持我们维持和发展 Armbian**。
 
-## Why things stop working?
+## 为什么会出现问题？
 
-Vendors often base their software on **fixed, vendor-specific LTS kernels** and **custom U-Boot forks**, which may lack long-term upstream maintenance or open-source availability.
+供应商通常将其软件基于**固定的、特定于供应商的 LTS 内核**和**自定义 U-Boot 分支**，这些可能缺乏长期的上游维护或开源可用性。
 
-Armbian, by contrast, **tracks and contributes to mainline kernel development** to provide modern features and improved security. However, if **drivers are not upstreamed or properly ported**, certain hardware functions may not work or may break over time.
+相比之下，Armbian **跟踪并贡献主线内核开发**，以提供现代功能和改进的安全性。但是，如果**驱动程序未上游化或未正确移植**，某些硬件功能可能无法工作或可能随着时间的推移而损坏。
 
-Our development focus is on maintaining the **CURRENT kernel branch**, which is selected for having sufficient maturity and stability for general use. **EDGE kernels**, as the name implies, are based on the latest upstream kernel versions — often including release candidates — and are **not suitable for production deployment**. These kernels are assembled for early adopters and development purposes only. Their experimental nature means **higher risk of regressions and broken functionality**.
+我们的开发重点是维护 **CURRENT 内核分支**，该分支被选择为具有足够的成熟度和稳定性以供一般使用。**EDGE 内核**，顾名思义，基于最新的上游内核版本——通常包括候选发布版本——**不适合生产部署**。这些内核仅为早期采用者和开发目的而组装。它们的实验性质意味着**更高的回归和功能损坏风险**。
 
-Due to limited resources, Armbian prioritizes **basic functionality and integration testing**, not full validation of all features across all supported devices. While we do identify many issues, **some remain unresolved for extended periods — sometimes months or even years — due to a significant shortage of development capacity**.
+由于资源有限，Armbian 优先考虑**基本功能和集成测试**，而不是对所有支持设备的所有功能进行全面验证。虽然我们确实发现许多问题，**但由于开发能力严重不足，一些问题在很长一段时间内仍未解决——有时是几个月甚至几年**。
 
-## What do WIP, EOS, CSC mean?
+## WIP、EOS、CSC 是什么意思？
 
-These indicate [**support status**](https://docs.armbian.com/User-Guide_Board-Support-Rules):
+这些表示[**支持状态**](https://docs.armbian.com/User-Guide_Board-Support-Rules)：
 
-- **.conf**: *Official Configuration*. Boards with this status are supported by the Armbian team and benefit from **Standard** or **Platinum** support levels, depending on vendor involvement, stability, and available maintenance resources.
-- **WIP**: *Work In Progress*. Early development; **not ready for production**.
-- **CSC**: *Community Supported Configuration*. Maintained by the **community**, not the core team.
-- **EOS**: *End of Support*. **No further updates or maintenance.**
+- **.conf**：*官方配置*。具有此状态的板卡由 Armbian 团队支持，并受益于**标准**或**白金**支持级别，具体取决于供应商参与度、稳定性和可用的维护资源。
+- **WIP**：*进行中*。早期开发；**不适合生产**。
+- **CSC**：*社区支持配置*。由**社区**维护，而非核心团队。
+- **EOS**：*支持结束*。**不再提供更新或维护。**
 
-## Can I help without tech skills?
+## 没有技术技能也能帮忙吗？
 
-Absolutely! **Non-technical help is equally valuable**. Without community help, developers must do everything: **run infrastructure, moderate forums, answer support, manage partnerships, and fundraise**—on top of development.
+当然可以！**非技术帮助同样有价值**。没有社区帮助，开发人员必须做所有事情：**运行基础设施、管理论坛、回答支持、管理合作伙伴关系和筹款**——除了开发之外。
 
 <https://www.armbian.com/contact/>
 
-You can help with **documentation, moderation, translations, outreach, fundraising, or promotion**—freeing developers to focus on what they do best.
+您可以帮助**文档、审核、翻译、外展、筹款或推广**——让开发人员专注于他们最擅长的事情。
 
-## Why no support for old OS?
+## 为什么不支持旧操作系统？
 
-Armbian has **limited resources**, unlike larger projects. Supporting outdated OS releases like **Ubuntu Focal** or **Debian Buster**, which may lack upstream maintenance, **diverts resources from improving current versions**.
+Armbian 的**资源有限**，与大型项目不同。支持过时的操作系统版本，如 **Ubuntu Focal** 或 **Debian Buster**，这些可能缺乏上游维护，**会从改进当前版本中转移资源**。
 
-We focus only on the latest stable releases of [**Debian**](https://www.debian.org/releases/stable/) and [**Ubuntu**](https://wiki.ubuntu.com/Releases).
+我们只专注于 [**Debian**](https://www.debian.org/releases/stable/) 和 [**Ubuntu**](https://wiki.ubuntu.com/Releases) 的最新稳定版本。
 
-## Why no support for TV boxes?
+## 为什么不支持电视盒子？
 
-A few vendors provide **schematics, upstream support, and occasional assistance**, which helps. But **most TV boxes lack documentation**, **change hardware without notice**, and use **closed-source bootloaders**.
+少数供应商提供**原理图、上游支持和偶尔的协助**，这很有帮助。但**大多数电视盒子缺乏文档**，**在未通知的情况下更改硬件**，并使用**闭源引导程序**。
 
-Nearly all Armbian images for these devices are **unofficial community hacks**. Despite the large market, the **cost of support is high**, and public interest in sustaining it is low. Supporting these devices would be **unsustainable** for our small team.
+几乎所有针对这些设备的 Armbian 镜像都是**非官方的社区破解**。尽管市场很大，**支持成本很高**，公众维持它的兴趣很低。支持这些设备对我们的小团队来说将是**不可持续的**。
 
-## Will my board be supported?
+## 我的板卡会被支持吗？
 
-**Maybe.** Official support depends on factors like **documentation**, **SoC vendor transparency**, **sample availability**, and—most critically—a **willing maintainer**.
+**可能。** 官方支持取决于**文档**、**SoC 供应商透明度**、**样品可用性**以及——最关键的是——**愿意的维护者**等因素。
 
-When **vendors collaborate with Armbian**, the chance of support **significantly increases**.
+当**供应商与 Armbian 合作**时，支持的机会**显著增加**。
 
-## Which WiFi works right away?
+## 哪些 WiFi 可以立即使用？
 
-WiFi compatibility depends on **Linux kernel driver support**. Adapters using **Intel, Atheros, or Realtek chipsets** tend to work better **out of the box**.
+WiFi 兼容性取决于**Linux 内核驱动程序支持**。使用**Intel、Atheros 或 Realtek 芯片组**的适配器往往**开箱即用**效果更好。
 
-For performance and compatibility details, see:  
+有关性能和兼容性详细信息，请参阅：  
 <https://docs.armbian.com/WifiPerformance/>
 
-Note: **Results may vary by board**, due to **power limits, USB/PCI quirks**, and driver maturity.
+注意：**结果可能因板卡而异**，由于**功率限制、USB/PCI 问题**和驱动程序成熟度。
 
-## Why is my image not listed?
+## 为什么我的镜像没有列出？
 
-Creating and maintaining images for **all combinations** of kernel, userspace, and desktop across all boards is **technically and financially unfeasible**. We provide **[a carefully chosen set of default images](https://github.com/armbian/os/blob/main/userpatches/targets-release-standard-support.yaml)** per board.
+为所有板卡的所有内核、用户空间和桌面组合创建和维护镜像在**技术上和财务上都是不可行的**。我们为每个板卡提供**[精心选择的默认镜像集](https://github.com/armbian/os/blob/main/userpatches/targets-release-standard-support.yaml)**。
 
-However, using the [**Armbian build framework**](https://docs.armbian.com/Developer-Guide_Build-Preparation/), you can **easily create custom images**. It’s well-documented and accessible to moderately experienced users.
+但是，使用 [**Armbian 构建框架**](https://docs.armbian.com/Developer-Guide_Build-Preparation/)，您可以**轻松创建自定义镜像**。它文档完善，对中等经验的用户来说很容易使用。
 
-If enough users show interest in a specific configuration, we may **adjust build targets** accordingly.
+如果有足够多的用户对特定配置表现出兴趣，我们可能会**相应调整构建目标**。
 
-## Can I upgrade to a new Armbian release?
+## 我可以升级到新的 Armbian 版本吗？
 
-Yes! The simple `armbian-upgrade` command, which is an alias for `apt update && apt upgrade`, will upgrade **all Armbian-related core packages** (firmware, kernel, BSP) to the most recent version available — just as it will upgrade the underlying distribution packages.
+可以！简单的 `armbian-upgrade` 命令（它是 `apt update && apt upgrade` 的别名）会将**所有 Armbian 相关的核心包**（固件、内核、BSP）升级到最新可用版本——就像它会升级底层发行版包一样。
 
-## Can I upgrade my userspace flavor, like Bookworm → Trixie or Jammy → Noble?
+## 我可以升级我的用户空间版本吗，比如 Bookworm → Trixie 或 Jammy → Noble？
 
-Distribution upgrades (e.g. Bookworm → Trixie, Jammy → Noble) are **outside the scope of Armbian support**. If you attempt such an upgrade, we cannot assist if problems occur.
+发行版升级（例如 Bookworm → Trixie、Jammy → Noble）**不在 Armbian 支持范围内**。如果您尝试此类升级，我们无法在出现问题时提供帮助。
 
-An **experimental upgrade option** is available in [armbian-config](https://docs.armbian.com/User-Guide_Armbian-Config/System/#stable-distro-upgrade), but it is provided *as-is* and without support.
+在 [armbian-config](https://docs.armbian.com/User-Guide_Armbian-Config/System/#stable-distro-upgrade) 中提供了**实验性升级选项**，但它是*按原样*提供的，不提供支持。
 
-Keep in mind:
+请记住：
 
-- A distribution upgrade usually updates **all system packages**, which in 99% of cases come from the **upstream distribution (Debian/Ubuntu)**.  
-- **Armbian firmware, kernel, and U-Boot are not part of this process**, which makes the upgrade generally safer from a hardware-support perspective.
+- 发行版升级通常会更新**所有系统包**，其中 99% 的情况来自**上游发行版（Debian/Ubuntu）**。  
+- **Armbian 固件、内核和 U-Boot 不参与此过程**，这使得从硬件支持角度来看升级通常更安全。
 
-If you decide to proceed, always ensure you have a **full backup of your system** so you can recover in case the upgrade fails.
+如果您决定继续，请确保您有**系统的完整备份**，以便在升级失败时能够恢复。

@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Music servers and streamers
+# 音乐服务器和流媒体
 
 ## Navidrome
 
 
-Navidrome music server and streamer compatible with Subsonic/Airsonic
+Navidrome 音乐服务器和流媒体，兼容 Subsonic/Airsonic
 
 
 <!--- section image START from tools/include/images/NAV001.png --->
@@ -16,7 +16,7 @@ Navidrome music server and streamer compatible with Subsonic/Airsonic
 
 
 <!--- header START from tools/include/markdown/NAV001-header.md --->
-Navidrome is a modern, lightweight, and self-hosted music server and streamer. It's designed to be compatible with the Subsonic and Airsonic APIs, making it a drop-in replacement for users of those systems. With Navidrome, you can stream your personal music collection from anywhere using any compatible Subsonic client (mobile or desktop). It supports multi-user access, real-time updates, album artwork, and is built with performance and simplicity in mind—perfect for organizing and accessing large music libraries.
+Navidrome 是一个现代、轻量级且自托管的音乐服务器和流媒体。它设计为与 Subsonic 和 Airsonic API 兼容，使其成为这些系统的即插即用替代品。使用 Navidrome，您可以使用任何兼容的 Subsonic 客户端（移动或桌面）从任何地方流式传输您的个人音乐收藏。它支持多用户访问、实时更新、专辑封面，并且以性能和简洁性为核心构建——非常适合组织和访问大型音乐库。
 
 <!--- header STOP from tools/include/markdown/NAV001-header.md --->
 
@@ -31,14 +31,13 @@ armbian-config --cmd NAV001
 ~~~
 
 
-~~~ bash title="Navidrome remove:"
+~~~ bash title="移除 Navidrome:"
 armbian-config --cmd NAV002
 ~~~
 
 
-~~~ bash title="Navidrome purge with data folder:"
+~~~ bash title="清除 Navidrome 及数据文件夹:"
 armbian-config --cmd NAV003
 ~~~
-
 
 

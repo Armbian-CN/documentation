@@ -1,62 +1,62 @@
 ---
 comments: true
 ---
-# How the Armbian Mirror System Works  
+# Armbian 镜像系统工作原理  
 
-## Introduction  
-The [Armbian mirror system](https://github.com/armbian/armbian-router) is designed to efficiently distribute files, ensuring users get the best available server based on geographic proximity and server availability. This document outlines the mirroring system's operational flow, technical specifications for mirrors, and how to contribute a new server.
+## 简介  
+[Armbian 镜像系统](https://github.com/armbian/armbian-router)旨在高效分发文件，确保用户根据地理位置和服务器可用性获得最佳可用服务器。本文档概述了镜像系统的操作流程、镜像的技术规范以及如何贡献新服务器。
 
 ![armbian-mirror-explication](images/armbian-mirror-explication.png)
 
-## Operational Flow  
+## 操作流程  
 
-1. **User Request**  
-   - A user initiates a file download (system image, package, etc.) from Armbian using a standard URL (e.g., `https://dl.armbian.com`).  
+1. **用户请求**  
+   - 用户使用标准 URL（例如 `https://dl.armbian.com`）从 Armbian 发起文件下载（系统镜像、软件包等）。  
 
-2. **Redirector Server Processing**  
-   - The redirector server processes the request and determines the best available mirror based on:  
-     - User's geographic location  
-     - Mirror server status and load  
-     - Availability of the requested files  
+2. **重定向服务器处理**  
+   - 重定向服务器处理请求，并根据以下因素确定最佳可用镜像：  
+     - 用户的地理位置  
+     - 镜像服务器状态和负载  
+     - 请求文件的可用性  
 
-3. **Mirror Assignment**  
-   - The redirector server provides a direct URL to the most suitable mirror.  
-   - The user is automatically redirected to the designated server.  
+3. **镜像分配**  
+   - 重定向服务器提供最适合镜像的直接 URL。  
+   - 用户自动重定向到指定的服务器。  
 
-4. **Download from Assigned Mirror**  
-   - The user downloads the file directly from the assigned mirror, optimizing speed and reducing load on the main infrastructure.  
+4. **从分配的镜像下载**  
+   - 用户直接从分配的镜像下载文件，优化速度并减少主基础设施的负载。  
 
-## Benefits of the Mirroring System  
-- **Load balancing**: Requests are distributed across multiple servers to prevent congestion.  
-- **Faster downloads**: Users are served by the closest available mirror.  
-- **Redundancy and reliability**: If a mirror is unavailable, the redirector automatically assigns an alternative.  
+## 镜像系统的优势  
+- **负载均衡**：请求分布在多个服务器上，防止拥塞。  
+- **更快的下载速度**：用户由最近的可用镜像提供服务。  
+- **冗余和可靠性**：如果镜像不可用，重定向器自动分配替代方案。  
 
-## How to Contribute a Mirror  
-If you would like to contribute to the Armbian project by providing a mirror, follow these steps:  
+## 如何贡献镜像  
+如果您想通过提供镜像为 Armbian 项目做出贡献，请按照以下步骤操作：  
 
-### 1. Choose the target and set up an HTTP/HTTPS hostname  
-   - The mirror must be accessible via HTTP, and HTTPS is preferred.  
+### 1. 选择目标并设置 HTTP/HTTPS 主机名  
+   - 镜像必须可通过 HTTP 访问，首选 HTTPS。  
 
-### 2. Set up synchronization via `rsync`  
-   - Sync files from one of the official repositories using the following commands:  
+### 2. 通过 `rsync` 设置同步  
+   - 使用以下命令从官方仓库之一同步文件：  
 
-   | Content | Command | Required Space |  
+   | 内容 | 命令 | 所需空间 |  
    |---------|---------|---------------:|  
-   | Current images | `rsync -av rsync://rsync.armbian.com/dl` | 556G |  
-   | Packages | `rsync -av rsync://rsync.armbian.com/apt` | 84G |  
-   | Archived images | `rsync -av rsync://rsync.armbian.com/archive` | 1.9T |  
-   | Very old images | `rsync -av rsync://rsync.armbian.com/oldarchive` | 5.4T |  
+   | 当前镜像 | `rsync -av rsync://rsync.armbian.com/dl` | 556G |  
+   | 软件包 | `rsync -av rsync://rsync.armbian.com/apt` | 84G |  
+   | 归档镜像 | `rsync -av rsync://rsync.armbian.com/archive` | 1.9T |  
+   | 非常旧的镜像 | `rsync -av rsync://rsync.armbian.com/oldarchive` | 5.4T |  
 
-   - Set up a cron job to sync every **2-4 hours**.  
+   - 设置 cron 任务，每 **2-4 小时**同步一次。  
 
-### 3. Inform us about your mirror  
-   - Once your server is configured, contact us via the [contact form](https://www.armbian.com/contact/) to integrate it into the official redirector system.  
+### 3. 告知我们您的镜像  
+   - 配置服务器后，请通过[联系表单](https://www.armbian.com/contact/)联系我们，以便将其集成到官方重定向系统中。  
 
-Contributing a mirror helps improve Armbian’s file distribution, ensuring faster and more reliable downloads for the global community.  
+贡献镜像有助于改善 Armbian 的文件分发，确保全球社区获得更快、更可靠的下载。  
 
 
 
-## Current Mirrors
+## 当前镜像
 
 | Site | Time Zone | Flag | Speed  | Packages | Images | Archive | Rsync |
 |:-----|:----------|------|-------:|:--------:|:------:|:-------:|:-----:|

@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Docker containerization and KVM virtual machines
+# Docker 容器化和 KVM 虚拟机
 
 ## Docker
 
 
-Docker minimal
+Docker 最小安装
 
 
 <!--- section image START from tools/include/images/CON001.png --->
@@ -26,22 +26,22 @@ armbian-config --cmd CON001
 
 
 <!--- footer START from tools/include/markdown/CON001-footer.md --->
-What is Docker? Docker helps developers build, share, run, and verify applications anywhere - without tedious environment configuration or management.
+什么是 Docker？Docker 帮助开发人员在任何地方构建、共享、运行和验证应用程序——无需繁琐的环境配置或管理。
 
 <!--- footer STOP from tools/include/markdown/CON001-footer.md --->
 
 
-~~~ bash title="Docker engine:"
+~~~ bash title="Docker 引擎:"
 armbian-config --cmd CON002
 ~~~
 
 
-~~~ bash title="Docker remove:"
+~~~ bash title="移除 Docker:"
 armbian-config --cmd CON003
 ~~~
 
 
-~~~ bash title="Docker purge with all images, containers, and volumes:"
+~~~ bash title="清除 Docker 及所有镜像、容器和卷:"
 armbian-config --cmd CON004
 ~~~
 
@@ -52,7 +52,7 @@ armbian-config --cmd CON004
 ## Portainer
 
 
-Portainer container management platform
+Portainer 容器管理平台
 
 
 <!--- section image START from tools/include/images/POR001.png --->
@@ -61,7 +61,7 @@ Portainer container management platform
 
 
 <!--- header START from tools/include/markdown/POR001-header.md --->
-Portainer simplifies your Docker container management via Portainer web interface. It enables faster deploy of the applications and it gives real time visibility.
+Portainer 通过 Portainer Web 界面简化您的 Docker 容器管理。它能够更快地部署应用程序，并提供实时可见性。
 
 <!--- header STOP from tools/include/markdown/POR001-header.md --->
 
@@ -77,23 +77,22 @@ armbian-config --cmd POR001
 
 
 <!--- footer START from tools/include/markdown/POR001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **9002**:
+    Web 界面可通过端口 **9002** 访问：
 
     - URL = `http://<your.IP>:9002`
 
 <!--- footer STOP from tools/include/markdown/POR001-footer.md --->
 
 
-~~~ bash title="Portainer remove:"
+~~~ bash title="移除 Portainer:"
 armbian-config --cmd POR002
 ~~~
 
 
-~~~ bash title="Portainer purge with with data folder:"
+~~~ bash title="清除 Portainer 及数据文件夹:"
 armbian-config --cmd POR003
 ~~~
-
 
 

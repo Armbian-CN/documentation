@@ -1,127 +1,127 @@
-# Device Tree overlays
+# 设备树覆盖层
 
-Most in-circuit and GPIO based interfaces (SPI, I2C, I2S, UART, ...) don't have a mechanism for detecting and identifying devices connected to the bus,
-so Linux kernel has to be told explicitly about the device and its configuration details.
+大多数板内和基于 GPIO 的接口（SPI、I2C、I2S、UART 等）没有检测和识别连接到总线的设备的机制，
+因此必须明确告知 Linux 内核设备及其配置详细信息。
 
-While Device Tree is a way of describing hardware configuration to the kernel, Device Tree overlays are a way for modifying the DT
-in order to provide the kernel and kernel drivers with details about external devices or to activate interfaces disabled by default.
+虽然设备树是向内核描述硬件配置的一种方式，但设备树覆盖层是修改 DT 的一种方式，
+以便向内核和内核驱动程序提供有关外部设备的详细信息或激活默认禁用的接口。
 
-Note: from the Linux kernel maintainer perspective all unused in-circuit type interfaces that use GPIO pins should be disabled by default and all pins on pin headers or soldering pads will be configured as standard GPIOs.
+注意：从 Linux 内核维护者的角度来看，所有使用 GPIO 引脚的未使用板内类型接口都应默认禁用，引脚接头或焊盘上的所有引脚都将配置为标准 GPIO。
 
-Note: from the Linux kernel maintainer perspective all dedicated interfaces like USB, Ethernet or analog audio that are wired to soldering pads or a pin headers instead of specialized sockets (like USB socket, Ethernet socket or 3.5mm jack) will be left disabled by default.
+注意：从 Linux 内核维护者的角度来看，所有连接到焊盘或引脚接头而不是专用插座（如 USB 插座、以太网插座或 3.5mm 插孔）的专用接口（如 USB、以太网或模拟音频）将默认禁用。
 
-## Armbian specific notes
+## Armbian 特定说明
 
-- DT overlays are a Work-in-Progress (WIP) feature, present **only in certain images**.
-- Please note that different SoCs will have different sets of available overlays.
+- DT 覆盖层是一个正在进行中的（WIP）功能，**仅存在于某些镜像**中。
+- 请注意，不同的 SoC 将具有不同的可用覆盖层集合。
 
-## Quick start
+## 快速开始
 
-1. Check the `README.<soc-id>-overlays` in `/boot/dtb/overlay/` (32-bit SoCs) or `/boot/dtb/allwinner/overlay/` (64-bit SoCs) for a list of provided overlays, their required and optional parameters
-2. Add names of overlays you want to activate to `overlays=` line in `/boot/armbianEnv.txt`, separated with spaces
-3. Add required parameters with their values to `/boot/armbianEnv.txt`, one per line
-4. Add optional parameters with their values to `/boot/armbianEnv.txt` if you want to change the default value, one per line
-5. If you didn't find the required overlay or want to change one of provided overlays, refer to "Using custom overlays" section
-6. Reboot
+1. 在 `/boot/dtb/overlay/`（32 位 SoC）或 `/boot/dtb/allwinner/overlay/`（64 位 SoC）中检查 `README.<soc-id>-overlays`，以获取提供的覆盖层列表、它们的必需和可选参数
+2. 将要激活的覆盖层名称添加到 `/boot/armbianEnv.txt` 中的 `overlays=` 行，用空格分隔
+3. 将必需参数及其值添加到 `/boot/armbianEnv.txt`，每行一个
+4. 如果要更改默认值，将可选参数及其值添加到 `/boot/armbianEnv.txt`，每行一个
+5. 如果您没有找到所需的覆盖层或想要更改提供的覆盖层之一，请参阅"使用自定义覆盖层"部分
+6. 重启
 
-## Using custom overlays
+## 使用自定义覆盖层
 
-1. Check [here](https://github.com/armbian/sunxi-DT-overlays/tree/master/examples) for some example overlays
-2. Copy or create your overlay file (with `.dts` extension) on the device
-3. Change I2C or SPI bus number, GPIO and pinctrl pins, `compatible` string to match your SoC if necessary
-4. Compile and activate the overlay by running `armbian-add-overlay <overlay_file.dts>` as root, i.e. `sudo armbian-add-overlay sht15.dts`
-5. Reboot
+1. 在[此处](https://github.com/armbian/sunxi-DT-overlays/tree/master/examples)查看一些示例覆盖层
+2. 在设备上复制或创建覆盖层文件（扩展名为 `.dts`）
+3. 如有必要，更改 I2C 或 SPI 总线编号、GPIO 和 pinctrl 引脚、`compatible` 字符串以匹配您的 SoC
+4. 以 root 身份运行 `armbian-add-overlay <overlay_file.dts>` 编译并激活覆盖层，即 `sudo armbian-add-overlay sht15.dts`
+5. 重启
 
-## armbianEnv.txt entries reference
+## armbianEnv.txt 条目参考
 
-- `overlay_prefix` - prefix for the DT and overlay file names, set at OS image creation time
-- `overlays` - list of overlays to activate from kernel directory
-- `user_overlays` - list of overlays to activate from `/boot/overlay-user/` directory
-- `param_*` - overlay parameters
+- `overlay_prefix` - DT 和覆盖层文件名的前缀，在 OS 镜像创建时设置
+- `overlays` - 要从内核目录激活的覆盖层列表
+- `user_overlays` - 要从 `/boot/overlay-user/` 目录激活的覆盖层列表
+- `param_*` - 覆盖层参数
 
-## Kernel provided vs user provided overlays
+## 内核提供与用户提供的覆盖层
 
-Overlays can be loaded from 2 locations:
+覆盖层可以从 2 个位置加载：
 
-- `/boot/dtb/overlay/` (`/boot/dtb/allwinner/overlay/` for 64-bit SoCs) - kernel provided overlays
-- `/boot/overlay-user/` - user provided overlays
+- `/boot/dtb/overlay/`（64 位 SoC 为 `/boot/dtb/allwinner/overlay/`）- 内核提供的覆盖层
+- `/boot/overlay-user/` - 用户提供的覆盖层
 
-Main differences between these locations:
+这些位置之间的主要区别：
 
-- Kernel provided overlays are updated with the kernel packages, any changes to this directory (including new files) will be lost on kernel upgrade
-- Kernel provided directory may contain overlays for different SoCs, so overlay file name pattern will be `<prefix>-<name>`, for example `sun8i-h3-i2c0.dtbo`, where `sun8i-h3` is the prefix and `i2c0` is the name
-- Kernel provided overlays are activated by the overlay name (i.e. `i2c0`), and the prefix is set at OS image creation time
-- User provided overlays directory is empty by default and is meant for storing and using user created overlays that are not present in the kernel packages or modified stock overlays
-- User provided overlays are activated by the file name (excluding the extension), i.e. for file `adafruit13m.dtbo` overlay name would be `adafruit13m`
+- 内核提供的覆盖层随内核包更新，对此目录的任何更改（包括新文件）在内核升级时将丢失
+- 内核提供的目录可能包含不同 SoC 的覆盖层，因此覆盖层文件名模式将为 `<prefix>-<name>`，例如 `sun8i-h3-i2c0.dtbo`，其中 `sun8i-h3` 是前缀，`i2c0` 是名称
+- 内核提供的覆盖层通过覆盖层名称（即 `i2c0`）激活，前缀在 OS 镜像创建时设置
+- 用户提供的覆盖层目录默认为空，用于存储和使用内核包中不存在或修改的库存覆盖层的用户创建的覆盖层
+- 用户提供的覆盖层通过文件名（不包括扩展名）激活，即对于文件 `adafruit13m.dtbo`，覆盖层名称将是 `adafruit13m`
 
-## Activation
+## 激活
 
-DT overlays are activated by editing u-boot environment file `/boot/armbianEnv.txt`
+DT 覆盖层通过编辑 u-boot 环境文件 `/boot/armbianEnv.txt` 激活
 
-- Kernel provided overlays are activated by adding a name to the `overlays` variable
-- User provided overlays are activated by adding a name to the `user_overlays` variable
-- No more than one `overlays` line and one `user_overlays` line can be present in the environment file
-- Multiple names should be separated by space
-- If activated overlays have parameters marked as "Required", those parameters have to be set to proper values
-- Reboot is required for any changes to take effect
+- 内核提供的覆盖层通过向 `overlays` 变量添加名称来激活
+- 用户提供的覆盖层通过向 `user_overlays` 变量添加名称来激活
+- 环境文件中最多只能有一个 `overlays` 行和一个 `user_overlays` 行
+- 多个名称应用空格分隔
+- 如果激活的覆盖层具有标记为"必需"的参数，则必须将这些参数设置为适当的值
+- 任何更改都需要重启才能生效
 
-## Overlay parameters
+## 覆盖层参数
 
-Some overlays have additional parameters that can be set.
+某些覆盖层具有可以设置的附加参数。
 
-Parameters marked as "Required" have to be set if overlay with these parameters is activated, other parameters are not mandatory if default value is suitable.
+如果激活了具有这些参数的覆盖层，则必须设置标记为"必需"的参数，如果默认值合适，其他参数不是必需的。
 
-Parameters are set by adding their name and value to `/boot/armbianEnv.txt`, each parameter should be added on a new line.
+通过将参数名称和值添加到 `/boot/armbianEnv.txt` 来设置参数，每个参数应在新行上添加。
 
-Please refer to `README.<SoC_prefix>-overlays` files in `/boot/dtb/overlay/` (`/boot/dtb/allwinner/overlay/` for 64-bit SoCs) directory for supported parameters, i.e. `README.sun8i-h3-overlays` for H3 based boards.
+请参阅 `/boot/dtb/overlay/`（64 位 SoC 为 `/boot/dtb/allwinner/overlay/`）目录中的 `README.<SoC_prefix>-overlays` 文件以获取支持的参数，例如基于 H3 的开发板为 `README.sun8i-h3-overlays`。
 
-Parameters of type `pin` require special format:
+`pin` 类型的参数需要特殊格式：
 
-- Value consists of a letter `P`, a letter that signifies the pin bank and a number of the pin in the bank
-- Letters should be upper case
-- Numbers should not contain leading zeros
-- Examples: good - `PA9`, `PG12`; bad - `pa2`, `PG08`
+- 值由字母 `P`、表示引脚组的字母和组中的引脚编号组成
+- 字母应为大写
+- 数字不应包含前导零
+- 示例：好的 - `PA9`、`PG12`；坏的 - `pa2`、`PG08`
 
-## Overlay bus selection
+## 覆盖层总线选择
 
-SoCs may contain multiple bus controllers of the same type, i.e. Allwinner H3 contains 2 SPI controllers and Allwinner A20 contains 4 SPI controllers.
+SoC 可能包含多个相同类型的总线控制器，即 Allwinner H3 包含 2 个 SPI 控制器，Allwinner A20 包含 4 个 SPI 控制器。
 
-Please refer to your board documentation and schematic to determine what pins are wired to the pin headers and thus what bus number should be used in each case.
+请参阅您的开发板文档和原理图，以确定哪些引脚连接到引脚接头，从而确定每种情况下应使用哪个总线编号。
 
-## Overlay pinmux conflicts
+## 覆盖层引脚复用冲突
 
-Some controllers may share the SoC pins in some configurations. For example on Allwinner H3 UART 3 and SPI 1 use the same pins - `PA13`, `PA14`, `PA15`, `PA16`.
-In this case activating both UART 3 and SPI 1 would result in a conflict, and on practice only one interface (either SPI or UART) will be accessible on these pins.
+某些控制器在某些配置中可能共享 SoC 引脚。例如，在 Allwinner H3 上，UART 3 和 SPI 1 使用相同的引脚 - `PA13`、`PA14`、`PA15`、`PA16`。
+在这种情况下，同时激活 UART 3 和 SPI 1 会导致冲突，实际上只有一个接口（SPI 或 UART）可以在这些引脚上访问。
 
-Please check the SoC specific README, board schematic, SoC datasheet or other documentation if you are unsure about possible conflicts if activating multiple overlays for the controllers that use shared (muxed) pins.
+如果您不确定在激活使用共享（复用）引脚的控制器的多个覆盖层时可能发生的冲突，请检查 SoC 特定的 README、开发板原理图、SoC 数据表或其他文档。
 
-## Overlay device endpoint conflicts
+## 覆盖层设备端点冲突
 
-Overlays for devices that use addresses or similar mechanisms (i.e. SPI chip selects) can't be activated simultaneously if addresses (chip selects) are identical.
+使用地址或类似机制（即 SPI 片选）的设备的覆盖层如果地址（片选）相同，则不能同时激活。
 
-For example A20 SPI controller 1 has only one hardware chip select, so `spi-spidev` and `spi-jedec-nor` overlays cannot be activated both if they would use the same bus number and chip select.
+例如，A20 SPI 控制器 1 只有一个硬件片选，因此如果 `spi-spidev` 和 `spi-jedec-nor` 覆盖层使用相同的总线编号和片选，则不能同时激活它们。
 
-## Overlay compatibility
+## 覆盖层兼容性
 
-Device Tree overlays for different platforms and SoCs are not directly compatible.
-This, for example, means that overlays for H3 may need some changes to work on A20, and that Raspberry Pi overlays will need adjustments in order to be used on Allwinner based boards.
+不同平台和 SoC 的设备树覆盖层不直接兼容。
+例如，这意味着 H3 的覆盖层可能需要进行一些更改才能在 A20 上工作，而 Raspberry Pi 覆盖层需要进行调整才能在基于 Allwinner 的开发板上使用。
 
-Rework may include changing labels, references (phandles) and pinconf bindings.
+重新设计可能包括更改标签、引用（phandles）和 pinconf 绑定。
 
-## Notes regarding SPI and I2S overlays
+## 关于 SPI 和 I2S 覆盖层的说明
 
-Activating a device on SPI or I2S bus may require more than one overlay.
-In case a bus overlay like `spi0` or `i2s0` exist for the target SoC they need to be activated in addition to a slave device overlay (provided or custom/user-made).
-Please note that these overlays (`spi0`, `i2s0`) do not enable any slave devices (like spidev or I2S codec).  
-In [some cases](https://forum.armbian.com/topic/18824-spi-communication-nonfunctional-no-data-received/) it might be necessary to change `param_spidev_spi_bus` to `1`.
+在 SPI 或 I2S 总线上激活设备可能需要多个覆盖层。
+如果目标 SoC 存在总线覆盖层（如 `spi0` 或 `i2s0`），则需要激活它们以及从设备覆盖层（提供的或自定义/用户制作的）。
+请注意，这些覆盖层（`spi0`、`i2s0`）不会启用任何从设备（如 spidev 或 I2S 编解码器）。  
+在[某些情况下](https://forum.armbian.com/topic/18824-spi-communication-nonfunctional-no-data-received/)，可能需要将 `param_spidev_spi_bus` 更改为 `1`。
 
-## Debugging
+## 调试
 
-As overlays and overlay parameters are applied by the u-boot, it is impossible to get any debugging information (such as error messages) from the OS.
+由于覆盖层和覆盖层参数由 u-boot 应用，无法从 OS 获取任何调试信息（如错误消息）。
 
-Serial console on UART 0 is **required** to debug DT overlay related problems.
+UART 0 上的串口控制台是调试 DT 覆盖层相关问题的**必需**。
 
-## Example `/boot/armbianEnv.txt` contents:
+## `/boot/armbianEnv.txt` 内容示例：
 
 	verbosity=1
 	console=serial
@@ -134,7 +134,7 @@ Serial console on UART 0 is **required** to debug DT overlay related problems.
 	param_uart1_rtscts=1
 	param_spidev_spi_bus=0
 
-## Example of serial console log when using several overlays:
+## 使用多个覆盖层时的串口控制台日志示例：
 
 	## Executing script at 43100000
 	U-boot loaded from SD

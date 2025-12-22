@@ -1,53 +1,53 @@
-# Quick Facts
+# 快速事实
 
-## What is Armbian Linux?
+## 什么是 Armbian Linux？
 
-Armbian Linux provides optimized Debian and Ubuntu Linux images for ARM-based SBCs. There is an incredible ecosystem of small computing platforms that are powerful alternatives to the Raspberry Pi. Armbian's mission is to provide a uniform system offering that is trustworthy to run on any of the dozens of OS-neglected ARM single board computers.
+Armbian Linux 为基于 ARM 的单板计算机提供优化的 Debian 和 Ubuntu Linux 镜像。有一个令人难以置信的小型计算平台生态系统，它们是 Raspberry Pi 的强大替代品。Armbian 的使命是为数十个被操作系统忽视的 ARM 单板计算机提供值得信赖的统一系统产品。
 
-## Challenges
+## 挑战
 
-### Armbian is the opposite of Raspbian
+### Armbian 与 Raspbian 相反
 
-Raspbian has dozens of contributors to focus on a single SBC platform. Armbian has a dozen contributors to focus on 100+ SBCs spread over 30 platforms.
+Raspbian 有数十名贡献者专注于单个 SBC 平台。Armbian 有十几名贡献者专注于分布在 30 个平台上的 100+ 个 SBC。
 
-### Balancing Development and Support
+### 平衡开发和支持
 
-Given the point above, resources are thin. Armbian developers have to focus on the core mission of maintaining the [Armbian Build Platform](https://github.com/armbian/build). We heavily rely on other members of the community to support each other.  Although Armbian does provide a lot of [user friendly features](https://github.com/armbian/config), the reality is that Armbian is for more advanced users. If you are really struggling with your SBC, you may want to consider first getting more comfortable with Raspbian Linux on the Raspberry Pi.  
+鉴于上述情况，资源很紧张。Armbian 开发人员必须专注于维护 [Armbian 构建平台](https://github.com/armbian/build) 的核心使命。我们严重依赖社区的其他成员相互支持。虽然 Armbian 确实提供了很多[用户友好的功能](https://github.com/armbian/config)，但现实是 Armbian 面向更高级的用户。如果您真的在使用 SBC 时遇到困难，您可能想先考虑在 Raspberry Pi 上更熟悉 Raspbian Linux。
 
-### More SBCs continuously coming to market
+### 更多 SBC 不断进入市场
 
-SBC and TV Box manufacturers love to design and ship new products. Unfortunately they do not like to spend time on software and instead rely on community projects such as Armbian to fill in the gaps.
+SBC 和电视盒制造商喜欢设计和发布新产品。不幸的是，他们不喜欢在软件上花费时间，而是依赖 Armbian 等社区项目来填补空白。
 
-## Benefits
+## 优势
 
-### Simple
+### 简单
 
-BASH or ZSH shell, standard Debian/Ubuntu utilities. Common and specific features can be with minimalistic menu-driven utility. Login is possible via serial, HDMI/VGA or SSH. 
+BASH 或 ZSH shell，标准 Debian/Ubuntu 实用程序。常见和特定功能可以通过最小化的菜单驱动实用程序实现。可以通过串口、HDMI/VGA 或 SSH 登录。
 
-### Light
+### 轻量
 
-No bloatware or spyware. Special utilities are completely optional. Suitable for newcomers and professionals. 
+没有臃肿软件或间谍软件。特殊实用程序完全可选。适合新手和专业人士。
 
-### Optimized
+### 优化
 
-A distributed image is compacted to real data size and starts at around of 1G. Size is optimized for SD card usage. Bigger is better. Installing applications later severely reduces the life of your SD card. They were not designed for this type of usage.
+分发的镜像压缩到实际数据大小，从大约 1G 开始。大小针对 SD 卡使用进行了优化。越大越好。稍后安装应用程序会严重缩短 SD 卡的使用寿命。它们不是为这种使用而设计的。
 
-### Fast
+### 快速
 
-Boards are optimized on kernel and userspace level. DVFS optimization, memory log caching, browser profile memory caching, swap usage tuning, garbage commit delay. Our system runs almost read-only and is one of the the fastest Linux for many development boards in just about every case.
+板卡在内核和用户空间级别进行了优化。DVFS 优化、内存日志缓存、浏览器配置文件内存缓存、交换使用调优、垃圾提交延迟。我们的系统几乎以只读方式运行，是许多开发板最快的 Linux 之一，在几乎所有情况下都是如此。
 
-### Secure
+### 安全
 
-Security level is on a stock Debian/Ubuntu level and can be hardened with the configuration utility. It provides a good starting point for industrial or home usage. The system is regularly inspected by professionals within the community. Each official stable build is thoroughly tested. Images are a direct base for all 3rd party builders.
+安全级别处于标准 Debian/Ubuntu 级别，可以通过配置实用程序进行加固。它为工业或家庭使用提供了良好的起点。系统定期由社区内的专业人士检查。每个官方稳定构建都经过彻底测试。镜像是所有第三方构建器的直接基础。
 
-### Supported
+### 支持
 
-Providing long term updates, security fixes, documentation, user support.
+提供长期更新、安全修复、文档、用户支持。
 
-### Smart
+### 智能
 
-Deep understanding how boards work, how operating system work and how hardware should be designed to run better. Involved in board design. Experience in Linux since early 90'. Specialized in ARM development boards since 2013. 
+深入了解板卡如何工作、操作系统如何工作以及硬件应该如何设计以更好地运行。参与板卡设计。自 90 年代初以来在 Linux 方面的经验。自 2013 年以来专门从事 ARM 开发板。
 
-### Open
+### 开放
 
-Open source build script and kernel development, maintenance and distribution for more than [30 different ARM and ARM64 Linux kernels](https://www.armbian.com/kernel/). Powerful build and software development tools. Can run in fully parallel mode. Can run under Docker.
+开源构建脚本和内核开发、维护和分发，适用于超过 [30 个不同的 ARM 和 ARM64 Linux 内核](https://www.armbian.com/kernel/)。强大的构建和软件开发工具。可以完全并行模式运行。可以在 Docker 下运行。

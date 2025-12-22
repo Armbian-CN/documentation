@@ -1,6 +1,6 @@
-# Adding a new board or board family
+# 添加新板卡或板卡系列
 
-There are no detailed instructions on how to add a new board or even a whole new board family to the build script yet. However there are a few commits / pull requests that give clues how to achieve that like
+目前还没有关于如何向构建脚本添加新板卡甚至整个新板卡系列的详细说明。但是，有一些提交/拉取请求提供了如何实现这一点的线索，例如
 
 - [https://github.com/armbian/build/pull/3176/files](https://github.com/armbian/build/pull/3176/files)
 - [https://github.com/armbian/build/pull/3138/files](https://github.com/armbian/build/pull/3138/files)

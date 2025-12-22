@@ -1,61 +1,61 @@
-# User Configuration
+# 用户配置
 
-## User provided patches
+## 用户提供的补丁
 
-You can add your own patches outside the build script. Place your patches inside the appropriate directory, for kernel or u-boot. There are no limitations except that all patches must have the file name extension `.patch`. `userpatches` directory structure mirrors directory structure of `patch`. Look for the hint at the beginning of patching process to select the proper directory for patches. Example:
+您可以在构建脚本之外添加自己的补丁。将您的补丁放在适当的目录中，用于内核或 u-boot。除了所有补丁必须具有文件扩展名 `.patch` 之外，没有其他限制。`userpatches` 目录结构镜像 `patch` 的目录结构。在补丁过程开始时查找提示以选择补丁的正确目录。示例：
 
-    [ o.k. ] Started patching process for [ kernel sunxi-edge 4.4.0-rc6 ]
-    [ o.k. ] Looking for user patches in [ userpatches/kernel/sunxi-edge ]
+    [ o.k. ] 已开始为 [ kernel sunxi-edge 4.4.0-rc6 ] 打补丁
+    [ o.k. ] 在 [ userpatches/kernel/sunxi-edge ] 中查找用户补丁
 
-Patches with the same file name and path in the `userpatches` directory tree override those in the `patch` directory. To _replace_ a patch provided by Armbian maintainers, copy it from `patch` to the corresponding directory in `userpatches` and edit it to your needs. To _disable_ a patch, create an empty file in the corresponding directory in `userpatches`.
+`userpatches` 目录树中具有相同文件名和路径的补丁会覆盖 `patch` 目录中的补丁。要_替换_ Armbian 维护者提供的补丁，请将其从 `patch` 复制到 `userpatches` 中的相应目录并根据需要进行编辑。要_禁用_补丁，请在 `userpatches` 中的相应目录中创建一个空文件。
 
-## User provided configuration
+## 用户提供的配置
 
-A configuration file named `userpatches/config-<something>.conf.sh` (`.conf` also allowed) is a bash script that is sourced during the build if `./compile.sh something` is issued. All parameters which normally are passed via command line can be used (`PARAM1=value1` `PARAM2=value`) by using the same syntax, one separate line per `PARAM`. Command-line parameters still can override what is in the config file. More advanced use cases can use conditionals, define functions to implement hooks, source other/common config files, etc. A few, quite complex, examples can be found [here](https://github.com/lanefu/armbian-userpatches-example-indiedroid-nova).
+名为 `userpatches/config-<something>.conf.sh`（也允许 `.conf`）的配置文件是一个 bash 脚本，如果发出 `./compile.sh something`，它会在构建期间被加载。所有通常通过命令行传递的参数都可以使用（`PARAM1=value1` `PARAM2=value`），使用相同的语法，每个 `PARAM` 一行。命令行参数仍然可以覆盖配置文件中的内容。更高级的用例可以使用条件、定义函数来实现钩子、加载其他/通用配置文件等。一些相当复杂的示例可以在[这里](https://github.com/lanefu/armbian-userpatches-example-indiedroid-nova)找到。
 
-## User provided first config
+## 用户提供的首次配置
 
     userpatches/firstboot.conf
 
-When detected, the system displays an informational alert and applies the [first config configuration](https://docs.armbian.com/User-Guide_Autoconfig/).
+检测到时，系统会显示信息警报并应用[首次配置](https://docs.armbian.com/User-Guide_Autoconfig/)。
 
-## Legacy user provided configuration (deprecated, support for this will be removed at some point)
+## 传统用户提供的配置（已弃用，对此的支持将在某个时候移除）
 
-If the file `userpatches/lib.config` exists, it will be called and can override the particular kernel and u-boot versions. For a comprehensive list of available variables, look through  `lib/functions/configuration/main-config.sh`. Some examples of what you can change:
+如果文件 `userpatches/lib.config` 存在，它将被调用并可以覆盖特定的内核和 u-boot 版本。有关可用变量的完整列表，请查看 `lib/functions/configuration/main-config.sh`。您可以更改的一些示例：
 
-    [[ $LINUXFAMILY == sunxi64 && $BRANCH == edge ]] && BOOTBRANCH='tag:v2017.09' # conditionally change u-boot git branch/tag
-    KERNELBRANCH="tag:v5.4.28" #always change to this kernel tag
+    [[ $LINUXFAMILY == sunxi64 && $BRANCH == edge ]] && BOOTBRANCH='tag:v2017.09' # 有条件地更改 u-boot git 分支/标签
+    KERNELBRANCH="tag:v5.4.28" # 始终更改为此内核标签
 
-## User provided kernel config
+## 用户提供的内核配置
 
-If the file `userpatches/linux-$LINUXFAMILY-$BRANCH.config` exists, it will be used instead of the default one from `config`. Look for the hint at the beginning of the kernel compilation process to select the proper config file name. Example:
+如果文件 `userpatches/linux-$LINUXFAMILY-$BRANCH.config` 存在，它将用于替代 `config` 中的默认配置。在内核编译过程开始时查找提示以选择正确的配置文件名称。示例：
 
-    [ o.k. ] Compiling current kernel [ 5.10.47 ]
-    [ o.k. ] Using kernel config provided by user [ userpatches/linux-rockchip64-current.config ]
+    [ o.k. ] 正在编译当前内核 [ 5.10.47 ]
+    [ o.k. ] 使用用户提供的内核配置 [ userpatches/linux-rockchip64-current.config ]
 
-## User provided sources config overrides
+## 用户提供的源代码配置覆盖
 
-If file `userpatches/sources/$LINUXFAMILY.conf` exists, it will be used in addition to the default one from `config/sources`. Look for the hint at the beginning of the compilation process to select the proper config file name.
-Please note that there are some exceptions for LINUXFAMILY like `sunxi` (32-bit mainline sunxi) and `sunxi64` (64-bit mainline sunxi)
+如果文件 `userpatches/sources/$LINUXFAMILY.conf` 存在，它将与 `config/sources` 中的默认配置一起使用。在编译过程开始时查找提示以选择正确的配置文件名称。
+请注意，LINUXFAMILY 有一些例外，如 `sunxi`（32 位主线 sunxi）和 `sunxi64`（64 位主线 sunxi）
 
-Example:
+示例：
 	
-	[ o.k. ] Adding user provided sunxi64 overrides
+	[ o.k. ] 添加用户提供的 sunxi64 覆盖
 	
-## User provided image customization script
+## 用户提供的镜像自定义脚本
 
-You can run additional commands to customize the created image. Edit this file:
+您可以运行其他命令来自定义创建的镜像。编辑此文件：
 
     userpatches/customize-image.sh
 
-and place your code here. You may test the values of variables noted in the file to use different commands for different configurations. Those commands will be executed in a chroot environment just before finalizing the image.
+并将您的代码放在这里。您可以测试文件中注明的变量值，以便为不同配置使用不同的命令。这些命令将在最终确定镜像之前在 chroot 环境中执行。
 
-To add files to the image easily, put them in `userpatches/overlay` and access them in `/tmp/overlay` from `customize-image.sh`
+要轻松地将文件添加到镜像，请将它们放在 `userpatches/overlay` 中，并从 `customize-image.sh` 在 `/tmp/overlay` 中访问它们
 
-Be advised that even though you are compiling an image on an amd64 machine, any additional apt packages you configure or commands you run in customize-image.sh will be automatically installed/executed/virtualized for the architecture of the build target SBC.
+请注意，即使您在 amd64 机器上编译镜像，您在 customize-image.sh 中配置的任何其他 apt 软件包或运行的命令都会自动为构建目标 SBC 的架构安装/执行/虚拟化。
 
-## Partitioning of the SD card
+## SD 卡的分区
 
-In case you define `$FIXED_IMAGE_SIZE` at build time the partition containing the rootfs will be made of this size. Default behaviour when this is not defined is to shrink the partition to minimum size at build time and expand it to the card's maximum capacity at boot time (leaving an unpartitioned spare area of ~5% when the size is 4GB or less to help the SD card's controller with wear leveling and garbage collection on old/slow cards).
+如果您在构建时定义 `$FIXED_IMAGE_SIZE`，包含 rootfs 的分区将按此大小创建。未定义时的默认行为是在构建时将分区缩小到最小大小，并在启动时将其扩展到卡的最大容量（当大小小于或等于 4GB 时，留下约 5% 的未分区备用区域，以帮助 SD 卡控制器在旧/慢速卡上进行磨损均衡和垃圾回收）。
 
-You can prevent the partition expansion from within `customize-image.sh` by a `touch /root/.no_rootfs_resize` or configure the resize operation by either a percentage or a sector count using `/root/.rootfs_resize` (`50%` will use only half of the card's size if the image size doesn't exceed this or `3887103s` for example will use sector 3887103 as partition end. Values without either `%` or `s` will be ignored).
+您可以通过 `touch /root/.no_rootfs_resize` 从 `customize-image.sh` 中阻止分区扩展，或使用 `/root/.rootfs_resize` 通过百分比或扇区计数来配置调整大小操作（`50%` 将仅使用卡大小的一半，如果镜像大小不超过此值，或 `3887103s` 例如将使用扇区 3887103 作为分区结束。没有 `%` 或 `s` 的值将被忽略）。

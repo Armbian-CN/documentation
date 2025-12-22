@@ -1,8 +1,8 @@
-# Changelog
+# 变更日志
 
-* Note: If a new sub-version is released this does not necessarily mean all boards receive a new version number since most of the time these fixes are targeting a specific board or board family only.
+* 注意：如果发布了新的子版本，这并不一定意味着所有板卡都会收到新的版本号，因为大多数时候这些修复仅针对特定板卡或板卡系列。
 
-## What's Changed
+## 变更内容
 
 ## v25.11.1 (2025-11-30)
 

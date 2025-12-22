@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Remote File & Management tools
+# 远程文件和管理工具
 
 ## Cockpit
 
 
-Cockpit OS and VM management tool
+Cockpit 操作系统和虚拟机管理工具
 
 
 <!--- section image START from tools/include/images/CPT001.png --->
@@ -16,22 +16,22 @@ Cockpit OS and VM management tool
 
 
 <!--- header START from tools/include/markdown/CPT001-header.md --->
-Cockpit is a web-based graphical interface for servers, intended for everyone.
+Cockpit 是一个基于 Web 的服务器图形界面，面向所有人。
 
-Here’s a subset of tasks you can perform on each host running Cockpit
+以下是在运行 Cockpit 的每个主机上可以执行的任务子集
 
-- inspect and change network settings
-- configure a firewall
-- manage storage (including RAID and LUKS partitions)
-- create and manage virtual machines
-- download and run containers
-- browse and search system logs
-- inspect a system’s hardware
-- upgrade software
-- manage user accounts
-- inspect and interact with systemd-based services
-- use a terminal on a remote server in your local web browser
-- switch between multiple Cockpit servers
+- 检查和更改网络设置
+- 配置防火墙
+- 管理存储（包括 RAID 和 LUKS 分区）
+- 创建和管理虚拟机
+- 下载和运行容器
+- 浏览和搜索系统日志
+- 检查系统硬件
+- 升级软件
+- 管理用户账户
+- 检查和与基于 systemd 的服务交互
+- 在本地 Web 浏览器中使用远程服务器上的终端
+- 在多个 Cockpit 服务器之间切换
 
 <!--- header STOP from tools/include/markdown/CPT001-header.md --->
 
@@ -47,14 +47,14 @@ armbian-config --cmd CPT001
 
 
 <!--- footer START from tools/include/markdown/CPT001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **9890**:
+    Web 界面可通过端口 **9890** 访问：
 
     - URL: `https://<your.IP>:9890`
-    - Username/Password: your system login credentials
+    - 用户名/密码：您的系统登录凭据
 
-=== "Video instructions"
+=== "视频说明"
 
 
     <iframe width="1200" height="676" src="https://www.youtube.com/embed/L9fMWCRcqIE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -62,12 +62,12 @@ armbian-config --cmd CPT001
 <!--- footer STOP from tools/include/markdown/CPT001-footer.md --->
 
 
-~~~ bash title="Remove Cockpit:"
+~~~ bash title="移除 Cockpit:"
 armbian-config --cmd CPT002
 ~~~
 
 
-~~~ bash title="Purge Cockpit with virtual machines:"
+~~~ bash title="清除 Cockpit 及虚拟机:"
 armbian-config --cmd CPT003
 ~~~
 
@@ -77,7 +77,7 @@ armbian-config --cmd CPT003
 ## Homepage
 
 
-Install Homepage startpage / application dashboard
+安装 Homepage 起始页 / 应用程序仪表板
 
 
 <!--- section image START from tools/include/images/HPG001.png --->
@@ -140,12 +140,12 @@ armbian-config --cmd HPG001
 <!--- footer STOP from tools/include/markdown/HPG001-footer.md --->
 
 
-~~~ bash title="Remove Homepage:"
+~~~ bash title="移除 Homepage:"
 armbian-config --cmd HPG002
 ~~~
 
 
-~~~ bash title="Purge Homepage with data folder:"
+~~~ bash title="清除 Homepage 及数据文件夹:"
 armbian-config --cmd HPG003
 ~~~
 
@@ -155,7 +155,7 @@ armbian-config --cmd HPG003
 ## NetBox
 
 
-NetBox infrastructure resource modeling install
+NetBox 基础设施资源建模安装
 
 
 <!--- section image START from tools/include/images/NBOX01.png --->
@@ -231,12 +231,12 @@ armbian-config --cmd NBOX01
 <!--- footer STOP from tools/include/markdown/NBOX01-footer.md --->
 
 
-~~~ bash title="NetBox remove:"
+~~~ bash title="移除 NetBox:"
 armbian-config --cmd NBOX02
 ~~~
 
 
-~~~ bash title="NetBox purge with data folder:"
+~~~ bash title="清除 NetBox 及数据文件夹:"
 armbian-config --cmd NBOX03
 ~~~
 
@@ -246,7 +246,7 @@ armbian-config --cmd NBOX03
 ## Samba
 
 
-SAMBA Remote File share
+SAMBA 远程文件共享
 
 
 <!--- section image START from tools/include/images/SMB001.png --->
@@ -255,7 +255,7 @@ SAMBA Remote File share
 
 
 <!--- header START from tools/include/markdown/SMB001-header.md --->
-Samba is an open-source software suite that enables seamless file and printer sharing between Linux/Unix servers and Windows clients. It allows a Linux machine to act as a domain controller, file server, or print server within a Windows network environment, supporting cross-platform interoperability.
+Samba 是一个开源软件套件，可在 Linux/Unix 服务器和 Windows 客户端之间实现无缝的文件和打印机共享。它允许 Linux 机器在 Windows 网络环境中充当域控制器、文件服务器或打印服务器，支持跨平台互操作性。
 
 <!--- header STOP from tools/include/markdown/SMB001-header.md --->
 
@@ -273,7 +273,7 @@ armbian-config --cmd SMB001
 ## Webmin
 
 
-Webmin web-based management tool
+Webmin 基于 Web 的管理工具
 
 
 <!--- section image START from tools/include/images/WBM001.png --->
@@ -282,7 +282,7 @@ Webmin web-based management tool
 
 
 <!--- header START from tools/include/markdown/WBM001-header.md --->
-Webmin is a web-based system administration tool for Unix-like servers. It provides an easy-to-use browser interface to manage users, configure services, edit files, monitor system performance, and control almost every aspect of your server — without needing to touch the command line.
+Webmin 是一个用于类 Unix 服务器的基于 Web 的系统管理工具。它提供了一个易于使用的浏览器界面来管理用户、配置服务、编辑文件、监控系统性能，并控制服务器的几乎每个方面——无需接触命令行。
 
 <!--- header STOP from tools/include/markdown/WBM001-header.md --->
 
@@ -298,12 +298,12 @@ armbian-config --cmd WBM001
 
 
 <!--- footer START from tools/include/markdown/WBM001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **10000**:
+    Web 界面可通过端口 **10000** 访问：
 
     - URL: `https://<your.IP>:10000`
-    - Username/Password: your system login credentials
+    - 用户名/密码：您的系统登录凭据
 
 
 <!--- footer STOP from tools/include/markdown/WBM001-footer.md --->

@@ -1,54 +1,55 @@
 # Jira
 
-Jira where development work is entered and prioritized. https://armbian.atlassian.net/
+Jira 是输入和优先安排开发工作的地方。https://armbian.atlassian.net/
 
-## Issue Types
+## 问题类型
 
-When creating issues, try to assign issue type most appropriate.   Issue type _can_ be changed later so don't worry too much.  If possible assign to a "Fix Version" aka Release.
+创建问题时，尝试分配最合适的问题类型。问题类型*可以*稍后更改，所以不要太担心。如果可能，分配给"修复版本"即发布版本。
 
-* **Epic** - useful as placeholders for large requirements. Common objective, overall goals, contains several stories.
-* **Story** - Smallest units of functionality that can be achieved in one or two weeks. Non-technical language.
-* **Task** - Work that is clearly defined usually by people that will do the work. Specific, technical language.
+* **Epic** - 作为大型需求的占位符很有用。共同目标、总体目标，包含多个故事。
+* **Story** - 可以在一两周内实现的最小功能单元。非技术语言。
+* **Task** - 由将要完成工作的人员明确定义的工作。具体、技术语言。
 
 
 ![Theme vs Epic vs User Story vs Task](images/product-backlog-structure.png)
 
-## Special Issue Type
+## 特殊问题类型
 
-* **Bug** - malfunction of the system, an error, flaw, or a default in the system, that causes an incorrect result.
+* **Bug** - 系统的故障、错误、缺陷或默认值，导致不正确的结果。
 
-## Work Queue
+## 工作队列
 
-The easiest way to follow the work queue [Upcoming Release Kanban Board](https://armbian.atlassian.net/secure/RapidBoard.jspa?rapidView=2&projectKey=AR&atlOrigin=eyJpIjoiM2JlNTliN2ZkNTJiNDYzNGI4YzEzOGE4YjhmOWU3MDQiLCJwIjoiaiJ9).  This board lists only work select for the upcoming release.
+跟踪工作队列的最简单方法是[即将发布的看板板](https://armbian.atlassian.net/secure/RapidBoard.jspa?rapidView=2&projectKey=AR&atlOrigin=eyJpIjoiM2JlNTliN2ZkNTJiNDYzNGI4YzEzOGE4YjhmOWU3MDQiLCJwIjoiaiJ9)。此看板仅列出为即将发布的版本选择的工作。
 
 ![kanban screenshot](images/kanban.png)
 
-Use the filter buttons at top to quickly see unassigned work, work assigned to you, bugs, and work recently updated.
+使用顶部的过滤器按钮快速查看未分配的工作、分配给您的工作、错误和最近更新的工作。
 
-Work is listed in 3 columns, and sorted by priority.
+工作列在 3 列中，并按优先级排序。
 
-Columns:
+列：
 * **Todo**
-    * Work prioritized to be done next
-    * Pick up any task from this column
+    * 优先完成的工作
+    * 从此列中选择任何任务
 * **In Progress**
-    * Work In Progress
+    * 进行中的工作
 * **Done**
-    * Shows **recently** completed work.  Has time limit to keep board clean
+    * 显示**最近**完成的工作。有时间限制以保持看板清洁
 
-## Managing Work
+## 管理工作
 
-All issues for an upcoming release are assigned a "Fix Version" to indicate release number.
+为即将发布的版本分配的所有问题都分配了"修复版本"以指示发布编号。
 
-### Backlog
+### 待办事项
 
-With the Kanban Board, there are 2 states for the Upcoming Release backlog.
+使用看板板，即将发布的待办事项有两种状态。
 
-* **Todo** - These tasks are visible the **Todo** column of the Kanban board. To keep things simple, there shouldnt be more than 5-10 issues in Todo
-* **Backlog** -- Other tasks seleceted for release, but not are not visible on the Kanban board.  The purpose of this is to keep the **Todo** column clean and easy to work from.  As the **Todo** column clears, prioritize next tasks in backlog by moving them to todo.
+* **Todo** - 这些任务在看板板的 **Todo** 列中可见。为了保持简单，Todo 中不应有超过 5-10 个问题
+* **Backlog** -- 为发布选择的其他任务，但不在看板板上可见。这样做的目的是保持 **Todo** 列清洁且易于使用。随着 **Todo** 列清空，通过将待办事项中的下一个任务移动到 todo 来优先处理它们。
 
-All issues for an upcoming release are assigned a "Fix Version" to indicate release number.
+为即将发布的版本分配的所有问题都分配了"修复版本"以指示发布编号。
 
-## Mobile access
-You can download the app for [Android](https://play.google.com/store/apps/details?id=com.atlassian.jira.server) or [iOS](https://apps.apple.com/us/app/id1405353949).
+## 移动访问
+
+您可以下载 [Android](https://play.google.com/store/apps/details?id=com.atlassian.jira.server) 或 [iOS](https://apps.apple.com/us/app/id1405353949) 的应用程序。
 ![Jira mobile](images/jira-dark-revised.png)

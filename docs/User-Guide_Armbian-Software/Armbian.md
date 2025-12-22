@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Armbian infrastructure services
+# Armbian 基础设施服务
 
-## CDN router
+## CDN 路由器
 
 
-Router for repository mirror automation
+用于仓库镜像自动化的路由器
 
 
 <!--- section image START from tools/include/images/ART001.png --->
@@ -16,7 +16,7 @@ Router for repository mirror automation
 
 
 <!--- header START from tools/include/markdown/ART001-header.md --->
-The Armbian Router is an intelligent redirector system that optimizes file downloads by automatically directing users to the best available mirror. It evaluates each download request based on geographic location, server health, and file availability, ensuring faster downloads, balanced load distribution, and high availability. This core service underpins Armbian's scalable mirror network, seamlessly routing traffic to improve performance and reliability for end users worldwide.
+Armbian 路由器是一个智能重定向系统，通过自动将用户引导至最佳可用镜像来优化文件下载。它根据地理位置、服务器健康状况和文件可用性评估每个下载请求，确保更快的下载速度、平衡的负载分配和高可用性。此核心服务支撑着 Armbian 的可扩展镜像网络，无缝路由流量以提高全球最终用户的性能和可靠性。
 
 <!--- header STOP from tools/include/markdown/ART001-header.md --->
 
@@ -31,7 +31,7 @@ armbian-config --cmd ART001
 ~~~
 
 
-~~~ bash title="Remove CDN router:"
+~~~ bash title="移除 CDN 路由器:"
 armbian-config --cmd ART002
 ~~~
 
@@ -40,7 +40,7 @@ armbian-config --cmd ART002
 ## GH runners
 
 
-GitHub runners for Armbian automation
+用于 Armbian 自动化的 GitHub 运行器
 
 
 <!--- section image START from tools/include/images/GHR001.png --->
@@ -49,7 +49,7 @@ GitHub runners for Armbian automation
 
 
 <!--- header START from tools/include/markdown/GHR001-header.md --->
-This module automates the installation, removal, and status checking of GitHub self-hosted runners for the Armbian project. It supports batch operations and user input through dialog prompts when running interactively.
+此模块自动化 Armbian 项目的 GitHub 自托管运行器的安装、移除和状态检查。它支持批量操作，并在交互式运行时通过对话框提示进行用户输入。
 
 <!--- header STOP from tools/include/markdown/GHR001-header.md --->
 
@@ -65,43 +65,43 @@ armbian-config --cmd GHR001
 
 
 <!--- footer START from tools/include/markdown/GHR001-footer.md --->
-=== "Supported Commands"
+=== "支持的命令"
 
 - **`install`**  
-  Installs one or more GitHub runners using the provided configuration or interactively prompted values.
+  使用提供的配置或交互式提示的值安装一个或多个 GitHub 运行器。
 
 - **`purge` / `remove`**  
-  Removes runners based on the provided runner name series and target organization or repository.
+  根据提供的运行器名称系列和目标组织或仓库移除运行器。
 
 - **`status`**  
-  Quietly checks if any `actions.runner` services are currently running on the system.
+  静默检查系统上是否有任何 `actions.runner` 服务正在运行。
 
-=== "Available Switches"
+=== "可用开关"
 
-| Switch             | Description                                                                 |
+| 开关             | 描述                                                                 |
 |--------------------|-----------------------------------------------------------------------------|
-| `gh_token`         | GitHub token with admin rights to manage self-hosted runners.               |
-| `runner_name`      | Name prefix for the runner series (default: `armbian`).                     |
-| `start`            | Start index of the runner series (e.g., `01`).                              |
-| `stop`             | End index of the runner series (e.g., `05`).                                |
-| `label_primary`    | Labels for the first runner (default: `alfa`).                              |
-| `label_secondary`  | Labels for additional runners (default: `fast,images`).                     |
-| `organisation`     | GitHub organization name (default: `armbian`).                              |
-| `owner`            | GitHub user or organization owner (used for repo-level runners).            |
-| `repository`       | GitHub repository name (used for repo-level runners).                       |
+| `gh_token`         | 具有管理自托管运行器权限的 GitHub 令牌。               |
+| `runner_name`      | 运行器系列的名称前缀（默认：`armbian`）。                     |
+| `start`            | 运行器系列的起始索引（例如：`01`）。                              |
+| `stop`             | 运行器系列的结束索引（例如：`05`）。                                |
+| `label_primary`    | 第一个运行器的标签（默认：`alfa`）。                              |
+| `label_secondary`  | 其他运行器的标签（默认：`fast,images`）。                     |
+| `organisation`     | GitHub 组织名称（默认：`armbian`）。                              |
+| `owner`            | GitHub 用户或组织所有者（用于仓库级运行器）。            |
+| `repository`       | GitHub 仓库名称（用于仓库级运行器）。                       |
 
-=== "Behavior"
+=== "行为"
 
-- Prompts the user for missing switches via `dialog` **only in interactive mode**.
-- Supports bulk installation of runners using sequential numbering (`start` to `stop`).
-- Calls internal `actions.runner.install` and `actions.runner.remove` helpers.
-- Returns `0` if any runner services are active, `1` otherwise (for scripting use).
-- Suppresses errors and outputs when checking status to remain quiet in background use.
+- 仅在交互模式下通过 `dialog` 提示用户输入缺失的开关。
+- 支持使用顺序编号（`start` 到 `stop`）批量安装运行器。
+- 调用内部 `actions.runner.install` 和 `actions.runner.remove` 辅助函数。
+- 如果有任何运行器服务处于活动状态，返回 `0`，否则返回 `1`（用于脚本）。
+- 检查状态时抑制错误和输出，以在后台使用时保持静默。
 
 <!--- footer STOP from tools/include/markdown/GHR001-footer.md --->
 
 
-~~~ bash title="Remove GitHub runners for Armbian automation:"
+~~~ bash title="移除 Armbian 自动化的 GitHub runners:"
 armbian-config --cmd GHR002
 ~~~
 
@@ -125,8 +125,7 @@ armbian-config --cmd RSD001
 ~~~
 
 
-~~~ bash title="Remove Armbian rsyncd server:"
+~~~ bash title="移除 Armbian rsyncd 服务器:"
 armbian-config --cmd RSD002
 ~~~
-
 

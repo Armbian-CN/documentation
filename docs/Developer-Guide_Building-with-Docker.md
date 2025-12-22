@@ -1,80 +1,80 @@
-# Building with Docker
+# 使用 Docker 构建
 
-## Officially supported and tested method for building with Docker
+## 官方支持和测试的 Docker 构建方法
 
-This method works for building u-boot and kernel packages as well as building full OS images.
-Note! 
-To write fresh-builded image directly to sdcard or other block device you have to enable 
-Docker run in `privileged` mode.
-Uncomment line `DOCKER_FLAGS+=(--privileged)` in file `userpatches\config-docker.conf` or your own docker-config file.
+此方法适用于构建 u-boot 和内核包以及构建完整的 OS 镜像。
+注意！ 
+要将新构建的镜像直接写入 sdcard 或其他块设备，您必须启用 
+Docker 以 `privileged`（特权）模式运行。
+在文件 `userpatches\config-docker.conf` 或您自己的 docker-config 文件中取消注释行 `DOCKER_FLAGS+=(--privileged)`。
 
-Building additional packages (`EXTERNAL_NEW`) is not supported.
+不支持构建其他软件包（`EXTERNAL_NEW`）。
 
-### Requirements
+### 要求
 
-- x86/x64/aarch64/armhf Linux host that supports running a recent Docker daemon. Refer to [Docker documentation](https://docs.docker.com/) for details.
-- Docker version 17.06 CE or newer. 
-- Enough free disk space on the storage used for Docker containers and named volumes. Named volumes path can be changed using standard Docker utilites,
-  refer to Docker documentation for details.
+- 支持运行最新 Docker 守护进程的 x86/x64/aarch64/armhf Linux 主机。有关详细信息，请参阅 [Docker 文档](https://docs.docker.com/)。
+- Docker 版本 17.06 CE 或更高版本。 
+- Docker 容器和命名卷使用的存储上有足够的可用磁盘空间。可以使用标准 Docker 工具更改命名卷路径，
+  有关详细信息，请参阅 Docker 文档。
   
-Installation (https://docs.docker.com/engine/install/)
+安装 (https://docs.docker.com/engine/install/)
 
-### Details
+### 详细信息
 
-There are 3 options to start build process:
+有 3 种启动构建过程的选项：
 
-1\. By passing configuration file name (`config-<conf_name>.conf`), stored in `userpatches` directory, as an argument:
+1\. 通过传递配置文件名称（`config-<conf_name>.conf`）作为参数，该文件存储在 `userpatches` 目录中：
 ```
 ./compile.sh docker <conf_name>
 ```
-2\. By passing addtional line arguments to `compile.sh` after `docker`:
+2\. 通过在 `docker` 之后向 `compile.sh` 传递额外的行参数：
 ```
 ./compile.sh docker KERNEL_ONLY=yes BOARD=cubietruck BRANCH=current KERNEL_CONFIGURE=yes
 ```
-3\. Interactively run inside docker container
+3\. 在 docker 容器内交互式运行
 ```
 ./compile.sh docker-shell BOARD=rockpi-4a BRANCH=edge RELEASE=jammy
 ```
 
-The process creates and runs a named Docker container `armbian` with two named volumes `armbian-cache` and `armbian-ccache`,
-and mounts local directories `output` and `userpatches`.
+该过程创建并运行一个名为 `armbian` 的命名 Docker 容器，其中包含两个命名卷 `armbian-cache` 和 `armbian-ccache`，
+并挂载本地目录 `output` 和 `userpatches`。
 
-Options 1 and 2 compile the same as without Docker but in separate environment to prevent changes to the base system.
+选项 1 和 2 的编译与不使用 Docker 时相同，但在单独的环境中运行，以防止对基础系统进行更改。
 
-The dockerfile of the created container is placed in `userpatches` directory, and all container-related options can be changed
-in `userpatches/config-docker.conf` file. Templates of both files are located in the `config/templates` directory.
+创建的容器的 dockerfile 位于 `userpatches` 目录中，所有与容器相关的选项都可以在
+`userpatches/config-docker.conf` 文件中更改。这两个文件的模板位于 `config/templates` 目录中。
 
-### docker-shell interactive mode
+### docker-shell 交互模式
 
-The docker-shell interactive mode is useful for when you need to do more than just "make an image." This mode allows you to edit
-U-Boot and kernel sources before and after applying patches, investigate compilation errors, and so on.
+当您需要做的不仅仅是"制作镜像"时，docker-shell 交互模式很有用。此模式允许您编辑
+应用补丁前后的 U-Boot 和内核源代码、调查编译错误等。
 
-This mode also allows you to manually run individual steps of the build process.
+此模式还允许您手动运行构建过程的各个步骤。
 
-First, start docker-shell on the host build system:
+首先，在主机构建系统上启动 docker-shell：
 ```
 @droid:~/armbian$ ./compile.sh docker-shell RELEASE=bullseye BOARD=rockpi-4a BRANCH=edge
 ```
-From there, `RELEASE=bullseye BOARD=rockpi-4a BRANCH=edge` are passed into shell and will be set into
-envirounment variables. 
+从那里，`RELEASE=bullseye BOARD=rockpi-4a BRANCH=edge` 被传递到 shell 并设置为
+环境变量。 
 
-Next, we can simply start building an image:
+接下来，我们可以简单地开始构建镜像：
 ```
 root@75ec76203b65:~/armbian# ./compile.sh
 ```
-Alternatively, you can run any function defined in the compile.sh script.
+或者，您可以运行 compile.sh 脚本中定义的任何函数。
 
-For example, to compile U-Boot, prepare the environment with:
+例如，要编译 U-Boot，请使用以下命令准备环境：
 ```
 ./compile.sh default prepare_host compile_sunxi_tools install_rkbin_tools
 ```
-Then, build U-Boot:
+然后，构建 U-Boot：
 ```
 ./compile.sh default compile_uboot
 ```
-To compile only the source code as it is without patching or modifications, run:
+要仅编译源代码而不进行补丁或修改，请运行：
 ```
 ./compile.sh default COMPILE_ONLY=yes compile_uboot
 ```
-Note that you must enter docker-shell after a docker build, as you must
-download all of the required toolchains and sourcecodes beforehand.
+请注意，您必须在 docker 构建后进入 docker-shell，因为您必须
+事先下载所有必需的工具链和源代码。

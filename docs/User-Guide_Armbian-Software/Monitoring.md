@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Real-time monitoring, collecting metrics, up-time status
+# 实时监控、收集指标、运行时间状态
 
 ## Grafana
 
 
-Grafana data analytics
+Grafana 数据分析
 
 
 <!--- section image START from tools/include/images/GRA001.png --->
@@ -31,17 +31,17 @@ armbian-config --cmd GRA001
 
 
 <!--- footer START from tools/include/markdown/GRA001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **3022**:
+    Web 界面可通过端口 **3022**:
 
     - URL: `https://<your.IP>:3022`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/grafana`
+    - 安装目录： `/armbian/grafana`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f grafana
@@ -50,12 +50,12 @@ armbian-config --cmd GRA001
 <!--- footer STOP from tools/include/markdown/GRA001-footer.md --->
 
 
-~~~ bash title="Grafana remove:"
+~~~ bash title="移除 Grafana:"
 armbian-config --cmd GRA002
 ~~~
 
 
-~~~ bash title="Grafana purge with data folder:"
+~~~ bash title="清除 Grafana 及数据文件夹:"
 armbian-config --cmd GRA003
 ~~~
 
@@ -65,7 +65,7 @@ armbian-config --cmd GRA003
 ## NetAlertX
 
 
-NetAlertX network scanner & notification framework
+NetAlertX 网络扫描器和通知框架
 
 
 <!--- section image START from tools/include/images/NAX001.png --->
@@ -108,17 +108,17 @@ armbian-config --cmd NAX001
 
 
 <!--- footer START from tools/include/markdown/NAX001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **20211**:
+    Web 界面可通过端口 **20211**:
 
     - URL: `https://<your.IP>:20211`
 
-=== "Directories"
+=== "目录"
 
-    - Config directory: `/armbian/netalertx/config`
+    - 配置目录： `/armbian/netalertx/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f netalertx
@@ -127,12 +127,12 @@ armbian-config --cmd NAX001
 <!--- footer STOP from tools/include/markdown/NAX001-footer.md --->
 
 
-~~~ bash title="NetAlertX network scanner remove:"
+~~~ bash title="移除 NetAlertX network scanner:"
 armbian-config --cmd NAX002
 ~~~
 
 
-~~~ bash title="NetAlertX network scanner purge with data folder:"
+~~~ bash title="清除 NetAlertX network scanner 及数据文件夹:"
 armbian-config --cmd NAX003
 ~~~
 
@@ -142,7 +142,7 @@ armbian-config --cmd NAX003
 ## Netdata
 
 
-Netdata - monitoring real-time metrics
+Netdata - 监控实时指标
 
 
 <!--- section image START from tools/include/images/NTD001.png --->
@@ -166,12 +166,12 @@ armbian-config --cmd NTD001
 ~~~
 
 
-~~~ bash title="Netdata remove:"
+~~~ bash title="移除 Netdata:"
 armbian-config --cmd NTD002
 ~~~
 
 
-~~~ bash title="Netdata purge with data folder:"
+~~~ bash title="清除 Netdata 及数据文件夹:"
 armbian-config --cmd NTD003
 ~~~
 
@@ -181,7 +181,7 @@ armbian-config --cmd NTD003
 ## Prometheus
 
 
-Prometheus monitoring and alerting toolkit
+Prometheus 监控和告警工具包
 
 
 <!--- section image START from tools/include/images/PRO001.png --->
@@ -206,17 +206,17 @@ armbian-config --cmd PRO001
 
 
 <!--- footer START from tools/include/markdown/PRO001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **9191**:
+    Web 界面可通过端口 **9191**:
 
     - URL: `http://<your.IP>:9191`
 
-=== "Directories"
+=== "目录"
 
-    - Config directory: `/armbian/prometheus`
+    - 配置目录： `/armbian/prometheus`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f prometheus
@@ -225,12 +225,12 @@ armbian-config --cmd PRO001
 <!--- footer STOP from tools/include/markdown/PRO001-footer.md --->
 
 
-~~~ bash title="Prometheus remove:"
+~~~ bash title="移除 Prometheus:"
 armbian-config --cmd PRO002
 ~~~
 
 
-~~~ bash title="Prometheus purge with data folder:"
+~~~ bash title="清除 Prometheus 及数据文件夹:"
 armbian-config --cmd PRO003
 ~~~
 
@@ -240,7 +240,7 @@ armbian-config --cmd PRO003
 ## Uptime Kuma
 
 
-Uptime Kuma self-hosted monitoring tool
+Uptime Kuma 自托管监控工具
 
 
 <!--- section image START from tools/include/images/UPK001.png --->
@@ -268,12 +268,12 @@ armbian-config --cmd UPK001
 
 
 <!--- footer START from tools/include/markdown/UPK001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **3001**:
+    Web 界面可通过端口 **3001**:
 
     - URL: `https://<your.IP>:3001`
-    - Username/Password: Are set at first web interface login
+    - 用户名/密码： Are set at first web interface login
 
 === "Features"
 
@@ -292,12 +292,12 @@ armbian-config --cmd UPK001
 <!--- footer STOP from tools/include/markdown/UPK001-footer.md --->
 
 
-~~~ bash title="Uptime Kuma remove:"
+~~~ bash title="移除 Uptime Kuma:"
 armbian-config --cmd UPK002
 ~~~
 
 
-~~~ bash title="Uptime Kuma purge with data folder:"
+~~~ bash title="清除 Uptime Kuma 及数据文件夹:"
 armbian-config --cmd UPK003
 ~~~
 

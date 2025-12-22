@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Backup solutions for your data
+# 数据备份解决方案
 
 ## Duplicati
 
 
-Duplicati install
+Duplicati 安装
 
 
 <!--- section image START from tools/include/images/DPL001.png --->
@@ -16,16 +16,16 @@ Duplicati install
 
 
 <!--- header START from tools/include/markdown/DPL001-header.md --->
-Duplicati is a versatile and secure backup tool designed for everyone, including:
+Duplicati 是一款多功能且安全的备份工具，适合所有人使用，包括：
 
-- Users new to backup systems who need a simple and reliable solution.
-- Experienced users who want full control over encrypted backups and storage destinations.
-- System administrators who require automated, encrypted backups across multiple platforms.
+- 需要简单可靠解决方案的备份系统新手用户。
+- 希望完全控制加密备份和存储目标的高级用户。
+- 需要在多个平台上进行自动化、加密备份的系统管理员。
 
-Duplicati offers powerful features such as strong AES-256 encryption, backup scheduling, and flexible storage support (local folders, NAS, cloud providers like Google Drive, Dropbox, S3, and more).  
-Through its web-based interface, users can easily configure, monitor, and restore backups from any browser.
+Duplicati 提供强大的功能，如强 AES-256 加密、备份调度和灵活的存储支持（本地文件夹、NAS、云提供商如 Google Drive、Dropbox、S3 等）。  
+通过其基于 Web 的界面，用户可以从任何浏览器轻松配置、监控和恢复备份。
 
-Thanks to Duplicati’s smart design — working through standard protocols and containerized deployment — it fits seamlessly into any environment, from personal setups to enterprise infrastructures.
+得益于 Duplicati 的智能设计——通过标准协议和容器化部署工作——它可以无缝融入任何环境，从个人设置到企业基础设施。
 
 <!--- header STOP from tools/include/markdown/DPL001-header.md --->
 
@@ -41,19 +41,19 @@ armbian-config --cmd DPL001
 
 
 <!--- footer START from tools/include/markdown/DPL001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8200**:
+    Web 界面可通过端口 **8200** 访问：
 
     - URL: `http://<your.IP>:8200`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/duplicati`
-    - Configuration directory: `/armbian/duplicati/config`
-    - Backup target directory: `/armbian/duplicati/backups`
+    - 安装目录：`/armbian/duplicati`
+    - 配置目录：`/armbian/duplicati/config`
+    - 备份目标目录：`/armbian/duplicati/backups`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f duplicati
@@ -62,14 +62,13 @@ armbian-config --cmd DPL001
 <!--- footer STOP from tools/include/markdown/DPL001-footer.md --->
 
 
-~~~ bash title="Duplicati remove:"
+~~~ bash title="移除 Duplicati:"
 armbian-config --cmd DPL002
 ~~~
 
 
-~~~ bash title="Duplicati purge with data folder:"
+~~~ bash title="清除 Duplicati 及数据文件夹:"
 armbian-config --cmd DPL003
 ~~~
-
 
 

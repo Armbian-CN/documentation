@@ -1,131 +1,131 @@
-# Advanced features and tasks
+# 高级功能和任务
 
-While the underlying operating system offers tools and processes to make customizations, the **preferred method** to change most settings is using the interactive [_armbian-config_](User-Guide_Armbian-Config.md) tool which is shipped with all Armbian images. It also provides means to install [preconfigured applications and advanced services](User-Guide_Armbian-Software.md).
+虽然底层操作系统提供了进行自定义的工具和过程，但更改大多数设置的**首选方法**是使用随所有 Armbian 镜像一起提供的交互式 [_armbian-config_](User-Guide_Armbian-Config.md) 工具。它还提供了安装[预配置应用程序和高级服务](User-Guide_Armbian-Software.md)的方法。
 
-Usually, all of the following commands require elevated permissions, and must be run as root or prefixed by the _sudo_ command.
+通常，以下所有命令都需要提升权限，必须以 root 身份运行或使用 _sudo_ 命令作为前缀。
 
 
-## Keyboard layout
+## 键盘布局
 
-This is typically handled by [_armbian-config_](User-Guide_Armbian-Config/Localisation.md#change-keyboard-layout). For some corner cases, changing the keyboard layout can also be done with:
+这通常由 [_armbian-config_](User-Guide_Armbian-Config/Localisation.md#change-keyboard-layout) 处理。对于某些特殊情况，也可以使用以下方式更改键盘布局：
 
 ```sh
 dpkg-reconfigure keyboard-configuration
 ```
 
-If the chosen standard is not available with the previous command, you may also need to set the keymap config.
+如果使用上一个命令无法获得所选标准，您可能还需要设置键映射配置。
 
 ```sh
-# Check the actual keymap config
+# 检查实际的键映射配置
 localectl status | grep -i keymap
 
-# Set the desired keymap config. In the example below it is set to 'br-abnt2'
+# 设置所需的键映射配置。在下面的示例中，它被设置为 'br-abnt2'
 localectl set-keymap br-abnt2
 ```
 
 
-## System language
+## 系统语言
 
-This is typically handled by [_armbian-config_](User-Guide_Armbian-Config/Localisation.md#change-locales-reconfigure-the-language-and-character-set). If necessary, to handle it with system tools, for [Debian](https://wiki.debian.org/ChangeLanguage) run:
+这通常由 [_armbian-config_](User-Guide_Armbian-Config/Localisation.md#change-locales-reconfigure-the-language-and-character-set) 处理。如有必要，要使用系统工具处理，对于 [Debian](https://wiki.debian.org/ChangeLanguage) 运行：
 
 ```sh
 dpkg-reconfigure locales
 ```
 
-And for [Ubuntu](https://help.ubuntu.com/community/Locale)
+对于 [Ubuntu](https://help.ubuntu.com/community/Locale)
 
 ```sh
 update-locale LANG=[options] && dpkg-reconfigure locales
 ```
 
 
-## Console font and codepage
+## 控制台字体和代码页
 
 ```sh
 dpkg-reconfigure console-setup
 ```
 
 
-## Time zone
+## 时区
 
-This is typically handled by [_armbian-config_](User-Guide_Armbian-Config/Localisation.md#change-global-timezone). If necessary, one can also run:
+这通常由 [_armbian-config_](User-Guide_Armbian-Config/Localisation.md#change-global-timezone) 处理。如有必要，也可以运行：
 
 ```sh
 dpkg-reconfigure tzdata
 ```
 
 
-## Default sound output
+## 默认音频输出
 
 !!! note
 
-    In recent versions of Debian and Ubuntu, `pulseaudio` got replaced by `pipewire`. The following suggestions won't work in that case.
+    在 Debian 和 Ubuntu 的最新版本中，`pulseaudio` 已被 `pipewire` 取代。在这种情况下，以下建议将不起作用。
 
-To check the available sound output options ("sinks") with pulseaudio:
+要使用 pulseaudio 检查可用的音频输出选项（"sinks"）：
 
 ```sh
 pacmd list-sinks | less
 ```
 
-The default sink will be marked with an asterisk "\*". Press <kbd>q</kbd> to exit.
+默认 sink 将用星号 "\*" 标记。按 <kbd>q</kbd> 退出。
 
-To define a new default sound output:
+要定义新的默认音频输出：
 
 ```sh
 pacmd set-default-sink <NAME-OF-DESIRED-OPTION>
 ```
 
-The name of HDMI sound output devices may change accordingly to the device. If you don't want to deal with different names, you can run:
+HDMI 音频输出设备的名称可能会根据设备而变化。如果您不想处理不同的名称，可以运行：
 
 ```sh
 pacmd set-default-sink $(pactl list short sinks | grep -i 'hdmi' | awk '{print $2}')
 ```
 
-The command to define the default sink is not persistent. To make it persistent, add it to the file `~/.bashrc`.
+定义默认 sink 的命令不是持久的。要使其持久化，请将其添加到文件 `~/.bashrc` 中。
 
 
-## Fix HDMI screen resolution for SunXi/Allwinner SoC
+## 修复 SunXi/Allwinner SoC 的 HDMI 屏幕分辨率
 
-In rare cases, some SunXi/Allwinner boards failed to detect Full-HD support for HDMI and boot with only 720p. This issue should now be resolved, and the following steps are provided only for reference if it still occurs.
-!!! tip "Legacy versions"
+在极少数情况下，某些 SunXi/Allwinner 开发板无法检测到 HDMI 的 Full-HD 支持，只能以 720p 启动。此问题现在应该已解决，以下步骤仅供参考，以防它仍然发生。
+!!! tip "旧版本"
 
-    Open the `/boot/boot.cmd` file with an editor of your choice (e.g. `nano`) and add or change the [`disp.screen0_output_mode`](https://linux-sunxi.org/Display#HDMI) option to the kernel command line. For a fixed mode (e.g. 1280x720 at 60 Hz), set it to:
+    使用您选择的编辑器（例如 `nano`）打开 `/boot/boot.cmd` 文件，并在内核命令行中添加或更改 [`disp.screen0_output_mode`](https://linux-sunxi.org/Display#HDMI) 选项。对于固定模式（例如 60 Hz 的 1280x720），将其设置为：
 
     ```sh
     disp.screen0_output_mode=1280x720p60
     ```
 
-    Then run
+    然后运行
 
     ```sh
     mkimage -C none -A arm -T script -d /boot/boot.cmd /boot/boot.scr
     ```
 
 
-## Enable a custom screen resolution within X.Org
+## 在 X.Org 中启用自定义屏幕分辨率
 
-Sometimes, not all desired resolutions are supported out of the box. The following short howto shows how to enable a custom resolution and add it to your X.Org configuration. It is based on [this forum post](https://forum.armbian.com/topic/10403-add-undetected-hdmi-resolution-to-x11xorg/) by user @maxlinux2000 (Thanks!). The `xrandr` and `cvt` commands must be executed as the current user in a graphical session, **not** by the root user!
+有时，并非所有所需的分辨率都开箱即用。以下简短教程展示了如何启用自定义分辨率并将其添加到 X.Org 配置中。它基于用户 @maxlinux2000 的[此论坛帖子](https://forum.armbian.com/topic/10403-add-undetected-hdmi-resolution-to-x11xorg/)（谢谢！）。`xrandr` 和 `cvt` 命令必须在图形会话中作为当前用户执行，**不能**由 root 用户执行！
 
-First, find the matching HDMI output (the `x11-xserver-utils` package must be installed):
+首先，找到匹配的 HDMI 输出（必须安装 `x11-xserver-utils` 软件包）：
 
 ```sh
 xrandr --listmonitors
 ```
 
-Then, calculate the VESA CVT mode line. The following command does this for a custom resolution of 1440x900.
+然后，计算 VESA CVT 模式行。以下命令为 1440x900 的自定义分辨率执行此操作。
 
 ```sh
 cvt 1440 900
 ```
 
-The command will output a new modeline. For our example, it may look like this:
+该命令将输出新的模式行。对于我们的示例，它可能如下所示：
 
 ```
 # 1440x900 59.89 Hz (CVT 1.30MA) hsync: 55.93 kHz; pclk: 106.50 MHz
 Modeline "1440x900_60.00"  106.50  1440 1528 1672 1904  900 903 909 934 -hsync +vsync )
 ```
 
-The new modeline can then be used directly to create and add the new mode, and enable it. The following commands will do that for the output device _HDMI-1_.
+然后可以直接使用新的模式行来创建和添加新模式，并启用它。以下命令将为输出设备 _HDMI-1_ 执行此操作。
 
 ```sh
 xrandr --newmode "1440x900_60.00" 106.50 1440 1528 1672 1904 900 903 909 934 -hsync +vsync
@@ -133,7 +133,7 @@ xrandr --addmode HDMI-1 1440x900_60.00
 xrandr --output HDMI-1 --mode 1440x900_60.00
 ```
 
-If it works well, the new mode can also be added to X.Org's configuration in `/etc/X11/xorg.conf.d/` to make it permanently available/active. Otherwise, these commands will have to be executed after every reboot. To load this resolution automatically after starting the device, add the following section to e.g. `/etc/X11/xorg.conf.d/40-monitor.conf` (create the file if it does not exist):
+如果运行良好，也可以将新模式添加到 `/etc/X11/xorg.conf.d/` 中的 X.Org 配置中，以使其永久可用/激活。否则，这些命令必须在每次重启后执行。要在启动设备后自动加载此分辨率，请将以下部分添加到例如 `/etc/X11/xorg.conf.d/40-monitor.conf`（如果文件不存在则创建）：
 
 ```
 Section "Monitor"
@@ -143,81 +143,81 @@ Section "Monitor"
 EndSection
 ```
 
-After a restart, the graphical session should automatically be shown in the chosen resolution.
+重启后，图形会话应自动以所选分辨率显示。
 
 
-## Alter the CPU frequency
+## 更改 CPU 频率
 
 <!--TODO: new boards? -->
 
-!!! tip "Legacy versions"
+!!! tip "旧版本"
 
-    Some boards allow to adjust the CPU speed by editing the file `/etc/default/cpufrequtils` and alter the  **min_speed** and/or **max_speed** variable. Changing these values require restarting `cpufrequtils.service` to activate the new settings:
+    某些开发板允许通过编辑文件 `/etc/default/cpufrequtils` 并更改 **min_speed** 和/或 **max_speed** 变量来调整 CPU 速度。更改这些值需要重启 `cpufrequtils.service` 以激活新设置：
 
     ```sh
     systemctl restart cpufrequtils.service
     ```
 
 
-## Swap for experts
+## 专家级 Swap
 
-By default, Armbian implements ZRAM (writing nothing to 'disk', but compressing memory pages in RAM). In case you often run into out-of-memory (OOM) errors and your device has some capable storage (e.g. a securely attached NVMe or SATA SSD), you might want to use ZSWAP instead.
+默认情况下，Armbian 实现 ZRAM（不向"磁盘"写入任何内容，但在 RAM 中压缩内存页）。如果您经常遇到内存不足（OOM）错误，并且您的设备具有一些有能力的存储（例如安全连接的 NVMe 或 SATA SSD），您可能希望改用 ZSWAP。
 
-Check whether your kernel has zswap enabled. If yes, the following command
+检查您的内核是否启用了 zswap。如果是，以下命令
 
 ```sh
 dmesg | grep zswap
 ```
 
-should return some output. If that is the case, create a swapfile or a swap partition the traditional way: edit `/etc/default/armbian-zram-config` so that it reads `SWAP=false`. Reboot, and you're done.
+应该返回一些输出。如果是这种情况，请以传统方式创建交换文件或交换分区：编辑 `/etc/default/armbian-zram-config`，使其读取 `SWAP=false`。重启，就完成了。
 
-Zswap performs a lot better than the combination of ZRAM and 'swap on disk' in parallel.
+Zswap 的性能比并行使用 ZRAM 和"磁盘交换"的组合要好得多。
 
 
-## Switch or downgrade kernels
+## 切换或降级内核
 
-This is typically handled by [_armbian-config_](User-Guide_Armbian-Config/System.md#alternative-kernels).
+这通常由 [_armbian-config_](User-Guide_Armbian-Config/System.md#alternative-kernels) 处理。
 
 ```bash
 armbian-config --cmd KER001
 ```
 
-In rare cases, it can be necessary to downgrade a kernel package, e.g. to fall back to a previous version.
+在极少数情况下，可能需要降级内核包，例如回退到以前的版本。
 
 !!! danger
 
-    Version dependencies between packages can create serious conflicts when attempting a package downgrade. If you force anything here, you can easily destroy your system beyond the point of repair. Don't use that command lightly and better ask twice.
+    软件包之间的版本依赖关系在尝试降级软件包时可能会产生严重冲突。如果您在这里强制任何操作，您可能会轻易破坏系统，使其无法修复。不要轻易使用该命令，最好询问两次。
 
 ```sh
 apt install linux-image-current-rockchip64=25.5
 ```
 
 
-## Build a wireless driver
+## 构建无线驱动程序
 
-The kernels provided by the project should contain the drivers, modules, and firmware to support most commonly used network devices/dongles. If you encounter that you have to build your own module and load it, the following example shows the general procedure because most modules follow the same structure and setup. It is, however, rarely necessary to build and load so-called "out-of-tree" kernel modules as shown in this example. Even the module we use here as an example is already supported by the current kernels.
+项目提供的内核应包含驱动程序、模块和固件，以支持最常用的网络设备/适配器。如果您遇到必须构建自己的模块并加载它的情况，以下示例显示了通用过程，因为大多数模块遵循相同的结构和设置。但是，很少需要构建和加载所谓的"树外"内核模块，如本示例所示。即使我们在此处用作示例的模块也已被当前内核支持。
 
-First, building a module always requires having the kernel headers installed. The correct version can be installed with:
+首先，构建模块始终需要安装内核头文件。可以使用以下命令安装正确版本：
 
 ```sh
 armbian-config --cmd HEAD01
 ```
 
-Then download the driver's sources. Most drivers can probably be found in a Git repository like in our example.
+然后下载驱动程序的源代码。大多数驱动程序可能可以在 Git 仓库中找到，如我们的示例中所示。
 
 ```sh
 git clone https://github.com/morrownr/8821au-20210708.git
 cd 8821au-20210708
 ```
 
-The build and install instructions can usually be found on the driver's homepage or in a file called `README.md` in the source. Read these instructions carefully. Usually, the following commands will suffice and result in an output as shown below.
+构建和安装说明通常可以在驱动程序的主页上或源代码中名为 `README.md` 的文件中找到。仔细阅读这些说明。通常，以下命令就足够了，并会产生如下所示的输出。
 
 ```sh
 make
 make install
 ```
 
-??? "Build log"
+??? "构建日志"
 
     ```text
     make ARCH=arm64 CROSS_COMPILE= -C /lib/modules/6.6.62-current-sunxi64/build M=/root/8821au-20210708  modules
@@ -232,7 +232,7 @@ make install
       CC [M]  /root/8821au-20210708/core/rtw_mlme.o
       CC [M]  /root/8821au-20210708/core/rtw_mlme_ext.o
       ...
-      [ goes on for a while ]
+      [ 继续一段时间 ]
       ...
       LD [M]  /root/8821au-20210708/8821au.o
       MODPOST /root/8821au-20210708/Module.symvers
@@ -241,83 +241,83 @@ make install
     make[1]: Leaving directory '/usr/src/linux-headers-6.6.62-current-sunxi64'
     ```
 
-If make succeeded, attempt to load the driver and check the `dmesg` output.
+如果 make 成功，尝试加载驱动程序并检查 `dmesg` 输出。
 
 ```sh
 insmod 8821au.ko
 usbcore: registered new interface driver rtl8821au
 ```
 
-If everything was successful, plug the USB wireless adaptor in and proceed with the [network configuration](User-Guide_Networking.md).
+如果一切成功，请插入 USB 无线适配器并继续进行[网络配置](User-Guide_Networking.md)。
 
 
-## Toggle boot output
+## 切换启动输出
 
-[Boot parameters](http://redsymbol.net/linux-kernel-boot-parameters/) are edited or changed directly in `/boot/boot.cmd` (**not recommended**) or via variables in `/boot/armbianEnv.txt`:
+[启动参数](http://redsymbol.net/linux-kernel-boot-parameters/)直接在 `/boot/boot.cmd` 中编辑或更改（**不推荐**）或通过 `/boot/armbianEnv.txt` 中的变量：
 
 ```diff
 - console=both
 + console=serial
 ```
 
-To disable the console entirely (also **not recommended** and only as an example) one would set `console=none`.
+要完全禁用控制台（也**不推荐**，仅作为示例），可以设置 `console=none`。
 
-To recompile `boot.cmd` to `boot.scr` if it was changed:
+如果更改了 `boot.cmd`，要将其重新编译为 `boot.scr`：
 
 ```sh
 mkimage -C none -A arm -T script -d /boot/boot.cmd /boot/boot.scr
 ```
 
-And reboot.
+然后重启。
 
-The serial console on imx6 boards is `ttymxc0` (Hummingboard, Cubox-i) or `ttymxc1` (Udoo).
+imx6 开发板上的串口控制台是 `ttymxc0`（Hummingboard、Cubox-i）或 `ttymxc1`（Udoo）。
 
 
-## Toggle boot verbosity
+## 切换启动详细程度
 
 <!-- TODO: Isn't this better suited for Troubleshooting; at least cross-link from there here -->
 
-To change the boot verbosity, alter the `verbosity=` line in `/boot/armbianEnv.txt`. The lower the value, the lower the verbosity. The default is `1` and the maximum is `7`.
+要更改启动详细程度，请修改 `/boot/armbianEnv.txt` 中的 `verbosity=` 行。值越低，详细程度越低。默认值为 `1`，最大值为 `7`。
 
-!!! tip "Legacy versions"
+!!! tip "旧版本"
 
-    Using Armbian from version 5.05 to 5.20, you have to touch or delete `/boot/.force-verbose` to increase the boot verbosity.
+    使用 Armbian 5.05 到 5.20 版本，您必须 touch 或删除 `/boot/.force-verbose` 以增加启动详细程度。
 
 
-## Enable boot logs for inspection
+## 启用启动日志以供检查
 
-If your SBC behaves strange, the first step is to check the power supply and the integrity of the boot media as detailed in the [_Troubleshooting_](User-Guide_Troubleshooting.md) section. Also, run
+如果您的 SBC 行为异常，第一步是检查电源和启动介质的完整性，如 [_故障排除_](User-Guide_Troubleshooting.md) 部分所述。另外，运行
 
 ```sh
 armbianmonitor -c "$HOME"
 ```
 
-Then look into your kernel logs. Armbian also provides a tool that grabs some information and pastes it to an online pasteboard service. Please increase the boot verbosity to its maximum level (`verbosity=7`) as shown above, reboot and then run:
+然后查看您的内核日志。Armbian 还提供了一个工具，可以获取一些信息并将其粘贴到在线粘贴板服务。请将启动详细程度增加到最大级别（`verbosity=7`），如上所示，重启然后运行：
 
 ```sh
 sudo armbianmonitor -u
 ```
 
-Then copy and past the URL of your log to the [forum, mail, etc](index.md#where-to-find-additional-help).
+然后将日志的 URL 复制并粘贴到[论坛、邮件等](index.md#where-to-find-additional-help)。
 
 
-## APT mirror selection
+## APT 镜像选择
 
-Armbian has its own APT repository `http://apt.armbian.com` and mirrors for armbian-specific packages. The default domain is a round-robin to all mirrors. If you are having trouble updating or expereince slow speeds, you may want to choose a specific mirror.
+Armbian 有自己的 APT 仓库 `http://apt.armbian.com` 和用于 armbian 特定软件包的镜像。默认域是所有镜像的轮询。如果您在更新时遇到问题或速度较慢，您可能希望选择特定镜像。
 
-First, make sure that you have the `jq` package installed:
+首先，确保您已安装 `jq` 软件包：
 
 ```sh
 apt install -y jq
 ```
 
-To get a list of available mirrors from our `https://apt.armbian.com/mirrors` endpoint in JSON format, run:
+要从我们的 `https://apt.armbian.com/mirrors` 端点以 JSON 格式获取可用镜像列表，请运行：
 
 ```bash
 curl -s http://apt.armbian.com/mirrors | jq
 ```
 
-You will see a result set similar to this (shortened), listing mirrors by region:
+您将看到类似于此的结果集（已缩短），按区域列出镜像：
 
 ```json
 {
@@ -348,24 +348,24 @@ You will see a result set similar to this (shortened), listing mirrors by region
 }
 ```
 
-Choose a mirror, edit `/etc/apt/sources.list.d/armbian.sources`, and replace the URL `http(s)://apt.armbian.com` with your preferred mirror.
+选择一个镜像，编辑 `/etc/apt/sources.list.d/armbian.sources`，并将 URL `http(s)://apt.armbian.com` 替换为您首选的镜像。
 
 
-## Install Docker
+## 安装 Docker
 
-Install either the minimal package ...
+安装最小包...
 
 ```bash
 armbian-config --CON001
 ```
 
-... or the fully featured one.
+...或功能完整的包。
 
 ```bash
 armbian-config --CON002
 ```
 
-To test if Docker works correctly:
+要测试 Docker 是否正常工作：
 
 <!-- TODO: Will the above have added the current user to the docker group? -->
 
@@ -373,7 +373,7 @@ To test if Docker works correctly:
 docker run hello-world
 ```
 
-If you get that kind of output, then Docker install went fine:
+如果您得到这种输出，则 Docker 安装成功：
 
 ```bash
 Hello from Docker!

@@ -1,130 +1,115 @@
-# Build commands
+# 构建命令
 
 ### kernel
 
-Builds kernel and device tree (where applicable) and places it to the `output/debs`
+构建内核和设备树（如适用）并将其放置到 `output/debs`
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ### kernel-config
 
-Automatically call kernel's `make menuconfig` (add or remove modules or features)
+自动调用内核的 `make menuconfig`（添加或删除模块或功能）
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel-config BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ### dts-check
 
-Validate dts files and improve board & patch development overall.
+验证 dts 文件并改进板卡和补丁开发的整体情况。
 
-This option validates the dts/dtb file for the selected board against the device tree bindings and outputs the validation logs to the user. It can be used when adding a new board, developing or improving a dts file.
+此选项根据设备树绑定验证所选板卡的 dts/dtb 文件，并将验证日志输出给用户。在添加新板卡、开发或改进 dts 文件时可以使用。
 
-Usage:
+用法：
 ```bash
 ./compile.sh dts-check BOARD=nanopi-r5c BRANCH=edge 
 ```
 ### inventory-boards
 
-Outputs a one-board-per-line CSV inventory of boards.
+输出每行一个板卡的 CSV 清单。
 
-Sets `TARGETS_FILE` to something that doesn't exist, so the `default-targets.yaml` is used (so same list for everyone, save for userpatched-boards)
+将 `TARGETS_FILE` 设置为不存在的文件，因此使用 `default-targets.yaml`（因此每个人的列表相同，除了 userpatched-boards）
 
-Usage:
+用法：
 ```bash
 ./compile.sh inventory-boards
 ```
-Outputs /info/boards-inventory.csv
+输出 /info/boards-inventory.csv
 
 ### kernel-dtb
 
-Builds only DTB and outputs full preprocessed dts source
+仅构建 DTB 并输出完整的预处理 dts 源
 
-Outputs preprocessed DTS source for the board in question to `output/`
-also outputs the same preprocessed DTS source, ran through `dtc` with input and output DTS formats for "normalized" comparisons
+将相关板卡的预处理 DTS 源输出到 `output/`
+还输出相同的预处理 DTS 源，通过 `dtc` 运行，使用输入和输出 DTS 格式进行"标准化"比较
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel-dtb BOARD=xxxxx BRANCH=edge
 ```
 
 ### uboot-patch
 
-Create patch files for u-boot.
+为 u-boot 创建补丁文件。
 
-The output patch files are written to
-**output/patch/u-boot-${LINUXFAMILY}-${[BRANCH](https://docs.armbian.com/Developer-Guide_Build-Switches/#user-space)}.patch**.
-To use them in subsequent builds they
-must be copied to the appropriate directories in the patch/u-boot directory.
-See: [user-provided patches](https://docs.armbian.com/Developer-Guide_User-Configurations/#user-provided-patches)
+输出的补丁文件写入
+**output/patch/u-boot-${LINUXFAMILY}-${[BRANCH](https://docs.armbian.com/Developer-Guide_Build-Switches/#user-space)}.patch**。
+要在后续构建中使用它们，必须将它们复制到 patch/u-boot 目录中的相应目录。
+参见：[用户提供的补丁](https://docs.armbian.com/Developer-Guide_User-Configurations/#user-provided-patches)
 
-Any uncommitted changes in the work tree and index are committed
-to establish a clean work tree.
-It would be best if there are no uncommitted changes when running
-`uboot-patch`.
+工作树和索引中的任何未提交更改都会被提交以建立干净的工作树。
+最好在运行 `uboot-patch` 时没有未提交的更改。
 
-If there is an existing patch file at the output path specified above, it
-may be applied before continuing work.
+如果上述指定的输出路径存在现有补丁文件，可能会在继续工作之前应用它。
 
-When the prompt `Press <ENTER\> after you are done editing in ${pwd}` appears,
-in a separate window, navigate to the specified directory
-and make any required changes.
-When changes are complete,
-return to the window running the `uboot-patch` command
-and press `<ENTER>`. 
+当提示 `Press <ENTER\> after you are done editing in ${pwd}` 出现时，在单独的窗口中，导航到指定目录并进行任何所需的更改。
+更改完成后，返回到运行 `uboot-patch` 命令的窗口并按 `<ENTER>`。
 
-A patch to recreate the changes introduced to the u-boot tree is presented
-and the prompt "Are you happy with this patch?".
-You can respond
-`yes` to accept the patch as-is and generate the output patch file,
-`stop` to abort the command without producing the output patch file,
-or anything else to loop back, to make further changes.
+将显示一个用于重现对 u-boot 树所做的更改的补丁，并提示"Are you happy with this patch?"。
+您可以响应
+`yes` 以按原样接受补丁并生成输出补丁文件，
+`stop` 以中止命令而不生成输出补丁文件，
+或任何其他内容以循环返回，进行进一步更改。
 
-Instead of creating them while running `uboot-patch`,
-new device tree files should be created in the relevant `dt` directory under
-`patch/u-boot`
-and new _defconfig files should be created in the relevant `configs` directory
-under `patch/u-boot`.
-While the `uboot-patch` command will add these new files to the patch
-if they are created while running `uboot-patch`,
-this is not the preferred way of adding these files.
+与其在运行 `uboot-patch` 时创建它们，新的设备树文件应该在 `patch/u-boot` 下的相关 `dt` 目录中创建，新的 _defconfig 文件应该在 `patch/u-boot` 下的相关 `configs` 目录中创建。
+虽然如果在运行 `uboot-patch` 时创建这些新文件，`uboot-patch` 命令会将它们添加到补丁中，但这不是添加这些文件的首选方法。
 
 ### rewrite-uboot-patches
 
-Prepares git, applies patches to git, and rewrites them back from git
-same as kernel, it does git archeology for mbox-less patches, etc.
+准备 git，将补丁应用到 git，然后从 git 重写它们
+与内核相同，它对无 mbox 的补丁进行 git 考古等。
 
-Note: MAINTAINER and MAINTAINEREMAIL should be set.
+注意：应设置 MAINTAINER 和 MAINTAINEREMAIL。
 
-- uboot-patches-to-git alias is also added, but my guess is that the rewrite is more useful.
-- refactor a common config function for both kernel and uboot.
+- 还添加了 uboot-patches-to-git 别名，但我认为重写更有用。
+- 重构内核和 uboot 的通用配置函数。
 
-Usage:
+用法：
 ```bash
 ./compile.sh rewrite-uboot-patches BOARD=xxxx BRANCH=edge 
 ```
 
 ### rewrite-kernel-patches
 
-Prepares git, applies patches to git, and rewrites them back from git
-same as kernel, it does git archeology for mbox-less patches, etc.
+准备 git，将补丁应用到 git，然后从 git 重写它们
+与内核相同，它对无 mbox 的补丁进行 git 考古等。
 
-Usage:
+用法：
 ```bash
 ./compile.sh rewrite-kernel-patches BOARD=xxxx BRANCH=edge 
 ```
 
 ### targets
 
-Generates output/info/git_sources.json file containing URL, branch, and commit hash combo.
+生成包含 URL、分支和提交哈希组合的 output/info/git_sources.json 文件。
 
-The easiest way to generate file for all devices is to run `./compile.sh targets`. Then, at the time of release, we will copy the output/info/git_sources.json file to config/sources/git_sources.json. Once the file is copied, the hash information from the file will be used to fetch resources for git repositories where branches are specified instead of tags or commits.
+为所有设备生成文件的最简单方法是运行 `./compile.sh targets`。然后，在发布时，我们将 output/info/git_sources.json 文件复制到 config/sources/git_sources.json。复制文件后，文件中的哈希信息将用于获取指定分支而不是标签或提交的 git 仓库的资源。
 
-Usage:
+用法：
 ```bash
 ./compile.sh targets
 ```

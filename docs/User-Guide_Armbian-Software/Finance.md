@@ -2,12 +2,12 @@
 comments: true
 ---
 
-# Manage your finances
+# 管理您的财务
 
 ## Actual Budget
 
 
-Do your finances with Actual Budget
+使用 Actual Budget 管理您的财务
 
 
 <!--- section image START from tools/include/images/ABU001.png --->
@@ -16,15 +16,15 @@ Do your finances with Actual Budget
 
 
 <!--- header START from tools/include/markdown/ABU001-header.md --->
-[Actual Budget](https://actualbudget.org/) is a **free, open-source personal finance app** built around the **envelope budgeting method**.
+[Actual Budget](https://actualbudget.org/) 是一个**免费、开源的个人财务应用程序**，围绕**信封预算法**构建。
 
-- **Privacy-focused**: Users can self-host their data or use encrypted cloud syncing.
-- **Key Features**:
-  - Multi-account tracking
-  - Transaction importing
-  - Customizable financial reports
-  - Optional syncing via services like PikaPods
-- **Ideal for**: Those who want a **transparent**, **self-hosted** alternative to proprietary budgeting tools.
+- **注重隐私**：用户可以自托管其数据或使用加密的云同步。
+- **主要功能**：
+  - 多账户跟踪
+  - 交易导入
+  - 可自定义的财务报告
+  - 通过 PikaPods 等服务进行可选同步
+- **适合**：希望使用**透明**、**自托管**的替代方案来替代专有预算工具的用户。
 
 <!--- header STOP from tools/include/markdown/ABU001-header.md --->
 
@@ -39,28 +39,27 @@ armbian-config --cmd ABU001
 
 
 <!--- footer START from tools/include/markdown/ABU001-footer.md --->
-!!! danger "Warning: HTTPS Certificate Required"
+!!! danger "警告：需要 HTTPS 证书"
 
-    After initially installing the Actual server, you might get stuck at the step:  
-    **"Initializing the connection to the local database..."**
+    在最初安装 Actual 服务器后，您可能会在以下步骤中卡住：  
+    **"正在初始化与本地数据库的连接..."**
 
-    The issue is due to the server not having an **HTTPS certificate**.  
-    After activating an HTTPS certificate for the Actual server, everything should work fine.
+    问题是由于服务器没有 **HTTPS 证书**。  
+    为 Actual 服务器激活 HTTPS 证书后，一切应该正常工作。
 
-    If you still encounter issues even after setting up HTTPS, we highly recommend reaching out to the [Actual Budget Discord server](https://discord.gg/actualbudget) — the developers and community there are very kind and helpful.
+    即使在设置 HTTPS 后仍然遇到问题，我们强烈建议联系 [Actual Budget Discord 服务器](https://discord.gg/actualbudget) — 那里的开发人员和社区非常友好和乐于助人。
 
 
 <!--- footer STOP from tools/include/markdown/ABU001-footer.md --->
 
 
-~~~ bash title="Actual Budget remove:"
+~~~ bash title="移除 Actual Budget:"
 armbian-config --cmd ABU002
 ~~~
 
 
-~~~ bash title="Actual Budget purge with data folder:"
+~~~ bash title="清除 Actual Budget 及数据文件夹:"
 armbian-config --cmd ABU003
 ~~~
-
 
 

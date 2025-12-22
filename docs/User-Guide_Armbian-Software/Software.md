@@ -2,15 +2,15 @@
 comments: true
 ---
 
-# Run/Install 3rd party applications
+# 运行/安装第三方应用程序
 
-## Armbian infrastructure services
+## Armbian 基础设施服务
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/Armbian-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/Armbian-header.md)  
-#### CDN router
+#### CDN 路由器
 
 
-Router for repository mirror automation
+用于仓库镜像自动化的路由器
 
 
 <!--- section image START from tools/include/images/ART001.png --->
@@ -19,7 +19,7 @@ Router for repository mirror automation
 
 
 <!--- header START from tools/include/markdown/ART001-header.md --->
-The Armbian Router is an intelligent redirector system that optimizes file downloads by automatically directing users to the best available mirror. It evaluates each download request based on geographic location, server health, and file availability, ensuring faster downloads, balanced load distribution, and high availability. This core service underpins Armbian's scalable mirror network, seamlessly routing traffic to improve performance and reliability for end users worldwide.
+Armbian 路由器是一个智能重定向系统，通过自动将用户引导至最佳可用镜像来优化文件下载。它根据地理位置、服务器健康状况和文件可用性评估每个下载请求，确保更快的下载速度、平衡的负载分配和高可用性。此核心服务支撑着 Armbian 的可扩展镜像网络，无缝路由流量以提高全球最终用户的性能和可靠性。
 
 <!--- header STOP from tools/include/markdown/ART001-header.md --->
 
@@ -34,16 +34,16 @@ armbian-config --cmd ART001
 ~~~
 
 
-~~~ bash title="Remove CDN router:"
+~~~ bash title="移除 CDN 路由器:"
 armbian-config --cmd ART002
 ~~~
 
 
 
-#### GH runners
+#### GH 运行器
 
 
-GitHub runners for Armbian automation
+用于 Armbian 自动化的 GitHub 运行器
 
 
 <!--- section image START from tools/include/images/GHR001.png --->
@@ -52,7 +52,7 @@ GitHub runners for Armbian automation
 
 
 <!--- header START from tools/include/markdown/GHR001-header.md --->
-This module automates the installation, removal, and status checking of GitHub self-hosted runners for the Armbian project. It supports batch operations and user input through dialog prompts when running interactively.
+此模块自动化 Armbian 项目的 GitHub 自托管运行器的安装、移除和状态检查。它支持批量操作，并在交互式运行时通过对话框提示进行用户输入。
 
 <!--- header STOP from tools/include/markdown/GHR001-header.md --->
 
@@ -68,49 +68,49 @@ armbian-config --cmd GHR001
 
 
 <!--- footer START from tools/include/markdown/GHR001-footer.md --->
-=== "Supported Commands"
+=== "支持的命令"
 
 - **`install`**  
-  Installs one or more GitHub runners using the provided configuration or interactively prompted values.
+  使用提供的配置或交互式提示的值安装一个或多个 GitHub 运行器。
 
 - **`purge` / `remove`**  
-  Removes runners based on the provided runner name series and target organization or repository.
+  根据提供的运行器名称系列和目标组织或仓库移除运行器。
 
 - **`status`**  
-  Quietly checks if any `actions.runner` services are currently running on the system.
+  静默检查系统上是否有任何 `actions.runner` 服务正在运行。
 
-=== "Available Switches"
+=== "可用开关"
 
-| Switch             | Description                                                                 |
+| 开关             | 描述                                                                 |
 |--------------------|-----------------------------------------------------------------------------|
-| `gh_token`         | GitHub token with admin rights to manage self-hosted runners.               |
-| `runner_name`      | Name prefix for the runner series (default: `armbian`).                     |
-| `start`            | Start index of the runner series (e.g., `01`).                              |
-| `stop`             | End index of the runner series (e.g., `05`).                                |
-| `label_primary`    | Labels for the first runner (default: `alfa`).                              |
-| `label_secondary`  | Labels for additional runners (default: `fast,images`).                     |
-| `organisation`     | GitHub organization name (default: `armbian`).                              |
-| `owner`            | GitHub user or organization owner (used for repo-level runners).            |
-| `repository`       | GitHub repository name (used for repo-level runners).                       |
+| `gh_token`         | 具有管理自托管运行器权限的 GitHub 令牌。               |
+| `runner_name`      | 运行器系列的名称前缀（默认：`armbian`）。                     |
+| `start`            | 运行器系列的起始索引（例如：`01`）。                              |
+| `stop`             | 运行器系列的结束索引（例如：`05`）。                                |
+| `label_primary`    | 第一个运行器的标签（默认：`alfa`）。                              |
+| `label_secondary`  | 其他运行器的标签（默认：`fast,images`）。                     |
+| `organisation`     | GitHub 组织名称（默认：`armbian`）。                              |
+| `owner`            | GitHub 用户或组织所有者（用于仓库级运行器）。            |
+| `repository`       | GitHub 仓库名称（用于仓库级运行器）。                       |
 
-=== "Behavior"
+=== "行为"
 
-- Prompts the user for missing switches via `dialog` **only in interactive mode**.
-- Supports bulk installation of runners using sequential numbering (`start` to `stop`).
-- Calls internal `actions.runner.install` and `actions.runner.remove` helpers.
-- Returns `0` if any runner services are active, `1` otherwise (for scripting use).
-- Suppresses errors and outputs when checking status to remain quiet in background use.
+- 仅在交互模式下通过 `dialog` 提示用户输入缺失的开关。
+- 支持使用顺序编号（`start` 到 `stop`）批量安装运行器。
+- 调用内部 `actions.runner.install` 和 `actions.runner.remove` 辅助函数。
+- 如果有任何运行器服务处于活动状态，返回 `0`，否则返回 `1`（用于脚本）。
+- 检查状态时抑制错误和输出，以在后台使用时保持静默。
 
 <!--- footer STOP from tools/include/markdown/GHR001-footer.md --->
 
 
-~~~ bash title="Remove GitHub runners for Armbian automation:"
+~~~ bash title="移除 Armbian 自动化的 GitHub 运行器:"
 armbian-config --cmd GHR002
 ~~~
 
 
 
-#### Rsyncd server
+#### Rsyncd 服务器
 
 
 <!--- section image START from tools/include/images/RSD001.png --->
@@ -128,19 +128,19 @@ armbian-config --cmd RSD001
 ~~~
 
 
-~~~ bash title="Remove Armbian rsyncd server:"
+~~~ bash title="移除 Armbian rsyncd 服务器:"
 armbian-config --cmd RSD002
 ~~~
 
 
 
-## Backup solutions for your data
+## 数据备份解决方案
 
 __Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/Backup-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/Backup-header.md)  
 #### Duplicati
 
 
-Duplicati install
+Duplicati 安装
 
 
 <!--- section image START from tools/include/images/DPL001.png --->
@@ -149,16 +149,16 @@ Duplicati install
 
 
 <!--- header START from tools/include/markdown/DPL001-header.md --->
-Duplicati is a versatile and secure backup tool designed for everyone, including:
+Duplicati 是一款多功能且安全的备份工具，适合所有人使用，包括：
 
-- Users new to backup systems who need a simple and reliable solution.
-- Experienced users who want full control over encrypted backups and storage destinations.
-- System administrators who require automated, encrypted backups across multiple platforms.
+- 需要简单可靠解决方案的备份系统新手用户。
+- 希望完全控制加密备份和存储目标的高级用户。
+- 需要在多个平台上进行自动化、加密备份的系统管理员。
 
-Duplicati offers powerful features such as strong AES-256 encryption, backup scheduling, and flexible storage support (local folders, NAS, cloud providers like Google Drive, Dropbox, S3, and more).  
-Through its web-based interface, users can easily configure, monitor, and restore backups from any browser.
+Duplicati 提供强大的功能，如强 AES-256 加密、备份调度和灵活的存储支持（本地文件夹、NAS、云提供商如 Google Drive、Dropbox、S3 等）。  
+通过其基于 Web 的界面，用户可以从任何浏览器轻松配置、监控和恢复备份。
 
-Thanks to Duplicati’s smart design — working through standard protocols and containerized deployment — it fits seamlessly into any environment, from personal setups to enterprise infrastructures.
+得益于 Duplicati 的智能设计——通过标准协议和容器化部署工作——它可以无缝融入任何环境，从个人设置到企业基础设施。
 
 <!--- header STOP from tools/include/markdown/DPL001-header.md --->
 
@@ -174,19 +174,19 @@ armbian-config --cmd DPL001
 
 
 <!--- footer START from tools/include/markdown/DPL001-footer.md --->
-=== "Access to the web interface"
+=== "访问 Web 界面"
 
-    The web interface is accessible via port **8200**:
+    Web 界面可通过端口 **8200** 访问：
 
     - URL: `http://<your.IP>:8200`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/duplicati`
-    - Configuration directory: `/armbian/duplicati/config`
-    - Backup target directory: `/armbian/duplicati/backups`
+    - 安装目录：`/armbian/duplicati`
+    - 配置目录：`/armbian/duplicati/config`
+    - 备份目标目录：`/armbian/duplicati/backups`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f duplicati
@@ -195,12 +195,12 @@ armbian-config --cmd DPL001
 <!--- footer STOP from tools/include/markdown/DPL001-footer.md --->
 
 
-~~~ bash title="Duplicati remove:"
+~~~ bash title="移除 Duplicati:"
 armbian-config --cmd DPL002
 ~~~
 
 
-~~~ bash title="Duplicati purge with data folder:"
+~~~ bash title="清除 Duplicati 及数据文件夹:"
 armbian-config --cmd DPL003
 ~~~
 

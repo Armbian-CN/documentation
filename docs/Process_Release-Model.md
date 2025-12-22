@@ -1,36 +1,36 @@
-## Rolling releases
+## 滚动发布
 
-Armbian provides automated daily rolling releases of [small selection of images](https://github.com/armbian/os/blob/main/userpatches/targets-release-nightly.yaml) for all supported targets. Images are available at respective board download pages: <https://www.armbian.com/download>. Armbian also populates its own packages repository so updates are available as an upgrade for existing installations.
+Armbian 为所有支持的目标提供自动化的每日滚动发布，包含[少量精选镜像](https://github.com/armbian/os/blob/main/userpatches/targets-release-nightly.yaml)。镜像可在相应的板卡下载页面获取：<https://www.armbian.com/download>。Armbian 还填充自己的软件包仓库，因此更新可作为现有安装的升级提供。
 
-## Point releases
+## 点发布
 
-Armbian runs "train" based point releases. Whatever is ready to board the train, does so. Whatever is not has to wait for the next train. This enables us to have a predictable release cycles making it easy to plan. It also puts the responsibility on developers to make sure they have features ready on time. 
+Armbian 运行基于"列车"的点发布。任何准备好上车的都可以上车。任何未准备好的都必须等待下一班列车。这使我们能够拥有可预测的发布周期，便于规划。这也将责任放在开发人员身上，确保他们按时准备好功能。
 
-Armbian releases quarterly at the end of **February, May, August, November**. Offset is because we all know that nothing happens for half of December. At the beginning of a release cycle, we have a planning meeting and **two weeks before the end of the release we freeze integration of new features**.
+Armbian 在 **2 月、5 月、8 月、11 月**的月底每季度发布一次。偏移是因为我们都知道 12 月的一半时间什么都不会发生。在发布周期开始时，我们有一个规划会议，**在发布结束前两周，我们冻结新功能的集成**。
 
-## Release Cycle
+## 发布周期
 
-Releases last three months. Each release starts with a meeting for planning. After planning, developers and development teams build their deliverable using whatever methods (scrum, kanban, waterfall, ... ) they want but shall commit their code frequently, leading **up to the last 2 weeks**. The project does not accept "dumps" of code at the end. **Commit early and often** on master. Two weeks before the release date, we halt feature integration and only allow bug fixes. At some point during those two weeks, we start the release candidate process. This process starts by pulling a branch off master that will become the release branch. That frees up master for development on the next release. On the release candidate branch we work on bug fixes, and choose "release candidate", RC, tags. The software at that tag is a candidate for release, and it is submitted to automated and manual tests on real hardware. If automated tests are passing, we can officially tag it as the release. If it does not, we enter another bug fix cycle and create a new release candidate. We iterate until we have a candidate that can be the formal release. Usually, this takes 2-3 cycles and 1-3 weeks of time.
+发布持续三个月。每次发布都以规划会议开始。规划后，开发人员和开发团队使用他们想要的任何方法（scrum、kanban、waterfall 等）构建他们的可交付成果，但应频繁提交代码，**直到最后 2 周**。项目不接受在最后"转储"代码。在 master 上**尽早并经常提交**。在发布日期前两周，我们停止功能集成，只允许错误修复。在这两周的某个时候，我们开始发布候选流程。此过程从从 master 拉取一个将成为发布分支的分支开始。这释放了 master 用于下一个发布的开发。在发布候选分支上，我们处理错误修复，并选择"发布候选"，RC，标签。该标签的软件是发布的候选，并提交给真实硬件上的自动和手动测试。如果自动测试通过，我们可以正式将其标记为发布。如果没有，我们进入另一个错误修复周期并创建新的发布候选。我们迭代直到有一个可以成为正式发布的候选。通常，这需要 2-3 个周期和 1-3 周的时间。
 
-Development epics, stories and bugs for each release are tracked through [Jira](https://armbian.atlassian.net/).
+每个发布的开发史诗、故事和错误通过 [Jira](https://armbian.atlassian.net/) 跟踪。
 
-## Release Branching, Versioning and Tags
+## 发布分支、版本控制和标签
 
-Branches in Armbian follow this convention: 
+Armbian 中的分支遵循此约定：
 
- - **Main branch (main):** Main development will happen on the `main` branch. This is the latest and greatest branch, but is always "stable" and "deployable". All tests always pass on this branch.
- - **Release branch (v24.08 for example):** This is a branch per release with frozen external sources.
+ - **主分支 (main)**：主要开发将在 `main` 分支上进行。这是最新最好的分支，但始终"稳定"且"可部署"。所有测试始终在此分支上通过。
+ - **发布分支（例如 v24.08）**：这是每个发布的分支，具有冻结的外部源。
  
-Each Armbian release will have the following version format:
+每个 Armbian 发布将具有以下版本格式：
 
-**Format:** `<major>.<minor>.<revision>`
+**格式：** `<major>.<minor>.<revision>`
 
-`<major>` and `<minor>` version are incremented at the end of the release cycles while `<revision>` is incremented for a fix.
+`<major>` 和 `<minor>` 版本在发布周期结束时递增，而 `<revision>` 在修复时递增。
 
-## Release Naming
+## 发布命名
 
  
-|version| codename | release month | work |
+|版本| 代号 | 发布月份 | 工作 |
 |:--|:--|:--|:--|
 | 19.11 | Vaquita | November| [done](https://armbian.atlassian.net/projects/AR/versions/10000/tab/release-report-all-issues)
 | 20.02 | Chiru | February| [done](https://armbian.atlassian.net/projects/AR/versions/10001/tab/release-report-all-issues)
@@ -157,18 +157,18 @@ Dates for **2024**:
 Meeting location is IRC channel [#armbian](https://web.libera.chat/) on [Libera](https://libera.chat/). Meeting start times are announced in [Forum Events](https://forum.armbian.com/events/).
 -->
 
-## Release Coordinating
+## 发布协调
 
-### Summary
-A release starts as a RC branch cut from `main` at freeze time. Once a RC branch is cut, `main` can be unfrozen and development can continue. RC branch is a rolling release that accepts bug fixes. The bug fixes should be cherry-picked back to `main` branch. Once the RC is stable, a final release as a branch named after its version. A release is *never* merged to `main`. Once a release is complete, it only should be updated for severe bugs and security vulnerabilities. A release is only maintained until the next release.
+### 摘要
+发布从在冻结时间从 `main` 切出的 RC 分支开始。一旦切出 RC 分支，`main` 可以解冻，开发可以继续。RC 分支是接受错误修复的滚动发布。错误修复应该被 cherry-pick 回 `main` 分支。一旦 RC 稳定，最终发布作为以其版本命名的分支。发布*永远不会*合并到 `main`。一旦发布完成，它只应该为严重错误和安全漏洞更新。发布只维护到下一个发布。
 
 
-### 1. Forum Communication
+### 1. 论坛沟通
 
-- Create a new thread in the [Armbian Project Administration forum](https://forum.armbian.com/forum/39-armbian-project-administration/)
-  - Ex topic name: `Armbian 24.02 (Kereru) Release Thread`
-- Tag the post with relase, release version, and codename
-- Use the following template to begin the body of the release thread:
+- 在 [Armbian 项目管理论坛](https://forum.armbian.com/forum/39-armbian-project-administration/) 中创建新主题
+  - 例如主题名称：`Armbian 24.02 (Kereru) Release Thread`
+- 用发布、发布版本和代号标记帖子
+- 使用以下模板开始发布主题的正文：
 
 ```
 Release Candidate Code Freeze Date: YYYY-MM-DD
@@ -180,34 +180,34 @@ Testing Tracking Sheet: https://example.com/link  (google sheets)
 
 The goal of this thread is to discuss testing, bugfixes, and the overall quality of the release.  Once the release is complete, this thread should be locked and unpinned. 
 ```
-- Before Code Freeze -- Make note in the thread the incomplete Jira issues tagged for the release [example](https://forum.armbian.com/topic/12763-armbian-2002-chiru-release-thread/?tab=comments#comment-93245)
-- After test images are procuded, engage in community for assistants wih testing.. forums, Twitter, etc.  [share this tool](https://github.com/armbian/autotests)
+- 代码冻结前 -- 在主题中记录为发布标记的不完整 Jira 问题 [示例](https://forum.armbian.com/topic/12763-armbian-2002-chiru-release-thread/?tab=comments#comment-93245)
+- 测试镜像生成后，在社区中寻求测试协助...论坛、Twitter 等。[分享此工具](https://github.com/armbian/autotests)
 
-### 2. Release Candidate Branch Management
+### 2. 发布候选分支管理
 
-- For code freeze -- create a RC branch as `version-rc` ex: `v20.02.0-rc`
-- If possible, create Jira tickets for major changes in github that were not tracked in Jira
-- Begin testing process. See [Release Testing](#release-testing)
-- Do not modify branch directy. Only accept PRs
-- Only accept PRs for bug fixes. No features
-- Update `main` branch version to the NEXT release version with `-trunk`  ex. If RC is v20.02.0-rc `main` becomes v20.05.0-trunk
-- CI testing should pass on PR
-- Test images should automatically be built via Igor's script
-- Repeat build, test, and bugfix process until release is stable
-- Cherry-pick bug fixes back into master
-- Create Final release branch from RC
+- 对于代码冻结 -- 创建 RC 分支为 `version-rc` 例如：`v20.02.0-rc`
+- 如果可能，为 github 中未在 Jira 中跟踪的重大更改创建 Jira 票证
+- 开始测试过程。参见 [Release Testing](#release-testing)
+- 不要直接修改分支。只接受 PR
+- 只接受错误修复的 PR。不接受功能
+- 将 `main` 分支版本更新为下一个发布版本，带 `-trunk` 例如。如果 RC 是 v20.02.0-rc，`main` 变为 v20.05.0-trunk
+- CI 测试应在 PR 上通过
+- 测试镜像应通过 Igor 的脚本自动构建
+- 重复构建、测试和错误修复过程，直到发布稳定
+- 将错误修复 cherry-pick 回 master
+- 从 RC 创建最终发布分支
 
-### 3. Release
+### 3. 发布
 
-- In Github create a release from final release branch
-Enable [source freezing](https://github.com/armbian/build/pull/6318) for this branch
+- 在 Github 中从最终发布分支创建发布
+启用此分支的[源冻结](https://github.com/armbian/build/pull/6318)
 ```
 ./compile.sh targets
 cp output/info/git_sources.json config/sources/
 ```
-following by commiting this code to build framework.
-- Copy release notes generated by Jira release into Github form
-- Add other appropriate information into release Github release notes
-- Point Armbian build system to new release
-- Update Armbian documentation to reflect current release
-- Celebrate
+然后将此代码提交到构建框架。
+- 将 Jira 发布生成的发布说明复制到 Github 表单
+- 将其他适当信息添加到发布 Github 发布说明中
+- 将 Armbian 构建系统指向新发布
+- 更新 Armbian 文档以反映当前发布
+- 庆祝

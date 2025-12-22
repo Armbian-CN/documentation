@@ -2,38 +2,38 @@
 comments: true
 ---
 
-# Fixed and wireless network settings
+# 固定和无线网络设置
 
-## Basic setup
+## 基本设置
 
 
-Basic network setup
+基本网络设置
 
 
 <!--- section image START from tools/include/images/BNS001.png --->
-[![Basic setup](/images/BNS001.png)](#)
+[![基本设置](/images/BNS001.png)](#)
 <!--- section image STOP from tools/include/images/BNS001.png --->
 
 
 <!--- header START from tools/include/markdown/BNS001-header.md --->
 ``` mermaid
 graph LR
-  A{Select interface} --> B[Configure];
-  A{Select interface} --> C[Drop];
+  A{选择接口} --> B[配置];
+  A{选择接口} --> C[删除];
   C ---->A;
   B -->F[DHCP];
-  B ---->G[Static];
-  G ------>| MAC, IP, route, GW, DNS|H[Configured];
-  F -->| MAC | H[Configured];
+  B ---->G[静态];
+  G ------>| MAC, IP, 路由, 网关, DNS|H[已配置];
+  F -->| MAC | H[已配置];
 ```
 
 <!--- header STOP from tools/include/markdown/BNS001-header.md --->
 
-__Edit:__ [footer](https://github.com/armbian/configng/edit/main/tools/include/markdown/BNS001-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/BNS001-header.md)  
-__Status:__ Stable  
-__Architecture:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
-__Maintainer:__ @armbian  
-__Documentation:__ [Link](https://forum.armbian.com/)  
+__编辑:__ [footer](https://github.com/armbian/configng/edit/main/tools/include/markdown/BNS001-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/BNS001-header.md)  
+__状态:__ 稳定  
+__架构:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
+__维护者:__ @armbian  
+__文档:__ [链接](https://forum.armbian.com/)  
 
 ~~~ custombash
 armbian-config --cmd BNS001
@@ -41,113 +41,113 @@ armbian-config --cmd BNS001
 
 
 <!--- footer START from tools/include/markdown/BNS001-footer.md --->
-**Select Interface:**  
-Choose the desired network interface, such as:
+**选择接口:**  
+选择所需的网络接口，例如：
 
-- `eth0` for wired Ethernet
-- `wlan0` for wireless connections
+- `eth0` 用于有线以太网
+- `wlan0` 用于无线连接
 
-If selecting a **wireless interface**:
+如果选择**无线接口**：
 
-- A list of available Access Points (APs) will be displayed.
-- Select your preferred AP and enter the password when prompted.
-- Leave the password field empty for open networks.
+- 将显示可用接入点（AP）列表。
+- 选择您首选的 AP，并在提示时输入密码。
+- 对于开放网络，请将密码字段留空。
 
-**IP Address Configuration:**  
-Choose between:
+**IP 地址配置:**  
+选择以下之一：
 
-- **DHCP (Dynamic Host Configuration Protocol):**  
-  Automatically assigns an IP address.
+- **DHCP（动态主机配置协议）：**  
+  自动分配 IP 地址。
 
-- **Static IP:**  
-  Manually enter the following details:
-  - **MAC Address (optional):** Specify if you want to spoof the MAC address.
-  - **IP Address:** Use CIDR notation (e.g., `192.168.1.10/24`).
-  - **Route:** Default is `0.0.0.0/0`.
-  - **Gateway:** Typically the router’s IP (e.g., `192.168.1.1`).
-  - **DNS:** Default is `9.9.9.9`, but you can specify another.
+- **静态 IP：**  
+  手动输入以下详细信息：
+  - **MAC 地址（可选）：** 如果要欺骗 MAC 地址，请指定。
+  - **IP 地址：** 使用 CIDR 表示法（例如，`192.168.1.10/24`）。
+  - **路由：** 默认为 `0.0.0.0/0`。
+  - **网关：** 通常是路由器的 IP（例如，`192.168.1.1`）。
+  - **DNS：** 默认为 `9.9.9.9`，但您可以指定另一个。
 
-**Finalize Configuration:**  
+**完成配置：**  
 
-- Review and confirm your settings.
-- The system will apply the configurations.
-- Your network connection should then be fully established.
+- 检查并确认您的设置。
+- 系统将应用配置。
+- 然后您的网络连接应该完全建立。
 
-If you experience issues or prefer full control, follow the [manual networking setup guide](https://docs.armbian.com/User-Guide_Networking/).
+如果您遇到问题或希望完全控制，请遵循[手动网络设置指南](https://docs.armbian.com/User-Guide_Networking/)。
 
 <!--- footer STOP from tools/include/markdown/BNS001-footer.md --->
 
 
-~~~ bash title="Remove Fallback DHCP Configuration:"
+~~~ bash title="删除回退 DHCP 配置:"
 armbian-config --cmd BNS002
 ~~~
 
 
 
-## View configuration
+## 查看配置
 
 
-View Network Configuration
+查看网络配置
 
 
 <!--- section image START from tools/include/images/VNS001.png --->
-[![View configuration](/images/VNS001.png)](#)
+[![查看配置](/images/VNS001.png)](#)
 <!--- section image STOP from tools/include/images/VNS001.png --->
 
 
 <!--- header START from tools/include/markdown/VNS001-header.md --->
-View Network Configuration allows you to display the system’s active network settings as a Netplan YAML configuration. This shows interfaces, IP addresses, gateways, DNS servers, and other networking details in a clean, human-readable format. Useful for verifying, troubleshooting, or manually editing network setup on systems that use Netplan for managing network interfaces.
+查看网络配置允许您以 Netplan YAML 配置格式显示系统的活动网络设置。这以清晰、人类可读的格式显示接口、IP 地址、网关、DNS 服务器和其他网络详细信息。对于使用 Netplan 管理网络接口的系统，这对于验证、故障排除或手动编辑网络设置非常有用。
 
 <!--- header STOP from tools/include/markdown/VNS001-header.md --->
 
-__Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/VNS001-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/VNS001-header.md)  
-__Status:__ Stable  
-__Architecture:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
-__Maintainer:__ @armbian  
-__Documentation:__ [Link](https://forum.armbian.com/)  
+__编辑:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/VNS001-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/VNS001-header.md)  
+__状态:__ 稳定  
+__架构:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
+__维护者:__ @armbian  
+__文档:__ [链接](https://forum.armbian.com/)  
 
 ~~~ custombash
 armbian-config --cmd VNS001
 ~~~
 
 
-## Advanced
+## 高级
 
 
-Advanced bridged network configuration
+高级桥接网络配置
 
-__Edit:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/NEA001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/NEA001-header.md)  
-__Architecture:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
-__Maintainer:__ @armbian  
-__Documentation:__ [Link](https://forum.armbian.com/)  
-#### Add or Change
+__编辑:__ [footer](https://github.com/armbian/configng/new/main/tools/include/markdown/NEA001-footer.md) [header](https://github.com/armbian/configng/new/main/tools/include/markdown/NEA001-header.md)  
+__架构:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
+__维护者:__ @armbian  
+__文档:__ [链接](https://forum.armbian.com/)  
+#### 添加或更改
 
 
-Add / change interface
+添加 / 更改接口
 
 
 <!--- header START from tools/include/markdown/NEA002-header.md --->
 ``` mermaid
 graph LR
-  A[Network] --> B[Add / Change interface];
-  A[Network] --> O[Revert to defaults];
-  A[Network] --> P[Show configuration];
-  B ---->E[Wired];
-  B ---->F[Wireless];
+  A[网络] --> B[添加 / 更改接口];
+  A[网络] --> O[恢复为默认值];
+  A[网络] --> P[显示配置];
+  B ---->E[有线];
+  B ---->F[无线];
   E -->R[DHCP];
-  E -->T[Static];
-  E -->S[Spoof MAC];
-  F -->X[Station];
-  F -->W[Access point]; 
+  E -->T[静态];
+  E -->S[欺骗 MAC];
+  F -->X[站点];
+  F -->W[接入点]; 
 ```
 
 <!--- header STOP from tools/include/markdown/NEA002-header.md --->
 
-__Edit:__ [footer](https://github.com/armbian/configng/edit/main/tools/include/markdown/NEA002-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/NEA002-header.md)  
-__Status:__ Stable  
-__Architecture:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
-__Maintainer:__ @armbian  
-__Documentation:__ [Link](https://forum.armbian.com/)  
+__编辑:__ [footer](https://github.com/armbian/configng/edit/main/tools/include/markdown/NEA002-footer.md) [header](https://github.com/armbian/configng/edit/main/tools/include/markdown/NEA002-header.md)  
+__状态:__ 稳定  
+__架构:__ <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span>  
+__维护者:__ @armbian  
+__文档:__ [链接](https://forum.armbian.com/)  
 
 ~~~ custombash
 armbian-config --cmd NEA002
@@ -155,47 +155,45 @@ armbian-config --cmd NEA002
 
 
 <!--- footer START from tools/include/markdown/NEA002-footer.md --->
-=== "Wired device check"
+=== "有线设备检查"
 
-    In order to configure your network devices, they need to be supported the kernel.
+    为了配置您的网络设备，它们需要被内核支持。
 
-    To verify, use command:
+    要验证，请使用命令：
 
     ```sh
     ip addr
     ```
 
-    It is usually something like eth0, enp4s3 or lan.
+    通常是类似 eth0、enp4s3 或 lan 的名称。
 
-=== "Wireless device check"
+=== "无线设备检查"
 
-    In order to configure your wireless network devices, they need to be supported the kernel.
+    为了配置您的无线网络设备，它们需要被内核支持。
 
-    To verify, use command:
+    要验证，请使用命令：
 
     ```sh
     iw dev | awk '$1=="Interface"{print $2}'
     ```
 
-    It is usually something like `wlan0`, `wlo1` or `wlx12334c47dec3`. If you get blank response, it means your WiFi device / dongle is not supported by the kernel.
+    通常是类似 `wlan0`、`wlo1` 或 `wlx12334c47dec3` 的名称。如果您得到空白响应，这意味着您的 WiFi 设备/适配器不被内核支持。
 
 <!--- footer STOP from tools/include/markdown/NEA002-footer.md --->
 
 
-~~~ bash title="Revert to Armbian defaults:"
+~~~ bash title="恢复为 Armbian 默认值:"
 armbian-config --cmd NEA003
 ~~~
 
 
-~~~ bash title="Show configuration:"
+~~~ bash title="显示配置:"
 armbian-config --cmd NEA004
 ~~~
 
 
-~~~ bash title="Show active status:"
+~~~ bash title="显示活动状态:"
 armbian-config --cmd NEA005
 ~~~
-
-
 
 
