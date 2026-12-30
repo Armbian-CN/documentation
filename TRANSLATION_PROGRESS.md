@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **56** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **125** 篇。
+共 **181** 篇，未开始 **46** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **135** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -258,22 +258,22 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`dozzle.md`](docs/software/dozzle.md) | Dozzle | Dozzle | 未开始 | — | — | `7078ced` | — |
-| [`grafana.md`](docs/software/grafana.md) | Grafana | Grafana | 未开始 | — | — | `7078ced` | — |
-| [`netalertx.md`](docs/software/netalertx.md) | NetAlertX | NetAlertX | 未开始 | — | — | `7078ced` | — |
-| [`netdata.md`](docs/software/netdata.md) | Netdata | Netdata | 未开始 | — | — | `7078ced` | — |
-| [`prometheus.md`](docs/software/prometheus.md) | Prometheus | Prometheus | 未开始 | — | — | `7078ced` | — |
-| [`solidping.md`](docs/software/solidping.md) | SolidPing | SolidPing | 未开始 | — | — | `7078ced` | — |
-| [`uptime-kuma.md`](docs/software/uptime-kuma.md) | Uptime Kuma | Uptime Kuma | 未开始 | — | — | `7078ced` | — |
+| [`dozzle.md`](docs/software/dozzle.md) | Dozzle | Dozzle | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对日志查看、套接字挂载、故障排除与访问限制；认证能力沿用上游说明，未实际部署。 |
+| [`grafana.md`](docs/software/grafana.md) | Grafana | Grafana | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对数据源前提、安装目录及清除命令；未实际安装。 |
+| [`netalertx.md`](docs/software/netalertx.md) | NetAlertX | NetAlertX | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对局域网设备检测、通知说明、配置目录和清除命令；未扫描网络。 |
+| [`netdata.md`](docs/software/netdata.md) | Netdata | Netdata | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对指标类型、安装入口及清除命令；未实际部署。 |
+| [`prometheus.md`](docs/software/prometheus.md) | Prometheus | Prometheus | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对指标采集、告警、安装目录及命令；未实际部署。 |
+| [`solidping.md`](docs/software/solidping.md) | SolidPing | SolidPing | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 4000 端口、上游默认登录值和数据目录；未实际部署。 |
+| [`uptime-kuma.md`](docs/software/uptime-kuma.md) | Uptime Kuma | Uptime Kuma | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对首登流程、检查间隔、通知和监控类型；未实际部署。 |
 
 ### 网络工具
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`avahi-daemon.md`](docs/software/avahi-daemon.md) | avahi-daemon | avahi-daemon | 未开始 | — | — | `7078ced` | — |
+| [`avahi-daemon.md`](docs/software/avahi-daemon.md) | avahi-daemon | avahi-daemon | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 mDNS 用途和安装命令；未实际安装。 |
 | [`iperf3.md`](docs/software/iperf3.md) | iperf3 | iperf3 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 上游示例地址、文档链接和命令表指向 NetBox，译页已标注。保留 IPR001 安装命令，未实际安装。 |
-| [`iptraf-ng.md`](docs/software/iptraf-ng.md) | iptraf-ng | iptraf-ng | 未开始 | — | — | `7078ced` | — |
-| [`nload.md`](docs/software/nload.md) | nload | nload | 未开始 | — | — | `7078ced` | — |
+| [`iptraf-ng.md`](docs/software/iptraf-ng.md) | iptraf-ng | iptraf-ng | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对局域网流量监控说明和安装命令；未实际安装。 |
+| [`nload.md`](docs/software/nload.md) | nload | nload | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对终端流量显示说明和安装命令；未实际安装。 |
 
 ### 打印
 

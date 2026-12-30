@@ -1,7 +1,7 @@
 ---
 title: "Dozzle"
-seo_title: "Install Dozzle on Armbian"
-description: "Install and run Dozzle on Armbian — Dozzle real-time Docker log viewer. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Dozzle"
+description: "在 Armbian 上安装和运行 Dozzle。实时查看 Docker 容器日志。适用于 ARM64 和 x86 单板计算机。"
 image: /images/DOZ001.png
 category: "Monitoring"
 comments: true
@@ -14,82 +14,82 @@ comments: true
 <!--- section image STOP from tools/include/images/DOZ001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://dozzle.dev/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8888`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://dozzle.dev/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8888`
 
 
 <!--- header START from tools/include/markdown/DOZ001-header.md --->
-Dozzle is a lightweight, real-time Docker log viewer that provides a simple and efficient way to monitor logs from all your Docker containers. Unlike complex logging solutions, Dozzle offers a streamlined interface for viewing logs without the overhead of databases or heavy resource usage.
+Dozzle 是轻量级 Docker 实时日志查看器，可通过简洁的界面查看所有 Docker 容器日志，无需部署数据库，也避免了复杂日志系统的资源开销。
 
-**Key Features:**
+**主要功能**
 
-- **Real-time Log Streaming:** View logs from all Docker containers in real-time as they are generated, with automatic updates and scrolling.
+- **实时日志串流**。查看所有 Docker 容器新产生的日志，支持自动更新和滚动。
 
-- **Search and Filtering:** Quickly find specific log entries with built-in search functionality and filter containers by name or status.
+- **搜索与筛选**。内置搜索可快速定位日志条目，还可按名称或状态筛选容器。
 
-- **Color-Coded Log Levels:** Easily identify log severity with automatic color coding for different log levels, making it simple to spot errors and warnings.
+- **按日志级别着色**。自动按级别区分颜色，便于发现错误和警告。
 
-- **Multi-Container View:** Monitor multiple containers simultaneously with a split-screen view, allowing you to correlate events across different services.
+- **多容器视图**。使用分屏同时监控多个容器，方便关联不同服务中的事件。
 
-- **Responsive Web Interface:** Access logs from any device with a modern, responsive web interface that works seamlessly on desktops, tablets, and mobile devices.
+- **自适应网页界面**。可使用桌面电脑、平板或手机查看日志。
 
-- **Lightweight Resource Usage:** Built with Go and designed for efficiency, Dozzle consumes minimal system resources compared to heavier logging solutions.
+- **资源占用低**。Dozzle 使用 Go 编写并注重效率，资源占用比复杂的日志系统低。
 
-- **No Authentication Required:** Simple setup without complex authentication; consider securing with a reverse proxy for production environments.
+- **部署简单**。上游本页说明无需配置复杂认证，生产环境可考虑使用带认证的反向代理。
 
-Dozzle connects directly to the Docker socket to read container logs, requiring no changes to your existing containers or applications. It's an ideal solution for developers and system administrators who need quick access to container logs without the complexity of full-scale log management systems.
+Dozzle 直接连接 Docker 套接字读取容器日志，无需修改现有容器或应用。适合需要快速查看日志的开发者和系统管理员。
 
-For more information and usage examples, visit the official [Dozzle documentation](https://dozzle.dev/).
+更多信息和用法示例见 [Dozzle 官方文档](https://dozzle.dev/)。
 
 <!--- header STOP from tools/include/markdown/DOZ001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Monitoring → Dozzle**
+安装入口为 **[armbian-config](/config/) → Software → Monitoring → Dozzle**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://dozzle.dev/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://dozzle.dev/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd DOZ001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/DOZ001-footer.md --->
-=== "View logs"
+=== "查看日志"
 
-    View real-time logs from the Dozzle container:
+    实时查看 Dozzle 容器日志。
 
     ```sh
     docker logs -f dozzle
     ```
 
-=== "Security considerations"
+=== "安全注意事项"
 
-    Dozzle does not include built-in authentication. For production use, consider:
+    上游本页说明 Dozzle 未内置认证。用于生产环境时，可考虑以下措施。
 
-    - Running behind a reverse proxy with authentication (e.g., SWAG, Nginx)
-    - Using firewall rules to restrict access to trusted networks
-    - Configuring VPN access for remote log viewing
+    - 使用带认证的反向代理，例如 SWAG 或 Nginx。
+    - 配置防火墙规则，仅允许受信任的网络访问。
+    - 通过 VPN 远程查看日志。
 
-=== "Troubleshooting"
+=== "故障排除"
 
-    If Dozzle cannot display logs from certain containers:
+    如果 Dozzle 无法显示某些容器的日志，请检查以下项目。
 
-    - Ensure the Docker socket is properly mounted
-    - Check that the container has logs available: `docker logs <container_name>`
-    - Verify Dozzle container is running: `docker ps | grep dozzle`
+    - 确认 Docker 套接字已正确挂载。
+    - 检查容器是否有可用日志 `docker logs <container_name>`。
+    - 确认 Dozzle 容器正在运行 `docker ps | grep dozzle`。
 
 <!--- footer STOP from tools/include/markdown/DOZ001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_dozzle install` |
-| Dozzle remove | `armbian-config --api module_dozzle remove` |
-| Dozzle purge | `armbian-config --api module_dozzle purge` |
-| Status | `armbian-config --api module_dozzle status` |
-| Help | `armbian-config --api module_dozzle help` |
+| 安装 | `armbian-config --api module_dozzle install` |
+| 移除 Dozzle | `armbian-config --api module_dozzle remove` |
+| 彻底清除 Dozzle | `armbian-config --api module_dozzle purge` |
+| 查看状态 | `armbian-config --api module_dozzle status` |
+| 查看帮助 | `armbian-config --api module_dozzle help` |
 
 ---
 
-_Part of Armbian's [Real-time monitoring, collecting metrics, up-time status](/software/monitoring/) software._
+_本应用归入 Armbian [实时监控、指标采集与在线状态](/software/monitoring/) 分类。_

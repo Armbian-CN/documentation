@@ -1,7 +1,7 @@
 ---
 title: "NetAlertX"
-seo_title: "Install NetAlertX on Armbian"
-description: "Install and run NetAlertX on Armbian — NetAlertX network scanner & notification framework. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 NetAlertX"
+description: "在 Armbian 上安装和运行 NetAlertX。监控局域网设备并提示未知设备接入。适用于 ARM64 和 x86 单板计算机。"
 image: /images/NAX001.png
 category: "Monitoring"
 comments: true
@@ -14,48 +14,48 @@ comments: true
 <!--- section image STOP from tools/include/images/NAX001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://netalertx.com) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:20211`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://netalertx.com) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:20211`
 
 
 <!--- header START from tools/include/markdown/NAX001-header.md --->
-NetAlertX is an open-source network monitoring and intruder detection tool designed to provide visibility into your Wi-Fi or LAN network. It scans your network for connected devices and alerts you when new or unknown devices are detected, helping you monitor unauthorized access and maintain network security.
+NetAlertX 是开源网络监控和入侵检测工具，可查看 Wi-Fi 或局域网内已连接的设备。发现新设备或未知设备时会发出告警，帮助监控未经授权的接入并维护网络安全。
 
-**Key Features:**
+**主要功能**
 
-- **Scheduled Network Scans:** Regularly scans your network to detect new devices, reconnections, disconnections, and changes in IP addresses.
+- **定时网络扫描**。定期检查网络中的新设备、设备重连或断开，以及 IP 地址变化。
 
-- **Extensive Notification Support:** Integrates with over 80 notification services, including email, Telegram, Pushover, and NTFY, ensuring you receive timely alerts about network changes.
+- **多种通知渠道**。集成电子邮件、Telegram、Pushover、NTFY 等 80 多种通知服务，及时报告网络变化。
 
-- **Network Visualization:** Offers a user-friendly interface to visualize your entire network, enhancing security and simplifying management.
+- **网络可视化**。通过易用界面查看整个网络，便于维护安全和管理设备。
 
-- **Multi-Network Monitoring:** Supports synchronization of multiple network instances, providing cross-network visibility across various device manufacturers.
+- **多网络监控**。支持同步多个网络实例，可跨网络查看不同厂商的设备。
 
-- **Home Assistant Integration:** Seamlessly integrates with Home Assistant, enabling advanced automation workflows and smart home integrations.
+- **Home Assistant 集成**。可借助 Home Assistant 配置自动化流程并接入智能家居。
 
-- **Customizable Plugins:** Allows users to develop custom plugins with auto-generated user interfaces and built-in notification systems, tailoring the tool to specific network monitoring needs.
+- **可自定义插件**。可以开发插件，使用自动生成的界面和内置通知系统来满足特定监控需求。
 
-NetAlertX is actively maintained and supports various installation methods, including Docker and bare-metal setups. It serves as a proactive solution for maintaining network health and preventing issues before they escalate, providing peace of mind for individuals and small businesses alike.
+NetAlertX 持续维护，支持 Docker 和裸机等安装方式。个人和小型企业可用它监控网络状态，及早发现问题。
 
-For more information and installation guides, visit the official [NetAlertX documentation](https://jokob-sk.github.io/NetAlertX/). 
+更多信息与安装指南见 [NetAlertX 官方文档](https://jokob-sk.github.io/NetAlertX/)。
 
 <!--- header STOP from tools/include/markdown/NAX001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Monitoring → NetAlertX**
+安装入口为 **[armbian-config](/config/) → Software → Monitoring → NetAlertX**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://netalertx.com).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://netalertx.com)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd NAX001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/NAX001-footer.md --->
-=== "Directories"
+=== "目录"
 
-    - Config directory: `/armbian/netalertx/config`
+    - 配置目录 `/armbian/netalertx/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f netalertx
@@ -64,16 +64,16 @@ armbian-config --cmd NAX001
 <!--- footer STOP from tools/include/markdown/NAX001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_netalertx install` |
-| NetAlertX network scanner remove | `armbian-config --api module_netalertx remove` |
-| NetAlertX network scanner purge with data folder | `armbian-config --api module_netalertx purge` |
-| Status | `armbian-config --api module_netalertx status` |
-| Help | `armbian-config --api module_netalertx help` |
+| 安装 | `armbian-config --api module_netalertx install` |
+| 移除 NetAlertX 网络扫描工具 | `armbian-config --api module_netalertx remove` |
+| 彻底清除 NetAlertX 网络扫描工具及数据目录 | `armbian-config --api module_netalertx purge` |
+| 查看状态 | `armbian-config --api module_netalertx status` |
+| 查看帮助 | `armbian-config --api module_netalertx help` |
 
 ---
 
-_Part of Armbian's [Real-time monitoring, collecting metrics, up-time status](/software/monitoring/) software._
+_本应用归入 Armbian [实时监控、指标采集与在线状态](/software/monitoring/) 分类。_

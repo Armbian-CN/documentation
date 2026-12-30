@@ -1,7 +1,7 @@
 ---
 title: "Grafana"
-seo_title: "Install Grafana on Armbian"
-description: "Install and run Grafana on Armbian — Grafana data analytics. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Grafana"
+description: "在 Armbian 上安装和运行 Grafana。分析数据并制作交互式仪表板。适用于 ARM64 和 x86 单板计算机。"
 image: /images/GRA001.png
 category: "Monitoring"
 comments: true
@@ -14,29 +14,29 @@ comments: true
 <!--- section image STOP from tools/include/images/GRA001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://grafana.com/docs/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:3022`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://grafana.com/docs/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:3022`
 
 
 <!--- header START from tools/include/markdown/GRA001-header.md --->
-Grafana is a multi-platform open source analytics and interactive visualization web application. It can produce charts, graphs, and alerts for the web when connected to supported data sources.
+Grafana 是跨平台的开源网页分析和交互式可视化应用。连接受支持的数据源后，可以在网页上生成图表和告警。
 <!--- header STOP from tools/include/markdown/GRA001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Monitoring → Grafana**
+安装入口为 **[armbian-config](/config/) → Software → Monitoring → Grafana**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://grafana.com/docs/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://grafana.com/docs/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd GRA001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/GRA001-footer.md --->
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/grafana`
+    - 安装目录 `/armbian/grafana`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f grafana
@@ -45,16 +45,16 @@ armbian-config --cmd GRA001
 <!--- footer STOP from tools/include/markdown/GRA001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_grafana install` |
-| Grafana remove | `armbian-config --api module_grafana remove` |
-| Grafana purge with data folder | `armbian-config --api module_grafana purge` |
-| Status | `armbian-config --api module_grafana status` |
-| Help | `armbian-config --api module_grafana help` |
+| 安装 | `armbian-config --api module_grafana install` |
+| 移除 Grafana | `armbian-config --api module_grafana remove` |
+| 彻底清除 Grafana及数据目录 | `armbian-config --api module_grafana purge` |
+| 查看状态 | `armbian-config --api module_grafana status` |
+| 查看帮助 | `armbian-config --api module_grafana help` |
 
 ---
 
-_Part of Armbian's [Real-time monitoring, collecting metrics, up-time status](/software/monitoring/) software._
+_本应用归入 Armbian [实时监控、指标采集与在线状态](/software/monitoring/) 分类。_
