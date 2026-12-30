@@ -1,62 +1,62 @@
 ---
-seo_title: "Armbian basic build commands: build, kernel, uboot"
-description: "Everyday Armbian build commands: build a full image, or just the kernel or U-Boot bootloader, with compile.sh."
+seo_title: "Armbian 基础构建命令：build、kernel 和 uboot"
+description: "使用 compile.sh 构建完整的 Armbian 镜像，或单独构建内核和 U-Boot 引导加载程序。"
 ---
 
-# Basic commands
+# 基础命令 { #basic-commands }
 
-Everyday commands for building a full image, or just the kernel or U-Boot bootloader.
+本页列出构建完整镜像、内核或 U-Boot 引导加载程序的常用命令。
 
 ## requirements
 
-Installs the packages and tools the build host needs. Run it once before your first native build. When building in Docker (the default) the container already has everything, so this is only needed for bare-metal/WSL2 hosts.
+安装构建主机所需的软件包和工具。在首次原生构建前运行一次即可。默认的 Docker 构建环境已包含这些依赖，只有在实体机或 WSL2 环境中原生构建时才需要此命令。
 
-Usage:
+用法：
 ```bash
 ./compile.sh requirements
 ```
 
 ## build
 
-The default command. Builds a full OS image (or only the requested artifacts, depending on the switches) for the selected board and release. This is what runs when you invoke `./compile.sh` with no command, or explicitly:
+默认命令。按选定的板型和发行版构建完整镜像，也可根据选项只构建需要的产物。运行 `./compile.sh` 时不带命令，或显式指定 `build`，都会执行这个命令。
 
-Usage:
+用法：
 ```bash
 ./compile.sh build BOARD=uefi-x86 BRANCH=current RELEASE=trixie
 ```
 
 ## kernel
 
-Builds only the kernel and device tree (where applicable) and places the packages in `output/debs`.
+仅构建内核和设备树（如果适用），将软件包放入 `output/debs`。
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ## kernel-config
 
-Automatically call kernel's `make menuconfig` (add or remove modules or features)
+调用内核的 `make menuconfig`，以便交互式增减模块或功能。
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel-config BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ## uboot
 
-Builds only the U-Boot bootloader and places the package in `output/debs`.
+仅构建 U-Boot 引导加载程序，并将软件包放入 `output/debs`。
 
-Usage:
+用法：
 ```bash
 ./compile.sh uboot BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ## uboot-config
 
-Calls U-Boot's `make menuconfig` so you can change the bootloader configuration interactively — the U-Boot counterpart to `kernel-config`.
+调用 U-Boot 的 `make menuconfig`，以便交互式更改引导加载程序的配置，用途与内核的 `kernel-config` 类似。
 
-Usage:
+用法：
 ```bash
 ./compile.sh uboot-config BOARD=nanopi-r5c BRANCH=edge
 ```

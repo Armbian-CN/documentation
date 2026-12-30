@@ -1,41 +1,41 @@
 ---
-seo_title: "Armbian build framework overview"
-description: "Overview of the Armbian build framework: build custom kernels, bootloaders and Debian or Ubuntu images for low-resource ARM single-board computers."
+seo_title: "Armbian 构建框架概览"
+description: "了解如何使用 Armbian 构建框架，为资源有限的 ARM 单板计算机构建定制内核、引导加载程序以及 Debian 或 Ubuntu 镜像。"
 ---
 
-# Build framework overview
+# 构建框架概览 { #build-framework-overview }
 
-## What it does?
+## 构建框架能做什么？ { #what-it-does }
 
-- Builds custom **kernel**, **image** or a Debian based Linux **distribution** optimized for low-resource hardware,
-- Include filesystem generation, low-level control software, kernel image and **bootloader** compilation,
-- Provides a **consistent user experience** by keeping system standards across different platforms.
+- 为资源有限的硬件构建定制**内核**、**镜像**或基于 Debian 的 Linux **发行版**。
+- 生成文件系统，并编译底层控制软件、内核镜像和**引导加载程序**。
+- 让不同硬件平台遵循统一的系统标准，提供一致的使用体验。
 
-![Armbian build framework](../images/armbianbuildframework.png)
+![Armbian 构建框架](../images/armbianbuildframework.png)
 
-For a step-by-step tour of what happens on a build — configuration, the artifact cache, rootfs and image assembly — see [**How a build runs**](how-a-build-runs.md).
+[**构建流程**](how-a-build-runs.md)介绍了执行构建时发生的各个阶段，包括汇总配置、利用产物缓存、生成根文件系统和组装镜像。
 
-## Key Advantages
+## 主要优势 { #key-advantages }
 
-- Simplicity with interactive graphical interface.
-- Generates widely recognized and well maintained userspace
-- Fast learning curve for complex operations
+- 可以通过交互式图形界面完成常见操作。
+- 使用广泛采用、持续维护的用户空间。
+- 可以较快上手复杂的构建操作。
 
-Check other similarities, advantages and disadvantages compared with leading industry standard build software.
+下表将 Armbian 构建框架与其他常用构建工具进行比较。
 
-Function | Armbian | Yocto | Buildroot |
+功能 | Armbian | Yocto | Buildroot |
 |:--|:--|:--|:--|
-| Target | general purpose | embedded | embedded / IOT |
-| U-boot and kernel | compiled from sources | compiled from sources | compiled from sources |
-| Board support maintenance &nbsp; | complete | outside | outside |
-| Root file system | Debian or Ubuntu based| custom | custom |
-| Package manager | APT | any | none |
-| Configurability | limited | large | large |
-| Initramfs support | yes | yes | yes |
-| Getting started | quick | very slow | slow |
-| Cross compilation | yes | yes | yes |
+| 目标场景 | 通用 | 嵌入式 | 嵌入式与物联网 |
+| U-Boot 和内核 | 从源代码编译 | 从源代码编译 | 从源代码编译 |
+| 板级支持维护 | 框架直接维护 | 由外部项目提供 | 由外部项目提供 |
+| 根文件系统 | 基于 Debian 或 Ubuntu | 定制 | 定制 |
+| 软件包管理器 | APT | 自选 | 无 |
+| 可配置程度 | 有限 | 高 | 高 |
+| 支持 initramfs | 是 | 是 | 是 |
+| 上手速度 | 快 | 很慢 | 较慢 |
+| 支持交叉编译 | 是 | 是 | 是 |
 
-## Framework Structure
+## 框架目录结构 { #framework-structure }
 
 ```text
 ├── cache                                Work / cache directory
@@ -112,6 +112,6 @@ Function | Armbian | Yocto | Buildroot |
 
 ---
 
-**Next:** [Getting started](getting-started.md)
+**下一篇：** [构建入门指南](getting-started.md)
 
-Reference: [build commands](commands/index.md), [build switches](switches/index.md), [user configurations](user-configurations.md), [extensions](extensions/index.md).
+参考资料：[构建命令](commands/index.md)、[构建选项](switches/index.md)、[用户配置](user-configurations.md)和[扩展](extensions/index.md)。

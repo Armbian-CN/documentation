@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **156** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **25** 篇。
+共 **181** 篇，未开始 **148** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **33** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -295,17 +295,17 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/build-framework/index.md) | Build framework overview | 概览 | 未开始 | — | — | `7078ced` | — |
-| [`how-a-build-runs.md`](docs/build-framework/how-a-build-runs.md) | How a build runs | 构建流程 | 未开始 | — | — | `7078ced` | — |
-| [`getting-started.md`](docs/build-framework/getting-started.md) | Getting started | 入门指南 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/build-framework/index.md) | Build framework overview | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已对照上游核对框架结构、比较表及参考链接 |
+| [`how-a-build-runs.md`](docs/build-framework/how-a-build-runs.md) | How a build runs | 构建流程 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对构建阶段、缓存、根文件系统和产物路径，未执行镜像构建 |
+| [`getting-started.md`](docs/build-framework/getting-started.md) | Getting started | 入门指南 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对主机要求、参数与 GitHub Actions 示例，未运行容器构建或工作流 |
 
 ### 构建命令
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/build-framework/commands/index.md) | Build commands | 概览 | 未开始 | — | — | `7078ced` | — |
-| [`basic.md`](docs/build-framework/commands/basic.md) | Basic commands | 基础 | 未开始 | — | — | `7078ced` | — |
-| [`advanced.md`](docs/build-framework/commands/advanced.md) | Advanced commands | 高级 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/build-framework/commands/index.md) | Build commands | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对命令入口、参数优先级和示例，未运行构建 |
+| [`basic.md`](docs/build-framework/commands/basic.md) | Basic commands | 基础 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对构建产物、命令和用途，未编译内核或 U-Boot |
+| [`advanced.md`](docs/build-framework/commands/advanced.md) | Advanced commands | 高级 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对烧录覆盖警告、构建及补丁示例，未执行写盘或降级 |
 
 ### 构建选项
 
@@ -327,7 +327,7 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`user-configurations.md`](docs/build-framework/user-configurations.md) | User configurations | 用户配置 | 未开始 | — | — | `7078ced` | — |
+| [`user-configurations.md`](docs/build-framework/user-configurations.md) | User configurations | 用户配置 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对用户补丁优先级、配置路径和示例，未执行定制构建 |
 
 ### 扩展
 
@@ -342,7 +342,7 @@
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [`desktops.md`](docs/build-framework/desktops.md) | Desktops | 桌面环境 | 未开始 | — | — | `7078ced` | — |
-| [`board-configuration.md`](docs/build-framework/board-configuration.md) | Board configuration | 开发板配置 | 未开始 | — | — | `7078ced` | — |
+| [`board-configuration.md`](docs/build-framework/board-configuration.md) | Board configuration | 开发板配置 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对变量、默认值、单位、示例和旧锚点，未在板卡上验证配置 |
 | [`bootscript-templating.md`](docs/build-framework/bootscript-templating.md) | Bootscript templating | 启动脚本模板 | 未开始 | — | — | `7078ced` | — |
 | [`adding-a-board.md`](docs/build-framework/adding-a-board.md) | Adding a new board or board family | 添加开发板 | 未开始 | — | — | `7078ced` | — |
 | [`testing-with-qemu.md`](docs/build-framework/testing-with-qemu.md) | Testing with QEMU | 使用 QEMU 测试 | 未开始 | — | — | `7078ced` | — |

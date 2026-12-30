@@ -1,237 +1,207 @@
 ---
-seo_title: "Armbian advanced build commands"
-description: "Advanced Armbian build commands: create and rewrite kernel, U-Boot, ATF and crust patches, validate device trees, build the rootfs, flash images, and inspect boards and extension hooks."
+seo_title: "Armbian 高级构建命令"
+description: "了解如何处理内核、U-Boot、TF-A 和 crust 补丁，验证设备树，构建根文件系统，写入镜像，以及查询开发板和扩展钩子。"
 ---
 
-# Advanced commands
+# 高级命令 { #advanced-commands }
 
-Build-container management, kernel and bootloader development, board bring-up, and release and inspection tooling.
+本页涵盖构建容器管理、内核和引导加载程序开发、板级适配、发布及检查工具。
 
 ## docker
 
-Runs a normal build inside Armbian's build container — the same as the default `./compile.sh` relaunch, but invoked explicitly. Pass the usual build switches after it.
+显式在 Armbian 构建容器内执行常规构建，与默认的 `./compile.sh` 在容器内重新启动时的行为相同。其后可传入常规构建选项。
 
-Usage:
+用法：
 ```bash
 ./compile.sh docker BOARD=rockpi-4a BRANCH=current RELEASE=trixie
 ```
 
 ## docker-shell
 
-Drops you into an interactive shell inside Armbian's build container — useful for editing sources, inspecting build errors, or running individual build steps by hand.
+在 Armbian 构建容器内打开交互式 Shell，可用于修改源码、排查构建错误，或手动运行单个构建阶段。
 
-Usage:
+用法：
 ```bash
 ./compile.sh docker-shell BOARD=rockpi-4a BRANCH=edge RELEASE=trixie
 ```
 
 ## docker-purge
 
-Removes the build container together with its named volumes and cached build image, reclaiming that disk space.
+删除构建容器、关联的命名卷及已缓存的构建镜像，以释放磁盘空间。
 
-Usage:
+用法：
 ```bash
 ./compile.sh docker-purge
 ```
 
 ## flash
 
-Writes an already-built image to a block device (SD card, USB, eMMC). Name the
-target device; the newest image in `output/images` is used unless you name one
-too.
+将已有镜像写入块设备（如 SD 卡、USB 存储设备或 eMMC）。必须指定目标设备。如果没有指定镜像，默认选择 `output/images` 中最新的镜像。
 
-Usage:
+用法：
 ```bash
 ./compile.sh flash CARD_DEVICE=/dev/sdX
 ```
 
-`CARD_DEVICE` is mandatory &mdash; run `lsblk` to find the device name.
+必须设置 `CARD_DEVICE`。请用 `lsblk` 确认设备名称。
 
-!!! danger "Check the device name first"
+!!! danger "先确认设备名称"
 
-    Everything on `CARD_DEVICE` is overwritten. Naming the wrong disk destroys
-    it.
+    `CARD_DEVICE` 上的全部数据都会被覆盖。指定错误的磁盘会造成数据丢失。
 
-Pass `BOARD`, `RELEASE` or `BRANCH` to narrow which image is picked, or `IMAGE` to name a file outright.
+用 `BOARD`、`RELEASE` 或 `BRANCH` 缩小镜像选择范围，也可用 `IMAGE` 直接指定文件。
 
-The image is read back and verified against its checksum after writing. Set
-`SKIP_VERIFY=yes` to skip that.
+写入后会读回镜像并与校验和比对。如需跳过此校验，可设置 `SKIP_VERIFY=yes`。
 
 ## rootfs
 
-Builds only the root filesystem artifact (the compressed userspace cache) for the selected release and architecture, without assembling a full image.
+仅为指定的发行版和架构构建根文件系统产物，也就是压缩的用户空间缓存，不组装完整镜像。
 
-Usage:
+用法：
 ```bash
 ./compile.sh rootfs BOARD=uefi-x86 BRANCH=current RELEASE=trixie
 ```
 
 ## rewrite-kernel-config
 
-Automatically validates kernel config changes and dependency chains. After manually editing the config for a given family and branch this is needed to ensure the config change will persist our CI.
+自动检查内核配置改动及依赖关系。手动编辑指定板型系列和分支的内核配置后，需要运行此命令，以便改动在 CI 中得到保留。
 
-Usage:
+用法：
 ```bash
 ./compile.sh rewrite-kernel-config BOARD=xxxxx BRANCH=current
 ```
 
 ## dts-check
 
-Validate dts files and improve board & patch development overall.
+验证 DTS 文件，用于开发板和补丁开发。
 
-This option validates the dts/dtb file for the selected board against the device tree bindings and outputs the validation logs to the user. It can be used when adding a new board, developing or improving a dts file.
+此命令会根据设备树绑定规范验证所选板型的 DTS 或 DTB 文件，并输出验证日志。可用于添加新板型或开发、改进 DTS 文件。
 
-Usage:
+用法：
 ```bash
 ./compile.sh dts-check BOARD=nanopi-r5c BRANCH=edge 
 ```
 
 ## inventory-boards
 
-Outputs a one-board-per-line CSV inventory of boards.
+输出 CSV 格式的开发板清单，每行对应一个板型。
 
-Sets `TARGETS_FILE` to something that doesn't exist, so the `targets-default.yaml` is used (so same list for everyone, save for userpatched-boards)
+将 `TARGETS_FILE` 设为不存在的文件，使框架使用 `targets-default.yaml`。除非在 `userpatches` 中添加了板型，否则各自得到的清单应相同。
 
-Usage:
+用法：
 ```bash
 ./compile.sh inventory-boards
 ```
-Outputs output/info/boards-inventory.csv
+输出到 `output/info/boards-inventory.csv`。
 
 ## kernel-dtb
 
-Builds only DTB and outputs full preprocessed dts source
+仅构建设备树二进制文件（DTB），并输出完整的预处理 DTS 源码。
 
-Outputs preprocessed DTS source for the board in question to `output/`
-also outputs the same preprocessed DTS source, ran through `dtc` with input and output DTS formats for "normalized" comparisons
+在 `output/` 写入所选开发板的预处理 DTS 源码。此外还会通过 `dtc` 将 DTS 重新输出为 DTS，以便在统一格式下比较。
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel-dtb BOARD=xxxxx BRANCH=edge
 ```
 
 ## kernel-patch
 
-Create patch files for the kernel. Pauses so you can edit the kernel source, then generates a patch from your changes — the kernel counterpart to `uboot-patch` (see its notes below on the workflow and where patches are written).
+生成内核补丁。命令会暂停，等待你修改内核源码，再把改动写成补丁。工作方式和输出说明可参见后面的 `uboot-patch`。
 
-Usage:
+用法：
 ```bash
 ./compile.sh kernel-patch BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ## uboot-patch
 
-Create patch files for u-boot.
+生成 U-Boot 补丁。
 
-The output patch files are written to
+补丁输出到：
 **output/patch/u-boot-${LINUXFAMILY}-${[BRANCH](https://docs.armbian.com/build-framework/switches/target/#branch)}.patch**.
-To use them in subsequent builds they
-must be copied to the appropriate directories in the patch/u-boot directory.
-See: [user-provided patches](https://docs.armbian.com/build-framework/user-configurations/#user-provided-patches)
+要在后续构建中应用，请将其复制到 `patch/u-boot` 下与目标匹配的目录。参见[用户提供的补丁](https://docs.armbian.com/build-framework/user-configurations/#user-provided-patches)。
 
-Any uncommitted changes in the work tree and index are committed
-to establish a clean work tree.
-It would be best if there are no uncommitted changes when running
-`uboot-patch`.
+命令会把工作树和暂存区中的未提交改动先提交，以获得干净的工作树。运行 `uboot-patch` 前，最好先确保没有未提交的改动。
 
-If there is an existing patch file at the output path specified above, it
-may be applied before continuing work.
+如果上述路径已经有补丁文件，框架可能先应用该补丁，再继续运行。
 
-When the prompt `Press <ENTER\> after you are done editing in ${pwd}` appears,
-in a separate window, navigate to the specified directory
-and make any required changes.
-When changes are complete,
-return to the window running the `uboot-patch` command
-and press `<ENTER>`. 
+出现 `Press <ENTER\> after you are done editing in ${pwd}` 提示时，请在另一个终端进入指定目录完成改动。编辑结束后，回到运行 `uboot-patch` 的终端并按 Enter。
 
-A patch to recreate the changes introduced to the u-boot tree is presented
-and the prompt "Are you happy with this patch?".
-You can respond
-`yes` to accept the patch as-is and generate the output patch file,
-`stop` to abort the command without producing the output patch file,
-or anything else to loop back, to make further changes.
+框架会展示用来重现 U-Boot 改动的补丁，并询问 **Are you happy with this patch?**。输入 `yes` 接受并生成补丁文件，输入 `stop` 结束且不生成补丁，输入其他内容则返回编辑流程。
 
-Instead of creating them while running `uboot-patch`,
-new device tree files should be created in the relevant `dt` directory under
-`patch/u-boot`
-and new _defconfig files should be created in the relevant `configs` directory
-under `patch/u-boot`.
-While the `uboot-patch` command will add these new files to the patch
-if they are created while running `uboot-patch`,
-this is not the preferred way of adding these files.
+新建设备树文件时，请直接放在 `patch/u-boot` 对应的 `dt` 目录下；新的 `_defconfig` 文件放在相应的 `configs` 目录下。虽然在 `uboot-patch` 运行期间创建文件也会被收录到补丁中，但框架推荐直接在对应目录添加。
 
 ## atf-patch
 
-Create patch files for the ARM Trusted Firmware (TF-A), using the same interactive edit-then-generate workflow as `uboot-patch`.
+为 Arm Trusted Firmware（TF-A）创建补丁，沿用 `uboot-patch` 的交互流程：先编辑，再生成补丁。
 
-Usage:
+用法：
 ```bash
 ./compile.sh atf-patch BOARD=nanopi-r5c BRANCH=edge
 ```
 
 ## crust-patch
 
-Create patch files for the crust management-processor firmware (Allwinner boards with an AR100 coprocessor), using the same interactive workflow as `uboot-patch`.
+为 crust 管理处理器固件创建补丁，用于搭载 AR100 协处理器的全志开发板，操作方式与 `uboot-patch` 相同。
 
-Usage:
+用法：
 ```bash
 ./compile.sh crust-patch BOARD=orangepizero BRANCH=edge
 ```
 
 ## rewrite-uboot-patches
 
-Prepares git, applies patches to git, and rewrites them back from git
-same as kernel, it does git archeology for mbox-less patches, etc.
+准备 Git 工作树，将补丁应用到 Git 后重新导出。对于没有 mbox 提交信息的补丁，会尝试从 Git 历史还原相关信息。
 
-Note: MAINTAINER and MAINTAINEREMAIL should be set.
+注意：应设置 `MAINTAINER` 和 `MAINTAINEREMAIL`。
 
-- uboot-patches-to-git alias is also added, but my guess is that the rewrite is more useful.
-- refactor a common config function for both kernel and uboot.
+- 也提供 `uboot-patches-to-git` 别名。需要重新生成补丁时可使用改写命令。
+- 内核和 U-Boot 共用配置函数。
 
-Usage:
+用法：
 ```bash
 ./compile.sh rewrite-uboot-patches BOARD=xxxx BRANCH=edge 
 ```
 
 ## rewrite-kernel-patches
 
-Prepares git, applies patches to git, and rewrites them back from git
-same as kernel, it does git archeology for mbox-less patches, etc.
+准备 Git 工作树，将补丁应用到 Git 后重新导出。对于没有 mbox 提交信息的补丁，会尝试从 Git 历史还原相关信息。
 
-Usage:
+用法：
 ```bash
 ./compile.sh rewrite-kernel-patches BOARD=xxxx BRANCH=edge 
 ```
 
 ## targets
 
-Generates output/info/git_sources.json file containing URL, branch, and commit hash combo.
+生成 `output/info/git_sources.json`，记录源码仓库的 URL、分支和 Git 提交哈希。
 
-The easiest way to generate file for all devices is to run `./compile.sh targets`. Then, at the time of release, we will copy the output/info/git_sources.json file to config/sources/git_sources.json. Once the file is copied, the hash information from the file will be used to fetch resources for git repositories where branches are specified instead of tags or commits.
+可运行 `./compile.sh targets` 为全部板型生成此文件。发布时将 `output/info/git_sources.json` 复制到 `config/sources/git_sources.json`。对于只指定分支、未指定标签或提交的 Git 仓库，构建时便会按文件中的提交哈希获取源码。
 
-Usage:
+用法：
 ```bash
 ./compile.sh targets
 ```
 
 ## show-extensions
 
-Lists the [extension hook points](/build-framework/extensions/hooks/) that exist in the build sources, optionally with their inline documentation.
+列出构建源码中的[扩展钩子](/build-framework/extensions/hooks/)，也可附带钩子的内联文档。
 
-The list is produced by statically scanning `lib/`, `extensions/` and `config/` for `call_extension_method` call sites, so it always describes the checked-out tree — including hooks added by userpatches — without running a build.
+命令静态扫描 `lib/`、`extensions/` 和 `config/` 中调用 `call_extension_method` 的位置。结果对应当前检出的源码，其中也包含扫描范围内由用户补丁加入的钩子，无需运行构建。
 
-No board configuration is needed, the command does not relaunch into Docker and does not install host dependencies.
+此命令无需指定板型，不会进入 Docker 容器，也不安装主机依赖。
 
-Usage:
+用法：
 
 ```bash
 ./compile.sh show-extensions
 ```
 
-Outputs one hook name per line, sorted alphabetically.
+按字母顺序输出钩子，每行一个名称。
 
 ```bash
 ./compile.sh show-extensions SHOW_EXTENSIONS=docs
 ```
 
-Outputs a Markdown document with the documentation of every hook; this is what [Extension Hooks](/build-framework/extensions/hooks/) is generated from.
+输出包含每个钩子说明的 Markdown 文档。[扩展钩子](/build-framework/extensions/hooks/)页面即通过此方式生成。

@@ -1,386 +1,321 @@
 ---
-seo_title: "Armbian board configuration variables"
-description: "Reference of every variable in an Armbian board .conf file: BOARD_NAME, BOARD_VENDOR, BOARDFAMILY, BOOTCONFIG, KERNEL_TARGET, kernel modules, partitions, console and more."
+seo_title: "Armbian 开发板配置变量"
+description: "查阅 Armbian 板型配置文件中的 BOARD_NAME、BOARD_VENDOR、BOARDFAMILY、BOOTCONFIG、KERNEL_TARGET，以及内核模块、分区和控制台等设置。"
 ---
 
-# Board configuration
+# 开发板配置 { #board-configuration }
 
-Every board Armbian supports is described by a configuration file in
-[`config/boards/<board>.conf`](https://github.com/armbian/build/tree/main/config/boards)
-(or `.csc` / `.tvb` / `.wip` / `.eos` depending on [support status](#support-status)).
-Its variables declare the board's name, family, bootloader, kernel targets and the
-other build-time settings the framework applies when building that board. This page
-is the reference for all of them; to add a whole new board from scratch, start with
-[Adding a Board](/build-framework/adding-a-board/).
+每款 Armbian 开发板由 [`config/boards/<board>.conf`](https://github.com/armbian/build/tree/main/config/boards) 描述。根据[支持状态](#support-status)，也可能使用 `.csc`、`.tvb`、`.wip` 或 `.eos` 扩展名。配置变量包含板型名称、系列、引导加载程序、内核目标，以及构建此板型时需要的其他设置。本页是变量参考。全新适配板型时，请先参阅[添加开发板](/build-framework/adding-a-board/)。
 
 !!! tip
 
-    If a variable is unclear, grep the source for context:
+    如果某个变量的作用不明确，可以搜索源码查看上下文：
     `grep -r -A5 -B5 "VARIABLE_HERE" /path/to/armbian/build`
 
-## Identity
+## 板型标识 { #identity }
 
 #### BOARD_NAME
 
-`string` · required
+`string` · 必填
 
-Human-readable board name used in the welcome text, hostname and other places. The
-convention is `COMPANY PRODUCT VERSION`. It is frequently referenced by scripting
-logic (and hacks), so keep it consistent with the name declared in the board
-configuration.
+供人阅读的板型名称，用于欢迎信息、主机名等位置。惯例是 `COMPANY PRODUCT VERSION`。脚本和兼容性逻辑可能依赖该名称，请与板型配置中的约定保持一致。
 
-- Example: `OLIMEX Teres A64`
+- 示例：`OLIMEX Teres A64`
 
 #### BOARD_VENDOR
 
-`string` · required
+`string` · 必填
 
-Vendor / manufacturer slug for the board, written in lowercase (for example `radxa`,
-`xunlong`, `sinovoip`, `amlogic`). It groups boards by their maker and is validated in
-CI, which rejects a board config that leaves it empty.
+厂商或制造商的小写标识，例如 `radxa`、`xunlong`、`sinovoip` 或 `amlogic`。构建框架据此按制造商对开发板分组。字段为空时无法通过 CI 验证。
 
-- Example: `radxa`
+- 示例：`radxa`
 
 #### BOARDFAMILY
 
-`string` · required
+`string` · 必填
 
-Family the board belongs to. It selects the family-specific configuration applied at
-build time — temperature limits, LED behaviour, default CPU frequencies and similar.
-The value must match a family defined under
-[`config/sources/families/`](https://github.com/armbian/build/blob/main/config/sources/README.md).
+所属开发板系列，用于选择构建时应用的温度限制、LED 行为和默认 CPU 频率等配置。其值必须与 [`config/sources/families/`](https://github.com/armbian/build/blob/main/config/sources/README.md) 中定义的系列对应。
 
-- Example: `sun50iw1`
+- 示例：`sun50iw1`
 
 #### BOARD_MAINTAINER
 
-`space-separated list of GitHub logins` · recommended
+GitHub 用户名列表，以空格分隔 · 建议设置
 
-The board's maintainer(s), by GitHub username. Boards left without a maintainer tend
-to rot, so CI warns when this is empty; it is left blank on unmaintained (`.csc`)
-boards.
+用 GitHub 用户名指定开发板维护人员。没有维护者的板型容易失去维护，因此留空时 CI 会告警。暂无维护者的 `.csc` 开发板会留空。
 
 #### INTRODUCED
 
-`year` · recommended
+年份 · 建议设置
 
-The year the board first came to market. Used for inventory and ordering.
+开发板首次上市的年份，用于清单和排序。
 
-- Example: `2022`
+- 示例：`2022`
 
-## Bootloader & U-Boot
+## 引导加载程序和 U-Boot { #bootloader-u-boot }
 
 #### BOOTCONFIG
 
-`u-boot identifier`
+U-Boot 配置标识
 
-Name of the U-Boot defconfig for the build, without the `_defconfig` suffix. Look up
-the matching configuration in the
-[U-Boot source tree](https://github.com/u-boot/u-boot/tree/master/configs).
+构建使用的 U-Boot defconfig 名称，不带 `_defconfig` 后缀。请在 [U-Boot 源码树](https://github.com/u-boot/u-boot/tree/master/configs)中查找匹配的文件。
 
-- Example: `teres-i`
+- 示例：`teres-i`
 
 #### CRUSTCONFIG
 
-`crust identifier`
+crust 配置标识
 
-Name of the [crust](https://github.com/crust-firmware/crust) defconfig for the build.
-Set this only when the board has an Allwinner CPU with an AR100 coprocessor whose SoC
-is supported by crust firmware; look up the value in the
-[crust source tree](https://github.com/crust-firmware/crust/tree/master/configs).
+构建使用的 [crust](https://github.com/crust-firmware/crust) defconfig 名称。只有当板型使用带 AR100 协处理器的全志 CPU，且 crust 固件支持该 SoC 时，才设置此项。可在 [crust 源码树](https://github.com/crust-firmware/crust/tree/master/configs)中查找对应值。
 
-- Example: `nanopi_m1_defconfig`
+- 示例：`nanopi_m1_defconfig`
 
 #### BOOT_LOGO
 
-`string` · default: `desktop`
+`string` · 默认：`desktop`
 
-Whether to show the Plymouth boot logo. Set it only to change the default.
+控制是否显示 Plymouth 启动画面。需要改变默认行为时才设置。
 
-- `desktop` (default): show the logo on desktop images
-- `yes`: show the logo also on standard CLI images. Minimal images have no Plymouth, unless `PLYMOUTH=yes`.
-- `no`: never show the logo
+- `desktop`（默认）：桌面镜像显示启动画面。
+- `yes`：标准命令行镜像也显示启动画面。精简镜像默认不包含 Plymouth，除非设为 `PLYMOUTH=yes`。
+- `no`：始终不显示启动画面。
 
 #### BOOT_FDT_FILE
 
 `string`
 
-Force a specific device tree when it differs from the one U-Boot would pick itself.
+当需要使用与 U-Boot 自动选择结果不同的设备树时，可以强制指定一个。
 
-- `[family]/[file.dtb]`: use this device tree instead
-- `none`: do not use a device tree configuration
-- Example: `rockchip/rk3568-rock-3-a.dtb`
+- `[family]/[file.dtb]`：使用指定的设备树。
+- `none`：不使用设备树配置。
+- 示例：`rockchip/rk3568-rock-3-a.dtb`
 
 #### OVERLAY_PREFIX
 
 `string`
 
-Prefix for device-tree and overlay file paths. It is used to build the overlay path
-for [`DEFAULT_OVERLAYS`](#default_overlays) and is written to `armbianEnv.txt` as
-`overlay_prefix=` so the running system loads overlays from the right directory.
+设备树和覆盖层文件路径的前缀，用于定位 [`DEFAULT_OVERLAYS`](#default_overlays) 中指定的覆盖层。其值会以 `overlay_prefix=` 的形式写入 `armbianEnv.txt`，让系统从正确目录加载覆盖层。
 
-- Example: `sun8i-h3`
+- 示例：`sun8i-h3`
 
 #### DEFAULT_OVERLAYS
 
-`space-separated list of dtb overlays`
+DTB 覆盖层列表，以空格分隔
 
-Device-tree overlays enabled by default. Each family ships a basic dtb, but boards
-expose different SoC features (one board might wire up four USB ports where another
-does not), so the relevant overlays are switched on per board. Combined with
-[`OVERLAY_PREFIX`](#overlay_prefix) to locate the overlay files.
+指定默认启用的设备树覆盖层。每个系列都带有基础 DTB，但不同板型可能接出不同的 SoC 功能，例如一块板接出四个 USB 端口，另一块板则没有相同数量。因此需要按板型启用相关的覆盖层，并用 [`OVERLAY_PREFIX`](#overlay_prefix) 定位文件。
 
-- Examples: `usbhost0`, `usbhost2`, `usbhost3`, `cir`, `analog-codec`, `gpio-regulator-1.3v`, `uart1`
+- 示例：`usbhost0`、`usbhost2`、`usbhost3`、`cir`、`analog-codec`、`gpio-regulator-1.3v`、`uart1`
 
 #### FORCE_BOOTSCRIPT_UPDATE
 
 `boolean`
 
-- `yes`: force the boot script to be overwritten on every BSP package upgrade
-- `no` (default): treat the boot script as user-editable and leave it alone
+- `yes`：每次升级 BSP 软件包时，强制覆盖启动脚本。
+- `no`（默认）：保留启动脚本，允许用户自行编辑。
 
-Normally the boot script (`boot.cmd` / `boot.scr`) is left untouched once installed so
-that a board-support-package upgrade does not clobber local edits. Set `yes` on boards
-whose boot script must always track the packaged version; roughly two dozen board
-configs do. Leave it unset unless you specifically need that behaviour.
+通常，安装后会保留启动脚本（`boot.cmd` 或 `boot.scr`），以免板级支持包更新时覆盖本地修改。只有确实需要启动脚本随软件包更新的板型，才应设为 `yes`。当前约有二十多份板型配置采用此方式。
 
-Boards that share the generic bootscript use
-[bootscript templating](/build-framework/bootscript-templating/) instead of a
-plain per-board boot script.
+共用通用启动脚本的开发板使用[启动脚本模板](/build-framework/bootscript-templating/)，无需为每块板维护普通启动脚本。
 
-## Kernel
+## 内核 { #kernel }
 
 #### KERNEL_TARGET
 
-`comma-separated list of kernel branches` · required
+内核分支列表，以逗号分隔 · 必填
 
-Which kernel branches are built for the board. Standard values are `legacy`,
-`current` and `edge`; many boards also build a SoC-vendor kernel via `vendor` (and
-variants such as `vendor-edge`). Any valid branch name may be listed. A board with no
-`KERNEL_TARGET` fails the build.
+指定该板型需要构建的内核分支。标准值是 `legacy`、`current` 和 `edge`，许多板型还提供 SoC 厂商内核 `vendor` 或 `vendor-edge` 等变体。列表可使用任意有效的分支名称。未设置 `KERNEL_TARGET` 时构建会失败。
 
-- Example: `current,edge` or `vendor,current,edge`
+- 示例：`current,edge` 或 `vendor,current,edge`
 
 #### KERNEL_TEST_TARGET
 
-`comma-separated list of kernel branches` · recommended
+内核分支列表，以逗号分隔 · 建议设置
 
-Kernel branches to test when they differ from the build targets; it also drives
-build-list generation and is recorded in `/etc/armbian-release`. (Internal switch.)
+当需要测试的内核分支和构建目标不同时，用此内部选项指定测试分支。它也用于生成构建清单，并记录在 `/etc/armbian-release` 中。
 
-- Example: `current,edge`
+- 示例：`current,edge`
 
 #### MODULES
 
-`space-separated list of kernel modules`
+内核模块列表，以空格分隔
 
-Kernel modules to load at boot for **all** kernel branches. The build writes each
-name into `/etc/modules` on the image, so the modules are auto-loaded early on the
-running board.
+指定**所有内核分支**都要在启动时加载的内核模块。构建将各模块名写入镜像的 `/etc/modules`，以便开发板在启动早期自动加载。
 
 #### MODULES_CURRENT / MODULES_LEGACY / MODULES_EDGE
 
-`space-separated list of kernel modules`
+内核模块列表，以空格分隔
 
-Same as [`MODULES`](#modules), but scoped to a single kernel branch (the suffix names
-the branch — any branch works, e.g. `MODULES_VENDOR`). When a branch-specific list is
-set it is used **instead of** the generic `MODULES` for that branch, not in addition
-to it.
+与 [`MODULES`](#modules) 类似，但只用于变量后缀对应的分支。任意分支均可使用这种形式，例如 `MODULES_VENDOR`。指定分支专用列表后，属于该分支的设置会覆盖通用 `MODULES`。
 
 #### MODULES_BLACKLIST
 
-`space-separated list of kernel modules`
+内核模块列表，以空格分隔
 
-Kernel modules to blacklist / deny for **all** kernel branches. Each name is written
-to `/etc/modprobe.d/blacklist-<board>.conf` on the image so it is not auto-loaded.
+指定**所有内核分支**禁止自动加载的模块。构建将各模块名写入镜像的 `/etc/modprobe.d/blacklist-<board>.conf`。
 
 #### MODULES_BLACKLIST_CURRENT / MODULES_BLACKLIST_LEGACY / MODULES_BLACKLIST_EDGE
 
-`space-separated list of kernel modules`
+内核模块列表，以空格分隔
 
-Same as [`MODULES_BLACKLIST`](#modules_blacklist), but scoped to a single kernel
-branch (the suffix names the branch). A branch-specific blacklist replaces the generic
-`MODULES_BLACKLIST` for that branch rather than adding to it.
+与 [`MODULES_BLACKLIST`](#modules_blacklist) 类似，但只作用于变量后缀对应的内核分支。分支专用黑名单会替换该分支的通用 `MODULES_BLACKLIST`。
 
-## Partitions & filesystem
+## 分区和文件系统 { #partitions-filesystem }
 
 #### IMAGE_PARTITION_TABLE
 
-`string` · default: `msdos`
+`string` · 默认：`msdos`
 
-Disklabel type for the image.
+镜像的分区表类型。
 
-- `msdos` (default): DOS/MBR disklabel
-- `gpt`: GPT disklabel
+- `msdos`（默认）：DOS/MBR 分区表。
+- `gpt`：GPT 分区表。
 
 #### BOOTFS_TYPE
 
-`string` · default: `ext4`
+`string` · 默认：`ext4`
 
-Filesystem for the boot partition.
+启动分区的文件系统。
 
-- `none`: keep `/boot` on the root filesystem (no separate boot partition)
-- `ext4` (default): [Fourth Extended Filesystem](https://en.wikipedia.org/wiki/Ext4)
-- `ext2`: [Second Extended Filesystem](https://en.wikipedia.org/wiki/Ext2)
+- `none`：将 `/boot` 保留在根文件系统，不另建启动分区。
+- `ext4`（默认）：[第四代扩展文件系统](https://en.wikipedia.org/wiki/Ext4)。
+- `ext2`：[第二代扩展文件系统](https://en.wikipedia.org/wiki/Ext2)。
 - `fat`: [FAT32](https://en.wikipedia.org/wiki/File_Allocation_Table#FAT32)
 
 #### BOOTSIZE
 
-`integer` (MiB) · default: `256` (when a separate `/boot` is required)
+`integer`（MiB） · 需要独立 `/boot` 时默认：`256`
 
-Size of a separate `/boot` partition, in MiB, created when one is required. Override
-it where a board's bootloader needs more room; the partitioning step falls back to
-256 MiB when a boot partition is required but the value is left empty or unusably
-small.
+以 MiB 为单位指定所需的独立 `/boot` 分区大小。板型的引导加载程序需要更大空间时，可以覆盖默认值。如果需要该分区但此项留空或数值过小，分区阶段会回退到 256 MiB。
 
-## Console & hardware
+## 控制台和硬件 { #console-hardware }
 
 #### SERIALCON
 
-`comma-separated list of terminal interfaces [:bandwidth]` · default: `ttyS0`
+终端接口列表，以逗号分隔，可附加 `:bandwidth` · 默认：`ttyS0`
 
-Which serial console(s) the system enables (a getty is started on each, and the value
-also feeds the boot script and U-Boot). Append `:bandwidth` to run a console at a
-non-default speed. Defaults to `ttyS0` when unset.
+指定启用的串口控制台。系统在每个接口上启动一个 getty，启动脚本和 U-Boot 也使用此设置。在接口名后附加 `:bandwidth` 可以指定非默认速率。未设置时使用 `ttyS0`。
 
-- Example: `ttyS0:15000000,ttyGS1`
+- 示例：`ttyS0:15000000,ttyGS1`
 
 #### DEFAULT_CONSOLE
 
-`string` · default: not set
+`string` · 默认：未设置
 
-Default console for boot output, written as `console=` into `armbianEnv.txt` — useful
-for headless devices.
+指定启动信息的默认控制台，构建时以 `console=` 写入 `armbianEnv.txt`，适合无显示器的设备。
 
-- `serial`: send boot messages to the serial console
-- `both`: serial and display
-- unset (default): leave the family default
+- `serial`：将启动信息发送到串口控制台。
+- `both`：同时输出到串口和显示设备。
+- 未设置（默认）：保持板型系列默认值。
 
 #### DESKTOP_SUPPORT
 
 `boolean`
 
-- `yes` (default): the board gets desktop and CLI images
-- `no`: the board gets CLI images only
+- `yes`（默认）：该板型有桌面镜像和命令行镜像。
+- `no`：只提供命令行镜像。
 
-Set `no` on boards without a display or without a working desktop. It has three effects:
+如果板型没有显示输出，或者桌面环境无法正常使用，可以设为 `no`，效果如下：
 
-- The build lists skip desktop targets for the board. Set it in the board file, not in the family file: the build-list inventory reads only board files.
-- A desktop build for the board stops with an error.
-- Plymouth is off.
+- 构建清单会跳过该板型的桌面目标。务必在板型文件中设置，因为清单生成器只读取板型文件。
+- 尝试为该板型构建桌面镜像时会报错并停止。
+- Plymouth 会被关闭。
 
-`HAS_VIDEO_OUTPUT` is removed. The build stops with an error if a board sets it. The framework ignores it in a family file.
+`HAS_VIDEO_OUTPUT` 已移除。在板型文件设置此变量会导致构建报错并停止。框架会忽略在板型系列文件中设置的该变量。
 
 #### POWER_MANAGEMENT_FEATURES
 
 `boolean`
 
-- `yes`: enable systemd sleep modes (suspend, hibernate, hybrid sleep)
-- `no` (default): disable all sleep modes
+- `yes`：启用 systemd 睡眠模式，包括挂起、休眠和混合睡眠。
+- `no`（默认）：关闭所有睡眠模式。
 
-Controls whether system sleep is allowed on the built image. Off by default because
-suspend/hibernate are unstable on most single-board computers; enable it only on
-hardware where sleep is known to work.
+控制构建出的镜像是否允许系统睡眠。由于多数单板计算机上的挂起和休眠不稳定，默认关闭。只在已验证睡眠功能正常的硬件上启用。
 
 #### CPUMIN
 
-`integer` (kHz)
+`integer`（kHz）
 
-Minimum CPU frequency the system scales down to. The default differs per family (for
-example `480000` on sunxi8 boards); set it only to override the family default.
+CPU 可降至的最低频率。默认值因板型系列而异，例如 sunxi8 系列为 `480000`。只在需要覆盖系列默认值时设置。
 
 #### CPUMAX
 
-`integer` (kHz)
+`integer`（kHz）
 
-Maximum CPU frequency the system scales up to. The default differs per family (for
-example `1400000` on sunxi8 boards); set it only to override the family default.
+CPU 可提升到的最高频率。默认值因板型系列而异，例如 sunxi8 系列为 `1400000`。只在需要覆盖系列默认值时设置。
 
 #### GOVERNOR
 
 `string`
 
-CPU frequency governor, for example `ondemand`, `schedutil` or `performance`. When any
-cluster uses `ondemand`, the ondemand tunables apply at boot.
+CPU 调频策略，例如 `ondemand`、`schedutil` 或 `performance`。只要某个 CPU 簇使用 `ondemand`，系统启动时就会应用该策略的调优参数。
 
 #### CPUMIN_POLICY*n*, CPUMAX_POLICY*n*, GOVERNOR_POLICY*n*
 
-`integer` (kHz) for `CPUMIN`/`CPUMAX`, `string` for `GOVERNOR`
+`CPUMIN` 和 `CPUMAX` 为 `integer`（kHz），`GOVERNOR` 为 `string`
 
-Override `CPUMIN`, `CPUMAX` and `GOVERNOR` for one CPU cluster on big.LITTLE SoCs. `<n>` is
-the first CPU of the cluster, as in `/sys/devices/system/cpu/cpufreq/policy<n>`. For
-example, `GOVERNOR_POLICY4=performance` sets the Cortex-A72 cluster of RK3399. The build
-rejects frequencies that are not integers.
+覆盖 big.LITTLE SoC 上某个 CPU 簇的 `CPUMIN`、`CPUMAX` 和 `GOVERNOR` 设置。编号 `<n>` 代表该簇的第一个 CPU，对应 `/sys/devices/system/cpu/cpufreq/policy<n>`。例如，`GOVERNOR_POLICY4=performance` 为 RK3399 的 Cortex-A72 簇设置调频策略。构建会拒绝非整数频率。
 
 #### CPUBOOST
 
-`string` · default: `false`
+`string` · 默认：`false`
 
-- `true`: enable CPU boost at boot
-- `off`: disable CPU boost at boot
-- `false` (default): keep the kernel default
+- `true`：启动时开启 CPU 睿频。
+- `off`：启动时关闭 CPU 睿频。
+- `false`（默认）：保持内核默认设置。
 
-The build writes all CPU frequency values to `/etc/default/cpufrequtils`.
-`armbian-hardware-optimization` applies them at boot, and `armbian-config` can change them.
+构建会将全部 CPU 频率参数写入 `/etc/default/cpufrequtils`。`armbian-hardware-optimization` 会在启动时应用这些参数，也可用 `armbian-config` 修改。
 
-## Software
+## 软件 { #software }
 
 #### SKIP_ARMBIAN_REPO
 
-`boolean` · default: `no`
+`boolean` · 默认：`no`
 
-- `yes`: exclude the Armbian apt repository from the image (`armbian.sources` stays `.disabled`)
-- `no` (default): include the Armbian repo
+- `yes`：镜像不启用 Armbian APT 仓库（`armbian.sources` 保持 `.disabled` 状态）。
+- `no`（默认）：包含 Armbian 软件包仓库。
 
-Builds the image without Armbian's apt repository, so the system sees only the base
-Debian/Ubuntu repositories. Useful when developing a new release before its repository
-exists, or for custom images that must not pull packages from Armbian.
+禁用后，系统只使用基础 Debian 或 Ubuntu 软件包仓库。适合在 Armbian 尚未建立新版仓库时开发新版本，或制作不应安装 Armbian 仓库软件包的镜像。
 
 #### PACKAGE_LIST_BOARD
 
-`space-separated list of packages`
+软件包列表，以空格分隔
 
-Extra packages to install on images for this board, on top of the family and
-distribution defaults.
+在板型系列和发行版默认软件包之外，为这个板型的镜像添加软件包。
 
 #### PACKAGE_LIST_BOARD_REMOVE
 
-`space-separated list of packages`
+软件包列表，以空格分隔
 
-Packages to remove from images for this board.
+在这个板型的镜像中移除的软件包。
 
 #### DESKTOP_AUTOLOGIN
 
-`boolean` · default: `no`
+`boolean` · 默认：`no`
 
-- `yes`: automatically log in to the desktop
-- `no` (default): show the desktop login prompt
+- `yes`：自动登录桌面。
+- `no`（默认）：显示桌面登录提示。
 
-## Deprecated
+## 已弃用的变量 { #deprecated }
 
 #### BOOTCONFIG_LEGACY / BOOTCONFIG_CURRENT / BOOTCONFIG_EDGE
 
-`u-boot identifier`
+U-Boot 配置标识
 
-Per-branch U-Boot defconfig overrides. Deprecated — use [`BOOTCONFIG`](#bootconfig)
-instead.
+按内核分支覆盖 U-Boot defconfig。已弃用，请改用 [`BOOTCONFIG`](#bootconfig)。
 
 #### PACKAGE_LIST_BOARD_DESKTOP / PACKAGE_LIST_BOARD_DESKTOP_REMOVE
 
-`space-separated list of packages`
+软件包列表，以空格分隔
 
-Desktop-only package add/remove lists. Deprecated — use
-[`PACKAGE_LIST_BOARD`](#package_list_board) /
-[`PACKAGE_LIST_BOARD_REMOVE`](#package_list_board_remove) instead.
+只对桌面镜像添加或移除软件包的列表。已弃用，请改用 [`PACKAGE_LIST_BOARD`](#package_list_board) 或 [`PACKAGE_LIST_BOARD_REMOVE`](#package_list_board_remove)。
 
-## Support status
+## 支持状态 { #support-status }
 
-A board's support status is encoded in the extension of its configuration file, and is
-shown at the login prompt:
+板型配置文件的扩展名表示其支持状态。登录提示会显示这一状态：
 
-| File extension | Description |
+| 扩展名 | 说明 |
 |:--|:--|
-| `.conf` | Standard, supported board |
-| `.csc` or `.tvb` | Community creation or no active maintainer |
-| `.wip` | Work in progress |
-| `.eos` | End of life |
+| `.conf` | 有标准支持的开发板 |
+| `.csc` 或 `.tvb` | 社区适配或没有活跃维护者 |
+| `.wip` | 开发中 |
+| `.eos` | 生命周期结束 |
