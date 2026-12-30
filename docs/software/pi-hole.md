@@ -1,7 +1,7 @@
 ---
 title: "Pi-hole"
-seo_title: "Install Pi-hole on Armbian"
-description: "Install and run Pi-hole on Armbian — Pi-hole DNS ad blocker with Unbound support. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Pi-hole"
+description: "在 Armbian 上安装和运行 Pi-hole。提供全网 DNS 广告拦截，支持 Unbound。适用于 ARM64 和 x86 单板计算机。"
 image: /images/PIH001.png
 category: "DNS"
 comments: true
@@ -14,68 +14,68 @@ comments: true
 <!--- section image STOP from tools/include/images/PIH001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://docs.pi-hole.net/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8811`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://docs.pi-hole.net/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8811`
 
 
 <!--- header START from tools/include/markdown/PIH001-header.md --->
-**Pi-hole** is a network-wide ad blocker that acts as a DNS (Domain Name System) sinkhole. It blocks connections to known ad servers, trackers, and malicious domains across all devices in your network, without requiring any browser extensions or client-side software.
+**Pi-hole** 是一款全网广告拦截工具，通过 DNS（域名系统）拦截已知广告服务器、跟踪器和恶意域名。网络内各设备均可使用，无需安装浏览器扩展或客户端软件。
 
-### Pi-hole Explained
+### Pi-hole 工作原理 { #pi-hole-explained }
 
-- **DNS-Based Filtering**
-Pi-hole intercepts DNS queries made by devices on your network. When a domain is requested, Pi-hole checks it against a set of blocklists. If the domain is known to serve ads or track user activity, Pi-hole blocks the request, preventing unwanted content from loading.
+- **基于 DNS 的过滤**
+Pi-hole 接收网络内设备发出的 DNS 查询，并在拦截列表中查找请求的域名。若域名用于投放广告或跟踪用户活动，Pi-hole 会拦截请求，阻止相应内容加载。
 
-- **Customizable Blocklists**
-You can choose from various community-maintained blocklists or add your own. These lists contain domains associated with ads, trackers, malware, or other undesirable content.
+- **可自定义的拦截列表**
+可以使用社区维护的拦截列表，也可以添加自己的规则。列表包含提供广告、跟踪功能、恶意软件或其他不需要内容的域名。
 
-- **Whole-Network Protection**
-Once Pi-hole is configured as your network’s DNS server, all devices - smartphones, laptops, smart TVs, and IoT devices - are automatically protected. No additional configuration or software is required on the individual devices.
+- **全网保护**
+将 Pi-hole 设置为网络的 DNS 服务器后，智能手机、笔记本电脑、智能电视和物联网设备等都会受到保护。各设备无需额外配置或安装软件。
 
-- **Built-in Recursive DNS with Unbound**
-For added privacy and full DNS resolution control, [Unbound](#unbound) is installed and enabled by default during Pi-hole installation. Unbound functions as a local recursive DNS resolver, fetching responses directly from authoritative DNS servers rather than relying on upstream providers. This minimizes third-party exposure and can improve query performance.
+- <a id="unbound"></a>**通过 Unbound 进行递归 DNS 解析**
+为提高隐私保护和 DNS 解析的可控性，安装 Pi-hole 时会默认安装并启用 [Unbound](#unbound)。Unbound 是本地递归 DNS 解析器，直接从权威 DNS 服务器获取响应，减少向第三方 DNS 服务商暴露查询内容，并可能提高查询性能。
 
-- **Web Interface**
-Pi-hole includes a web-based dashboard that provides real-time visibility into DNS activity. The interface allows you to view statistics, manage blocklists, whitelist domains, and configure settings with ease.
+- **网页界面**
+Pi-hole 提供网页仪表板，实时显示 DNS 活动。可以查看统计数据、管理拦截列表、允许指定域名和调整设置。
 
-- **Privacy and Performance Benefits**
-By blocking unwanted domains at the DNS level, Pi-hole reduces page load times, lowers bandwidth usage, and enhances user privacy by preventing tracking scripts and ads from reaching client devices.
+- **隐私与性能**
+在 DNS 层拦截不需要的域名，可以缩短页面加载时间、减少带宽占用，并阻止跟踪脚本和广告到达客户端设备。
 
-- **Platform Compatibility**
-Pi-hole can be installed on a variety of platforms. It runs well on lightweight systems such as **Armbian Minimal**, but is also available as a Docker container and supports deployment on most Linux-based environments.
+- **平台兼容性**
+Pi-hole 可安装在多种平台上，能在 **Armbian Minimal** 等轻量系统中运行，也可以 Docker 容器形式部署，支持大多数 Linux 环境。
 
-Pi-hole offers an effective and centralized way to enhance privacy and reduce unwanted content across your entire network.
+通过 Pi-hole 可以集中保护整个网络内各设备的隐私，并减少不需要的内容。
 
 <!--- header STOP from tools/include/markdown/PIH001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → DNS → Pi-hole**
+安装入口为 **[armbian-config](/config/) → Software → DNS → Pi-hole**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://docs.pi-hole.net/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://docs.pi-hole.net/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd PIH001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/PIH001-footer.md --->
-=== "Access the web interface"
+=== "访问网页界面"
 
-    - Password is set on install and can be adjusted from `armbian-config`
+    - 密码在安装时设置，可以通过 `armbian-config` 修改。
 
 <!--- footer STOP from tools/include/markdown/PIH001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_pi_hole install` |
-| Pi-hole remove | `armbian-config --api module_pi_hole remove` |
-| Pi-hole purge with data folder | `armbian-config --api module_pi_hole purge` |
-| Pi-hole change web admin password | `armbian-config --api module_pi_hole password` |
-| Status | `armbian-config --api module_pi_hole status` |
-| Help | `armbian-config --api module_pi_hole help` |
+| 安装 | `armbian-config --api module_pi_hole install` |
+| 移除 Pi-hole | `armbian-config --api module_pi_hole remove` |
+| 彻底清除 Pi-hole 及数据目录 | `armbian-config --api module_pi_hole purge` |
+| 更改 Pi-hole 网页管理员密码 | `armbian-config --api module_pi_hole password` |
+| 查看状态 | `armbian-config --api module_pi_hole status` |
+| 查看帮助 | `armbian-config --api module_pi_hole help` |
 
 ---
 
-_Part of Armbian's [Network-wide ad blockers servers](/software/dns/) software._
+_本应用归入 Armbian [全网 DNS 广告拦截与解析工具](/software/dns/) 分类。_

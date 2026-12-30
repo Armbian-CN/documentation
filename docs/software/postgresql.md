@@ -1,7 +1,7 @@
 ---
 title: "PostgreSQL"
-seo_title: "Install PostgreSQL on Armbian"
-description: "Install and run PostgreSQL on Armbian — PostgreSQL install. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 PostgreSQL"
+description: "在 Armbian 上安装和运行 PostgreSQL。部署开源的对象关系数据库系统。适用于 ARM64 和 x86 单板计算机。"
 image: /images/PGSQL1.png
 category: "Database"
 comments: true
@@ -14,47 +14,47 @@ comments: true
 <!--- section image STOP from tools/include/images/PGSQL1.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://www.postgresql.org/docs/) · :material-lan-connect:{ title="Access port" } `postgresql://<your.IP>:5432`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://www.postgresql.org/docs/) · :material-lan-connect:{ title="访问端口" } `postgresql://<your.IP>:5432`
 
 
 <!--- header START from tools/include/markdown/PGSQL1-header.md --->
-PostgreSQL is a powerful, open-source object-relational database system known for its robustness, feature richness, and reliability.
+PostgreSQL 是一款开源的对象关系数据库系统，以功能丰富、稳健和可靠著称。
 
-It is designed for everyone, including:
+主要适合以下用户。
 
-- Developers needing advanced SQL support and extensibility.
-- System administrators requiring reliable data storage for mission-critical applications.
-- Enterprises seeking a high-performance, standards-compliant relational database.
+- 需要高级 SQL 功能和扩展能力的开发者。
+- 需要为关键应用提供可靠数据存储的系统管理员。
+- 需要高性能且符合标准的关系数据库的企业。
 
-PostgreSQL offers strong ACID compliance, concurrency, rich data types, full-text search, JSON support, and extensibility through stored procedures and custom functions.  
-It is trusted globally in financial, government, and web-scale applications.
+PostgreSQL 支持 ACID 事务、并发、丰富的数据类型、全文搜索和 JSON，并可通过存储过程和自定义函数扩展。
+它在金融、政府和大规模 Web 应用中广泛使用。
 
-Thanks to its proven architecture and open-source nature, PostgreSQL fits seamlessly in projects of all sizes.
+成熟的架构和开源特性使 PostgreSQL 适用于各种规模的项目。
 
 <!--- header STOP from tools/include/markdown/PGSQL1-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Database → PostgreSQL**
+安装入口为 **[armbian-config](/config/) → Software → Database → PostgreSQL**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://www.postgresql.org/docs/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://www.postgresql.org/docs/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd PGSQL1
 ~~~
 
 
 <!--- footer START from tools/include/markdown/PGSQL1-footer.md --->
-=== "Access to the database"
+=== "访问数据库"
 
-    - Default user: `armbian`
-    - Default password: `armbian`
-    - Default database: `armbian`
+    - 默认用户 `armbian`
+    - 默认密码 `armbian`
+    - 默认数据库 `armbian`
 
-=== "Directories"
+=== "目录"
 
-    - Data directory: `/armbian/postgres/data`
+    - 数据目录 `/armbian/postgres/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f postgres
@@ -63,16 +63,16 @@ armbian-config --cmd PGSQL1
 <!--- footer STOP from tools/include/markdown/PGSQL1-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_postgres install` |
-| PostgreSQL remove | `armbian-config --api module_postgres remove` |
-| PostgreSQL purge with data folder | `armbian-config --api module_postgres purge` |
-| Status | `armbian-config --api module_postgres status` |
-| Help | `armbian-config --api module_postgres help` |
+| 安装 | `armbian-config --api module_postgres install` |
+| 移除 PostgreSQL | `armbian-config --api module_postgres remove` |
+| 彻底清除 PostgreSQL 及数据目录 | `armbian-config --api module_postgres purge` |
+| 查看状态 | `armbian-config --api module_postgres status` |
+| 查看帮助 | `armbian-config --api module_postgres help` |
 
 ---
 
-_Part of Armbian's [SQL database servers and web interface managers](/software/database/) software._
+_本应用归入 Armbian [SQL 数据库服务器与网页管理工具](/software/database/) 分类。_

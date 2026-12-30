@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **77** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **104** 篇。
+共 **181** 篇，未开始 **68** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **113** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -150,7 +150,7 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`duplicati.md`](docs/software/duplicati.md) | Duplicati | Duplicati | 未开始 | — | — | `7078ced` | — |
+| [`duplicati.md`](docs/software/duplicati.md) | Duplicati | Duplicati | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对备份方式、加密说明、目录及清除命令；未执行备份或恢复。 |
 
 ### 容器
 
@@ -163,11 +163,11 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`mariadb.md`](docs/software/mariadb.md) | Mariadb | Mariadb | 未开始 | — | — | `7078ced` | — |
-| [`mysql.md`](docs/software/mysql.md) | MySQL | MySQL | 未开始 | — | — | `7078ced` | — |
-| [`phpmyadmin.md`](docs/software/phpmyadmin.md) | phpMyAdmin | phpMyAdmin | 未开始 | — | — | `7078ced` | — |
-| [`postgresql.md`](docs/software/postgresql.md) | PostgreSQL | PostgreSQL | 未开始 | — | — | `7078ced` | — |
-| [`redis.md`](docs/software/redis.md) | Redis | Redis | 未开始 | — | — | `7078ced` | — |
+| [`mariadb.md`](docs/software/mariadb.md) | Mariadb | Mariadb | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 3307 端口、初始化步骤、配置目录和命令；上游有一句截断，译文保留可确定的内容。 |
+| [`mysql.md`](docs/software/mysql.md) | MySQL | MySQL | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 3306 端口、首次安装设置、数据卷和命令；未实际安装。 |
+| [`phpmyadmin.md`](docs/software/phpmyadmin.md) | phpMyAdmin | phpMyAdmin | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 8071 端口与安装、移除、彻底清除命令；未实际安装。 |
+| [`postgresql.md`](docs/software/postgresql.md) | PostgreSQL | PostgreSQL | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 5432 端口、上游默认凭据、数据目录和命令；未实际安装。 |
+| [`redis.md`](docs/software/redis.md) | Redis | Redis | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 6379 端口、持久化说明、数据目录和命令；未实际安装。 |
 
 ### 开发工具
 
@@ -180,9 +180,9 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`adguardhome.md`](docs/software/adguardhome.md) | AdGuardHome | AdGuardHome | 未开始 | — | — | `7078ced` | — |
-| [`pi-hole.md`](docs/software/pi-hole.md) | Pi-hole | Pi-hole | 未开始 | — | — | `7078ced` | — |
-| [`unbound.md`](docs/software/unbound.md) | Unbound | Unbound | 未开始 | — | — | `7078ced` | — |
+| [`adguardhome.md`](docs/software/adguardhome.md) | AdGuardHome | AdGuardHome | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对端口、DNS 配置和目录；原 remove 标签注明包含数据目录，未验证数据清除行为。 |
+| [`pi-hole.md`](docs/software/pi-hole.md) | Pi-hole | Pi-hole | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 DNS 过滤、管理入口和清除命令；补上同页 #unbound 缺失锚点，未实际部署。 |
+| [`unbound.md`](docs/software/unbound.md) | Unbound | Unbound | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 上游访问地址显示 5335，正文列默认 DNS 端口 8053。按原文分别保留，未验证端口映射。 |
 
 ### 下载工具
 

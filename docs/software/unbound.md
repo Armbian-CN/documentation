@@ -1,7 +1,7 @@
 ---
 title: "Unbound"
-seo_title: "Install Unbound on Armbian"
-description: "Install and run Unbound on Armbian — Unbound caching DNS resolver. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Unbound"
+description: "在 Armbian 上安装和运行 Unbound。使用支持缓存的递归 DNS 解析器。适用于 ARM64 和 x86 单板计算机。"
 image: /images/UNB001.png
 category: "DNS"
 comments: true
@@ -14,34 +14,34 @@ comments: true
 <!--- section image STOP from tools/include/images/UNB001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://unbound.docs.nlnetlabs.nl/en/latest/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:5335`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://unbound.docs.nlnetlabs.nl/en/latest/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:5335`
 
 
 <!--- header START from tools/include/markdown/UNB001-header.md --->
-Unbound is a high-performance, open-source DNS resolver. It primarily serves to resolve domain names into IP addresses for devices on a network. Unlike regular DNS servers, Unbound performs DNS lookups directly and securely, providing features like DNSSEC validation (ensuring data integrity) and privacy protections. It's often used to improve speed, security, and privacy by resolving queries locally rather than relying on external DNS services.
+Unbound 是一款高性能开源 DNS 解析器，主要为网络内的设备将域名解析为 IP 地址。它可以直接、安全地执行 DNS 查询，支持通过 DNSSEC 验证数据完整性，并提供隐私保护。在本地解析查询可以减少对外部 DNS 服务的依赖，并有助于改善速度、安全性和隐私。
 <!--- header STOP from tools/include/markdown/UNB001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → DNS → Unbound**
+安装入口为 **[armbian-config](/config/) → Software → DNS → Unbound**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://unbound.docs.nlnetlabs.nl/en/latest/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://unbound.docs.nlnetlabs.nl/en/latest/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd UNB001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/UNB001-footer.md --->
-=== "Default DNS port"
+=== "默认 DNS 端口"
 
-    - Default DNS port: 8053
+    - 默认 DNS 端口为 8053。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/unbound/`
-    - Configuration directory: `/armbian/unbound/`
+    - 安装目录 `/armbian/unbound/`
+    - 配置目录 `/armbian/unbound/`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f unbound
@@ -50,16 +50,16 @@ armbian-config --cmd UNB001
 <!--- footer STOP from tools/include/markdown/UNB001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_unbound install` |
-| Unbound remove | `armbian-config --api module_unbound remove` |
-| Unbound purge with data folder | `armbian-config --api module_unbound purge` |
-| Status | `armbian-config --api module_unbound status` |
-| Help | `armbian-config --api module_unbound help` |
+| 安装 | `armbian-config --api module_unbound install` |
+| 移除 Unbound | `armbian-config --api module_unbound remove` |
+| 彻底清除 Unbound 及数据目录 | `armbian-config --api module_unbound purge` |
+| 查看状态 | `armbian-config --api module_unbound status` |
+| 查看帮助 | `armbian-config --api module_unbound help` |
 
 ---
 
-_Part of Armbian's [Network-wide ad blockers servers](/software/dns/) software._
+_本应用归入 Armbian [全网 DNS 广告拦截与解析工具](/software/dns/) 分类。_

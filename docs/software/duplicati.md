@@ -1,7 +1,7 @@
 ---
 title: "Duplicati"
-seo_title: "Install Duplicati on Armbian"
-description: "Install and run Duplicati on Armbian — Duplicati install. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Duplicati"
+description: "在 Armbian 上安装和运行 Duplicati。通过网页安排、加密与恢复备份。适用于 ARM64 和 x86 单板计算机。"
 image: /images/DPL001.png
 category: "Backup"
 comments: true
@@ -14,41 +14,41 @@ comments: true
 <!--- section image STOP from tools/include/images/DPL001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://prev-docs.duplicati.com/en/latest/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8200`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://prev-docs.duplicati.com/en/latest/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8200`
 
 
 <!--- header START from tools/include/markdown/DPL001-header.md --->
-Duplicati is a versatile and secure backup tool designed for everyone, including:
+Duplicati 是一款通用的安全备份工具，适合以下用户。
 
-- Users new to backup systems who need a simple and reliable solution.
-- Experienced users who want full control over encrypted backups and storage destinations.
-- System administrators who require automated, encrypted backups across multiple platforms.
+- 刚开始使用备份系统，需要简单可靠方案的用户。
+- 希望自行管理加密备份和存储位置的有经验用户。
+- 需要在多个平台上执行自动加密备份的系统管理员。
 
-Duplicati offers powerful features such as strong AES-256 encryption, backup scheduling, and flexible storage support (local folders, NAS, cloud providers like Google Drive, Dropbox, S3, and more).  
-Through its web-based interface, users can easily configure, monitor, and restore backups from any browser.
+Duplicati 支持 AES-256 加密、定时备份及多种存储目标，包括本地目录、NAS、Google Drive、Dropbox、S3 等。
+用户可通过浏览器配置、监控和恢复备份。
 
-Thanks to Duplicati’s smart design — working through standard protocols and containerized deployment — it fits seamlessly into any environment, from personal setups to enterprise infrastructures.
+Duplicati 使用标准协议并支持容器部署，可用于个人设备和企业基础设施等不同环境。
 
 <!--- header STOP from tools/include/markdown/DPL001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Backup → Duplicati**
+安装入口为 **[armbian-config](/config/) → Software → Backup → Duplicati**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://prev-docs.duplicati.com/en/latest/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://prev-docs.duplicati.com/en/latest/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd DPL001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/DPL001-footer.md --->
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/duplicati`
-    - Configuration directory: `/armbian/duplicati/config`
-    - Backup target directory: `/armbian/duplicati/backups`
+    - 安装目录 `/armbian/duplicati`
+    - 配置目录 `/armbian/duplicati/config`
+    - 备份目标目录 `/armbian/duplicati/backups`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f duplicati
@@ -57,16 +57,16 @@ armbian-config --cmd DPL001
 <!--- footer STOP from tools/include/markdown/DPL001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_duplicati install` |
-| Duplicati remove | `armbian-config --api module_duplicati remove` |
-| Duplicati purge with data folder | `armbian-config --api module_duplicati purge` |
-| Status | `armbian-config --api module_duplicati status` |
-| Help | `armbian-config --api module_duplicati help` |
+| 安装 | `armbian-config --api module_duplicati install` |
+| 移除 Duplicati | `armbian-config --api module_duplicati remove` |
+| 彻底清除 Duplicati 及数据目录 | `armbian-config --api module_duplicati purge` |
+| 查看状态 | `armbian-config --api module_duplicati status` |
+| 查看帮助 | `armbian-config --api module_duplicati help` |
 
 ---
 
-_Part of Armbian's [Backup solutions for your data](/software/backup/) software._
+_本应用归入 Armbian [数据备份工具](/software/backup/) 分类。_
