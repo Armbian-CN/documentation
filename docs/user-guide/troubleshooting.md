@@ -1,112 +1,112 @@
 ---
-seo_title: "Armbian troubleshooting: boot, power & SD card issues"
-description: "Armbian hardware troubleshooting for single-board computers: diagnose boot failures, freezes, crashes and USB issues caused by power supply or SD card problems."
+seo_title: "Armbian 故障排除：启动、电源和 SD 卡问题"
+description: "面向 Armbian 单板计算机的硬件故障排查指南，涵盖电源或 SD 卡导致的启动失败、卡死、崩溃和 USB 问题。"
 ---
 
-# Hardware troubleshooting guide
+# 硬件故障排查指南 { #hardware-troubleshooting-guide }
 
-First aid video guide:
+快速排查视频：
 <iframe width="560" height="315" src="https://www.youtube.com/embed/UpVMO7gbnYM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-If you are experiencing at least one of these problems:
+如果遇到以下任一问题：
 
-- board does not boot
-- board freezes, crashes or reboots randomly or when connecting USB devices
-- plugged in USB devices are not detected (not listed in `lsusb` output)
-- error changing the root password at first boot (Authentication token manipulation error)
-- error installing or updating packages due to read-only file system
+- 开发板无法启动
+- 开发板随机卡死、崩溃或重启，或在接入 USB 设备时出现这些问题
+- 无法识别接入的 USB 设备，`lsusb` 输出中没有列出该设备
+- 首次启动时修改 root 密码失败，提示 `Authentication token manipulation error`
+- 文件系统只读，导致软件包无法安装或更新
 
-and you are using a stable Armbian image, then most likely you have one of two common problems - **powering issue** or **SD card issue**.
+如果使用的是 Armbian 稳定版镜像，应优先排查两类常见故障：**供电问题**和 **SD 卡问题**。
 
-Note that
+排查时请注意：
 
-- _"I know that my power supply is good", "it worked yesterday", "it works with a different device",_ etc. are **not objective reasons** to skip powering related diagnostics
-- _"I know that my SD card is good", "it worked yesterday", "it works with a different device",_ etc. are **not objective reasons** to skip storage related diagnostics
-- undervoltage can cause symptoms related to SD card problems such as filesystem corruptions and data loss, so powering has to be checked first
-
-
-## Powering notes
-
-- Most boards, even ones fitted with PMIC (power management integrated circuit) do not have any measures to react to undervoltage that could prevent instability
-- It does not matter what voltage your power supply outputs, it matters what voltage will reach the onboard voltage regulators
-- Peak power consumption of popular boards can vary from 0.9A at 5V (H3 based Orange Pi PC) to 1.7A at 5V (RK3288 based Tinkerboard), both without any attached peripherials like USB devices
-- Due to the Ohm's law voltage drop due to cable and connector resistance will be proportional to the electric current, so most of the time problems will be experienced at current spikes caused by CPU load or peripherials like spinning up HDDs
+- 「电源没问题」「昨天还能用」「接其他设备能用」都不足以排除供电故障。
+- 「SD 卡没问题」「昨天还能用」「换一台设备就能用」都不足以排除存储故障。
+- 欠压也会引起文件系统损坏和数据丢失等看似与 SD 卡有关的问题，因此应先检查供电。
 
 
-### Power supply
+## 供电注意事项 { #powering-notes }
 
-- Cheap phone chargers may not provide the current listed on their label, especially for long time periods
-- Some cheap phone chargers don't have proper feedback based stabilization, so output voltage may change depending on load
-- Power supplies will degrade over time (especially when working 24/7)
-- Some problems like degraded output filtering capacitors cannot be diagnosed even with a multimeter because of the non-linear voltage form
-
-
-### Cable
-
-- The longer and thinner the cable - the higher its resistance - the greater the voltage drop will be under load
-- Even thick looking cable can have thin wires inside, so do not trust the outside cable diameter
+- 大多数开发板即使装有 PMIC（电源管理集成电路），也没有能在欠压时避免运行不稳定的保护措施。
+- 应关注实际到达板载稳压器的电压。线缆和连接器会使它低于电源的输出电压。
+- 即使未接 USB 等外设，不同开发板的峰值电流也可能相差很大，例如 H3 版 Orange Pi PC 在 5 V 下约为 0.9 A，RK3288 版 Tinkerboard 在 5 V 下约为 1.7 A。
+- 根据欧姆定律，线缆和连接器电阻造成的压降与电流成正比，因此问题常出现在 CPU 负载上升或外设启动的电流峰值期间，例如硬盘开始转动时。
 
 
-### Connector
+### 电源 { #power-supply }
 
-- MicroUSB connector is rated for the maximum current of 1.8A, but even this number cannot be guaranteed. Trying to pass larger current (even momentarily) may result in a voltage dropping below USB specifications
-- Most of the boards can also be powered through GPIO pins. This can be used to bypass the microUSB connector and thus to improve stability
-
-
-## SD card
-
-- A SD card is a complex storage device with an embedded controller that processes read, erase and write operations, wear leveling, error and corruption detection, but it does not provide any diagnostic protocols like S.M.A.R.T.
-- SD cards will degrade over time and may fail in the end in different ways - become completely or partially read-only or cause a silent data corruption
+- 廉价手机充电器可能无法达到标称电流，尤其是在长时间运行时。
+- 有些廉价充电器缺少良好的反馈稳压，输出电压可能随负载变化。
+- 电源会随时间老化，全天候运行时尤其明显。
+- 输出滤波电容老化等问题可能产生非线性电压波形，即使用万用表也不一定能诊断出来。
 
 
-### SD card brand
+### 线缆 { #cable }
 
-- Based on current prices and performance tests done by Armbian users Samsung Evo, Samsung Evo Plus and Sandisk Ultra cards are recommended
-- Other good alternatives may be added to this page in the future
-
-
-### SD card size and speed class
-
-- SD card speed class and size does not influence the reliability directly, but larger size means larger amount of lifetime data written, even if you are using 10-20% of the cards space
+- 线缆越长、导线越细，电阻就越大，带负载时的压降也越大。
+- 外观粗壮的线缆内部也可能使用细导线，判断时不能只看外径。
 
 
-### SD card testing
+### 连接器 { #connector }
 
-- There are many fake SD card around. eBay and Amazon Marketplace are notorious for selling fakes, but sometimes even reputable retailers get fooled.
-- Most commonly low capacity cards will be reprogrammed to appear as bigger, but any files written beyond the true capacity will be lost or corrupted.
-- We recommend to always [test the capacity of each new SD cards using f3](https://fight-flash-fraud.readthedocs.io/en/latest/usage.html).
-
-
-### Writing images to the SD card
-
-- If you wrote an image to the card it does not mean that it was written successfully without any errors
-- so always verify images after write using some tools like _balenaEtcher_ which is currently the only popular and cross-platform tool that does mandatory verify on write (more lightweight alternatives may be added to this page in the future)
-- "Check for bad blocks" function available in some tools is mostly useless when dealing with SD cards
-- Note that _balenaEtcher_ verifies only 1-2GB that are occupied by the initial unresized image, it does not verify the whole SD card
+- MicroUSB 连接器的额定最大电流为 1.8 A，但实际使用中未必能达到。即使短时超过这一电流，也可能使电压降到 USB 规范允许的范围以下。
+- 多数开发板也可以通过 GPIO 引脚供电，绕过 MicroUSB 接口以改善稳定性。
 
 
-## Network
+## SD 卡 { #sd-card }
+
+- SD 卡内置控制器，负责读、擦除、写入、磨损均衡，以及检测错误和损坏，但通常不提供 S.M.A.R.T. 一类的诊断协议。
+- SD 卡会随时间老化，最终故障可能表现为部分或全部只读，也可能表现为无提示的数据损坏。
 
 
-### MAC Address Conflicts
+### SD 卡品牌 { #sd-card-brand }
 
-If you experience strange network problems, especially if you are running several of these SOC-boards with the same operating system, then the problems may be sourced by not having a real hardware MAC address. The operating systems try to generate a hardware MAC address from the CPUid, but what if that SOC has no CPUid either?
+- 根据价格和 Armbian 用户的性能测试，原文推荐 Samsung Evo、Samsung Evo Plus 和 SanDisk Ultra。
+- 今后可能会补充其他可选型号。
 
-Then you have to do it manually. Depending on system and network installation, there are several possibilities:
 
-- the preferred way: change `/boot/armbianEnv.txt` and add a line:
+### SD 卡容量和速度等级 { #sd-card-size-and-speed-class }
+
+- 容量和速度等级不会直接决定可靠性。即使只用到卡的 10% 至 20%，较大的容量通常也意味着寿命内可写入更多数据。
+
+
+### 测试 SD 卡 { #sd-card-testing }
+
+- 市面上存在许多假卡，尤其应留意 eBay 和 Amazon Marketplace，信誉较好的零售商也可能受骗。
+- 常见手法是修改低容量卡，使它显示为更大的容量。超出实际容量写入的文件会丢失或损坏。
+- 建议对每张新卡都[使用 f3 测试实际容量](https://fight-flash-fraud.readthedocs.io/en/latest/usage.html)。
+
+
+### 将镜像写入 SD 卡 { #writing-images-to-the-sd-card }
+
+- 写入工具报告完成后，数据仍可能有错误。
+- 每次写入后都应校验镜像。当前推荐使用写入后自动校验的 [Armbian Imager](../getting-started/writing-the-image.md#flash-to-sd-card)。英文原文在此以 balenaEtcher 为例，关于该工具的当前建议请参阅[写入镜像](../getting-started/writing-the-image.md#flash-to-sd-card)。
+- 部分工具提供的「检查坏块」功能对 SD 卡通常帮助不大。
+- _balenaEtcher_ 仅校验未扩容的初始镜像占用的 1 至 2 GB，不会检查整张 SD 卡。
+
+
+## 网络 { #network }
+
+
+### MAC 地址冲突 { #mac-address-conflicts }
+
+如果遇到异常网络问题，特别是多台使用同一操作系统的开发板同时运行时，原因可能是没有实际的硬件 MAC 地址。操作系统通常尝试根据 CPUid 生成 MAC 地址，但有些 SoC 连 CPUid 也没有。
+
+这时需要手动设置 MAC 地址。请根据系统和网络管理方式选择下列方法：
+
+- 优先编辑 `/boot/armbianEnv.txt`，添加以下一行：
 
         ethaddr=XX:XX:XX:XX:XX:XX
 
-but that file is interpreted by u-boot, which happens early in boot process, but not every u-boot is able to read that file.
+该文件由 U-Boot 在早期启动阶段读取，但部分 U-Boot 版本不支持这个文件。
 
-- next possibility to set mac-address is changing network configuration. On systems with **ifupdown** you can do that by changing `/etc/network/interfaces`. Add these lines:
+- 如果系统使用 **ifupdown**，可以编辑 `/etc/network/interfaces`，添加以下配置：
 
         auto eth0
         iface eth0 inet dhcp
             hwaddress ether XX:XX:XX:XX:XX:XX
 
-- if the above does not work, then your network is probably controlled by **Network-manager** . In directory `/etc/Networkmanager/system-connections` is a file `Wired connection 1.nmconnection`. Change entry _cloned-mac-address_ of group **[ethernet]** :
+- 如果以上方法无效，系统可能使用 **NetworkManager**。在默认目录 `/etc/NetworkManager/system-connections/` 中找到该有线连接对应的配置文件（例如 `Wired connection 1.nmconnection`），修改 `[ethernet]` 段的 `cloned-mac-address`。目录名区分大小写，参见 [NetworkManager 的 keyfile 文档](https://networkmanager.dev/docs/api/latest/nm-settings-keyfile.html)。
 
         [connection]
         id=Wired connection 1
@@ -116,39 +116,39 @@ but that file is interpreted by u-boot, which happens early in boot process, but
         cloned-mac-address=XX:XX:XX:XX:XX:XX
 
 
-## Video
+## 视频输出 { #video }
 
 
-### No Screen on 4k Resolution
+### 4K 分辨率下无画面 { #no-screen-on-4k-resolution }
 
-Some combination of boards/kernel versions does not support 4k resolution. This may cause black screen on connecting the board to 4k resolution devices. A workaround to solve this without changing the kernel is forcing the video mode to 1080p. Add this directive to the `/boot/armbianEnv.txt` and reboot your system:
+某些开发板与内核版本的组合不支持 4K，连接 4K 显示设备时可能黑屏。可以在不更换内核的情况下强制使用 1080p。在 `/boot/armbianEnv.txt` 中加入以下配置，然后重启：
 
     extraargs=video=HDMI-A-1:1920x1080@60
 
- - Despite of this config, some apps may try to use 4k resolution, example: _Retroarch_. In this case you have to change app configuration to use the 1080p resolution.
+ - 某些应用（例如 _Retroarch_）仍可能尝试使用 4K。此时还需要在应用中将分辨率设为 1080p。
 
- - To edit files without video you could connect to the board using ssh. Other option is mount the sd card in another device.
-
-
-## Board configuration
-
-- Some boards require the setup of the correct device tree file or they will not boot. Check the board specific documentation for details.
+ - 无画面时，可以通过 SSH 登录开发板编辑文件，或在其他设备上挂载 SD 卡。
 
 
-## Recovery
+## 开发板配置 { #board-configuration }
 
-In 95 percent of all cases it is either a faulty/fraud/counterfeit [SD card](#sd-card) or an [insufficient power supply](#power-supply) that is causing all sorts of _does not work_ issues! So, please, make sure you checked the sections above before proceeding.
-
-The following options are presented in (more or less) increasing levels of despair.  But keep heart!  :)  And proceed in order.
+- 某些开发板需要正确的设备树文件才能启动。具体要求请查看该板型的文档。
 
 
-### U-Boot Shell Access
+## 恢复 { #recovery }
 
-If you broke the system you can try to get in this way.  You have to get to u-boot command prompt, using either a serial adapter or monitor and usb keyboard.
+上游文档估计，约 95% 的此类故障来自损坏或造假的 [SD 卡](#sd-card)，或者[供电不足](#power-supply)。尝试恢复之前，请先完成前面的检查。
 
-- Note: USB support in u-boot is currently not enabled on all H3 boards.
+以下方法大致按操作难度排列，请按顺序尝试。示例采用旧版开发板和系统环境，恢复前请核对板型、内核、分区及软件包版本。
 
-After switching power on or rebooting, when u-boot loads up, press some key on the keyboard (or send some key presses via terminal) to abort default boot sequence and get to the command prompt:
+
+### 进入 U-Boot 命令行 { #u-boot-shell-access }
+
+系统损坏后，可以尝试使用串口适配器，或连接显示器和 USB 键盘，进入 U-Boot 命令行。
+
+- 注意：部分 H3 开发板的 U-Boot 未启用 USB 支持。
+
+上电或重启后，在 U-Boot 加载期间按键盘上的任意键，或从串口终端发送按键，以中断自动启动并进入命令提示符：
 
 ``` console
 U-Boot SPL 2015.07-dirty (Oct 01 2015 - 15:05:21)
@@ -157,23 +157,23 @@ Hit any key to stop autoboot:  0
 sunxi#
 ```
 
-Enter the following commands, replacing root device path if necessary.
+输入以下命令，必要时替换根设备路径。
 
-- Note: these are for booting with mainline kernel; check `boot.cmd` for your device for commands related to legacy kernel.
+- 注意：以下命令用于启动主线内核。如需启动旧版内核，请参阅设备的 `boot.cmd`。
 
-For serial:
+使用串口时：
 
 ``` console
 sunxi# setenv bootargs init=/bin/bash root=/dev/mmcblk0p1 rootwait console=ttyS0,115200
 ```
 
-For monitor:
+使用显示器时：
 
 ``` console
 sunxi# setenv bootargs init=/bin/bash root=/dev/mmcblk0p1 rootwait console=tty1
 ```
 
-Then:
+然后运行：
 
 ``` console
 sunxi# ext4load mmc 0 0x49000000 /boot/dtb/${fdtfile}
@@ -182,26 +182,26 @@ sunxi# env set fdt_high ffffffff
 sunxi# bootz 0x46000000 - 0x49000000
 ```
 
-System should eventually boot to bash shell:
+系统最终应进入 Bash：
 
 ``` console
 root@host:/#
 ```
 
-Now you can try to fix your broken system.
+现在可以尝试修复系统。
 
 
-### Replacing /boot
+### 替换 `/boot` { #replacing-boot }
 
-When something goes terribly wrong and you are not able to boot the system (and cannot gain access via u-boot as outlined above), this is the way to proceed.  You will need some Debian based Linux machine where you can mount the failed SD card.  With this procedure you will reinstall the kernel and hardware settings.  In most cases this should be enough to unbrick the board.
+如果系统无法启动，且不能通过上述方式进入 U-Boot，可将故障 SD 卡挂载到另一台基于 Debian 的 Linux 机器上。以下流程会重新安装内核和硬件配置，多数情况下可以使开发板恢复启动。
 
-It is recommended to issue a filesystem check before mounting.  Replace `X` and `Y` below with your device and partition(s), respectively (if not a flash based device, it may even be `/dev/sdXY`, etc).
+建议在挂载前先检查文件系统。将示例中的 `X` 和 `Y` 替换为实际设备和分区编号。如果不是闪存设备，设备路径也可能类似 `/dev/sdXY`。
 
 ``` console
 / # fsck /dev/mmcblkXpY -f
 ```
 	
-Mount the SD card.
+挂载 SD 卡：
 
 ``` console
 / # cd /mnt
@@ -209,9 +209,9 @@ Mount the SD card.
 /mnt # mount /dev/mmcblkXpY /mnt/sdcard
 ```
 
-Make another temporary directory somewhere else (in our example `~/tmp/recovery`) and download the Linux root, kernel, firmware and dtb packages for your board and currently used OS.
+在其他位置创建临时目录（示例为 `~/tmp/recovery`），然后下载与开发板和当前系统匹配的 Linux 根文件系统、内核、固件和设备树软件包。
 
-- Note: This example is only for **Nanopi Neo 2** with **Ubuntu Focal**, **current** kernel (mainline) and **Armbian 20.08.13** firmware.  Alter package names according to your device name, SOC-family, kernel and firmware version!
+- 注意：以下示例仅适用于运行 **Ubuntu Focal**、**current** 主线内核和 **Armbian 20.08.13** 固件的 **Nanopi Neo 2**。请根据开发板名称、SoC 系列、内核和固件版本调整软件包名。
 
 ``` console
 /mnt $ cd
@@ -231,13 +231,13 @@ Make another temporary directory somewhere else (in our example `~/tmp/recovery`
 ~/tmp/recovery $ wget https://apt.armbian.com/pool/main/l/linux-5.8.16-sunxi64/linux-dtb-current-sunxi64_20.08.13_arm64.deb
 ```
 
-Extract all the Debian packages (`.deb` files) to the mounted sd card.
+将所有 Debian 软件包（`.deb` 文件）解包到已挂载的 SD 卡：
 
 ``` console
 ~/tmp/recovery # for f in *.deb; do dpkg -x $f /mnt/sdcard; done
 ```
 
-Navigate to `/mnt/sdcard/boot` and create symlinks:
+进入 `/mnt/sdcard/boot` 并创建符号链接：
 
 ``` console
 ~/tmp/recovery # cd /mnt/sdcard/boot
@@ -246,11 +246,11 @@ Navigate to `/mnt/sdcard/boot` and create symlinks:
 /mnt/sdcard/boot # ln -s dtb-5.8.16 dtb
 ```
 
-If you upgrade from some very old build, you might need to update your boot script.
+如果从很早的版本升级，可能还需要更新启动脚本。
 
-- Note: The following example is for Allwinner boards.
+- 注意：以下示例适用于 Allwinner 开发板。
 
-- Note: You will need a `u-boot-tools` package on your host system.
+- 注意：宿主机需要安装 `u-boot-tools` 软件包。
 
 ``` console
 /mnt/sdcard/boot # wget https://raw.githubusercontent.com/armbian/build/master/config/bootscripts/boot-sunxi.cmd
@@ -258,19 +258,19 @@ If you upgrade from some very old build, you might need to update your boot scri
 /mnt/sdcard/boot # mkimage -C none -A arm -T script -d boot.cmd boot.scr
 ```
 
-Unmount SD card.
+卸载 SD 卡：
 
 ``` console
 /mnt/sdcard/boot # cd /
 / # umount /mnt/sdcard
 ```
 
-Move it to the board and power on.  Check serial output for errors if problems persist.
+将 SD 卡装回开发板并上电。如果问题仍然存在，请查看串口输出。
 
 
-### Flashing boot loader
+### 写入引导加载程序 { #flashing-boot-loader }
 
-Sometimes we need to flash boot loader from some other Linux. Attach an SD card reader with your SD card and proceed this way:
+有时需要在另一台 Linux 机器上写入引导加载程序。将装有 SD 卡的读卡器连接到这台机器，再执行以下操作：
 
 ``` console
 /mnt $ cd
@@ -282,4 +282,4 @@ Sometimes we need to flash boot loader from some other Linux. Attach an SD card 
 ~ $ write_uboot_platform pack/usr/lib/linux-u-boot-nanopineo2-current /dev/XXX # replace XXX with the actual device /dev/sdb
 ```
 
-Move it to the board and power on.  Check serial output for errors if problems persist.
+将 SD 卡装回开发板并上电。如果问题仍然存在，请查看串口输出。

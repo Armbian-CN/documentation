@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **181** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **0** 篇。
+共 **181** 篇，未开始 **178** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **3** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -69,7 +69,7 @@
 | [`armbian-vs-debian-and-ubuntu.md`](docs/getting-started/armbian-vs-debian-and-ubuntu.md) | Armbian vs Debian & Ubuntu | Armbian 与 Debian、Ubuntu | 未开始 | — | — | `7078ced` | — |
 | [`choosing-an-image.md`](docs/getting-started/choosing-an-image.md) | Choosing an image | 选择镜像 | 未开始 | — | — | `7078ced` | — |
 | [`sd-cards.md`](docs/getting-started/sd-cards.md) | Choosing an SD card | 选择 SD 卡 | 未开始 | — | — | `7078ced` | — |
-| [`writing-the-image.md`](docs/getting-started/writing-the-image.md) | Writing the image to your media | 写入镜像 | 未开始 | — | — | `7078ced` | — |
+| [`writing-the-image.md`](docs/getting-started/writing-the-image.md) | Writing the image to your media | 写入镜像 | 已完成 | 2026-12-30 | 2026-12-31 | `7078ced` | 术语和步骤已核对，EDL 线缆说明已按厂商文档修订，未做板卡实测 |
 | [`first-boot-and-login.md`](docs/getting-started/first-boot-and-login.md) | First boot and login | 首次启动与登录 | 未开始 | — | — | `7078ced` | — |
 | [`first-steps.md`](docs/getting-started/first-steps.md) | First steps | 登录后的配置 | 未开始 | — | — | `7078ced` | — |
 | [`install-to-internal-storage.md`](docs/getting-started/install-to-internal-storage.md) | Installing to internal storage | 安装到内部存储 | 未开始 | — | — | `7078ced` | — |
@@ -81,12 +81,12 @@
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [`advanced-configuration.md`](docs/user-guide/advanced-configuration.md) | Advanced features and tasks | 高级配置 | 未开始 | — | — | `7078ced` | — |
-| [`networking.md`](docs/user-guide/networking.md) | CLI and desktop images | 网络配置 | 未开始 | — | — | `7078ced` | — |
+| [`networking.md`](docs/user-guide/networking.md) | CLI and desktop images | 网络配置 | 已完成 | 2026-12-30 | 2026-12-31 | `7078ced` | Netplan 合并与试用步骤已按官方文档校对，YAML 语法已检查，未做设备实测 |
 | [`autoconfig.md`](docs/user-guide/autoconfig.md) | Automatic first boot configuration | 首次启动配置 | 未开始 | — | — | `7078ced` | — |
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`troubleshooting.md`](docs/user-guide/troubleshooting.md) | Hardware troubleshooting guide | 故障排除与恢复 | 未开始 | — | — | `7078ced` | — |
+| [`troubleshooting.md`](docs/user-guide/troubleshooting.md) | Hardware troubleshooting guide | 故障排除与恢复 | 已完成 | 2026-12-30 | 2026-12-31 | `7078ced` | 已更正 NetworkManager 路径并统一写入工具建议，旧版恢复命令未实测 |
 | [`faq.md`](docs/user-guide/faq.md) | Frequently asked questions | 常见问题 | 未开始 | — | — | `7078ced` | — |
 
 ---

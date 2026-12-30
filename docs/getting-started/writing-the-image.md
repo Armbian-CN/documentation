@@ -1,49 +1,49 @@
 ---
-title: Writing the image to media
-seo_title: "Flash Armbian to an SD card or USB"
-description: "Write an Armbian image to an SD card with Armbian Imager, or flash it straight to a board's internal eMMC, UFS or SPI storage over USB."
+title: 将镜像写入存储介质
+seo_title: "将 Armbian 写入 SD 卡或 USB 存储设备"
+description: "使用 Armbian Imager 将镜像写入 SD 卡，或通过 USB 将镜像直接写入开发板内置的 eMMC、UFS 或 SPI 存储。"
 ---
-# Writing the image to your media
+# 将镜像写入存储介质 { #writing-the-image-to-your-media }
 
-There are multiple ways to deploy the image to your board. The easiest and most common option is to write the Armbian Image to your SD-Card.
+有多种方式可以在开发板上部署 Armbian 镜像。最简单也最常见的是将镜像写入 SD 卡。
 
-## Flash to SD Card
+## 写入 SD 卡 { #flash-to-sd-card }
 
-Use **[Armbian Imager](https://imager.armbian.com/)** to flash the image.
+使用 **[Armbian Imager](https://imager.armbian.com/)** 写入镜像。
 
-Armbian Imager can:
+Armbian Imager 支持以下功能：
 
-- download official Armbian images
-- flash **already downloaded `.img`, `.img.xz`, or custom images**
-- automatically verify written data
-- protect your system disks from accidental overwrite
+- 下载官方 Armbian 镜像
+- 写入已下载的 **`.img`、`.img.xz` 或自定义镜像**
+- 自动校验写入的数据
+- 防止误覆盖系统磁盘
 
-Steps:
+操作步骤：
 
-1. Install and open **Armbian Imager**
-2. Select your board or choose a local/custom image
-3. Select your SD card or USB drive
-4. Flash and wait for verification to finish
+1. 安装并打开 **Armbian Imager**。
+2. 选择开发板，或选择本地镜像或自定义镜像。
+3. 选择 SD 卡或 USB 存储设备。
+4. 写入镜像并等待校验完成。
 
-!!! warning "Other tools"
+!!! warning "使用其他工具"
 
-    We are aware that many programs can be used for this step. However, tools without proper verification and safe target selection can hide problems such as bad cards, faulty readers, partial writes, or accidentally selecting the wrong drive. These issues have caused too many avoidable error reports.
+    有多种工具可以写入镜像。缺少可靠的写入校验和目标选择保护时，可能无法发现 SD 卡损坏、读卡器故障、写入不完整或选错驱动器等问题。这些问题已导致许多本可避免的错误报告。
 
-    For this reason, **Armbian Imager is the recommended tool**.
+    因此，**推荐使用 Armbian Imager**。
 
-    Due to reports of image corruption caused by decompression issues, [balenaEtcher](https://www.balena.io/etcher/) is not recommended.
+    由于有人报告 [balenaEtcher](https://www.balena.io/etcher/) 的解压问题会导致镜像损坏，因此不建议使用它。
 
-## Flash to Internal Memory
+## 写入内置存储 { #flash-to-internal-memory }
 
-Flash to Internal Memory allows you to write Armbian image directly to the device’s built‑in storage. This process completely replaces the existing system and erases all current data on the target drive. Use with caution, as once started, the operation cannot be undone.
+可以将 Armbian 镜像直接写入设备的内置存储。此操作会完全替换现有系统，并清除目标存储中的全部数据。一旦开始就无法撤销，请谨慎操作。
 
-### Rockchip
+### 瑞芯微（Rockchip） { #rockchip }
 
-When a Rockchip device is placed into **Maskrom mode**, you can use `rkdeveloptool` to flash an image directly to its internal storage (**eMMC**, **UFS**, or **SPI**) over USB.
+将瑞芯微（Rockchip）开发板切换到 **Maskrom 模式**后，可以通过 USB 使用 `rkdeveloptool` 将镜像写入内置的 **eMMC**、**UFS** 或 **SPI** 存储。
 
 === "Debian"
 
-    Install requirements for `rkdeveloptool`
+    安装 `rkdeveloptool` 的依赖：
 
     ``` bash
     sudo apt-get update
@@ -51,7 +51,7 @@ When a Rockchip device is placed into **Maskrom mode**, you can use `rkdevelopto
     sudo apt-get install -y libudev-dev libusb-1.0-0-dev dh-autoreconf pkg-config libusb-1.0
     ```
 
-    Download & Compile `rkdeveloptool`
+    下载并编译 `rkdeveloptool`：
 
     ``` bash
     git clone https://github.com/rockchip-linux/rkdeveloptool
@@ -61,23 +61,23 @@ When a Rockchip device is placed into **Maskrom mode**, you can use `rkdevelopto
     make -j $(nproc)
     ```
 
-    Optionally install `rkdeveloptool` systemwide:
+    如需在系统范围内安装 `rkdeveloptool`：
 
     ``` bash
     sudo cp rkdeveloptool /usr/local/sbin/
     ```
 
-=== "MacOS"
+=== "macOS"
 
-    First make sure you have [brew](https://brew.sh) installed. Then you can run the following commands to install rkdeveloptool:
+    先确认已安装 [brew](https://brew.sh)，然后运行以下命令安装 `rkdeveloptool`。
 
-    Install requirements
+    安装依赖：
 
     ``` bash
     brew install automake autoconf libusb pkg-config git wget
     ```
 
-    Download & Compile `rkdeveloptool`
+    下载并编译 `rkdeveloptool`：
 
     ``` bash
     git clone https://github.com/rockchip-linux/rkdeveloptool
@@ -87,51 +87,40 @@ When a Rockchip device is placed into **Maskrom mode**, you can use `rkdevelopto
     make -j $(nproc)
     ```
 
-    Optionally install `rkdeveloptool` systemwide:
+    如需在系统范围内安装 `rkdeveloptool`：
 
     ``` bash
     cp rkdeveloptool /opt/homebrew/bin/
     ```
 
-1. Connect & Boot your Board into Maskrom mode. Usually there is a button to hold for 5 seconds during boot else check your manufactures website.
-2. Run `rkdeveloptool ld` to list all connected devices
-3. Extract your image `unxz Armbian-YourBoard.img.xz`
-4. Flash the RK3XXX_loader.bin (check your SoC) via `rkdeveloptool db RK3XXX_loader.bin` which stands for download boot
-5. Erase the current storage medium (usually EMMC) via `rkdeveloptool ef` which stands for erase flash
-6. Now you can flash the extracted image with `sudo rkdeveloptool wl 0 Armbian-YourBoard.img` (make sure the file ends with **.img**)
-7. Reboot your board with `sudo rkdeveloptool rd` which stands for (power) reset device
+1. 连接开发板并启动进入 Maskrom 模式。通常需要在启动时按住相应按键 5 秒，具体方法请查阅厂商说明。
+2. 运行 `rkdeveloptool ld`，列出所有已连接的设备。
+3. 使用 `unxz Armbian-YourBoard.img.xz` 解压镜像。
+4. 用 `rkdeveloptool db RK3XXX_loader.bin` 下载引导程序。请使用与 SoC 匹配的 `RK3XXX_loader.bin`。
+5. 用 `rkdeveloptool ef` 擦除当前存储介质，通常是 eMMC。
+6. 用 `sudo rkdeveloptool wl 0 Armbian-YourBoard.img` 写入解压后的镜像。确认文件后缀为 **.img**。
+7. 用 `sudo rkdeveloptool rd` 复位并重启开发板。
 
-### Qualcomm
+### 高通（Qualcomm） { #qualcomm }
 
-Qualcomm boards are flashed with **[Armbian Imager](https://imager.armbian.com/)** over
-**EDL** (Emergency Download Mode), so no extra tooling is needed. Imager writes
-straight to the board's built-in **eMMC** or **UFS**, depending on the board.
+高通（Qualcomm）开发板通过 **EDL**（紧急下载模式）使用 **[Armbian Imager](https://imager.armbian.com/)** 写入镜像，无需额外工具。Imager 会根据板型将镜像直接写入内置 **eMMC** 或 **UFS**。
 
-Which boards can be flashed this way, which storage each one uses, and how each
-one enters EDL all come from the Armbian board registry, so the list grows
-without an Imager update. Boards covered so far include the **Arduino UNO Q**
-(QRB2210, eMMC) and the **Radxa Dragon** series &mdash; **Q6A** (QCS6490, UFS)
-and **Q8B** (SC8280XP, UFS).
+支持的板型、目标存储和进入 EDL 的方法均来自 Armbian 开发板登记表，因此增加板型时无需更新 Imager。已支持的板型包括 **Arduino UNO Q**（QRB2210，eMMC），以及 **Radxa Dragon** 系列的 **Q6A**（QCS6490，UFS）和 **Q8B**（SC8280XP，UFS）。
 
-Steps:
+操作步骤：
 
-1. Put the board into **EDL mode**. Imager tells you which method your board
-   uses &mdash; either place the jumper on the **JCTL** pins, or hold the **EDL**
-   button while powering on.
-2. Connect the board to your computer with a USB cable.
-3. Open **Armbian Imager** and select your board and image.
-4. Flash. Imager uploads the firmware loader, then writes the partitions.
+1. 让开发板进入 **EDL 模式**。Imager 会提示该板型的操作方式，可能是在 **JCTL** 引脚上安装跳线，也可能是在上电时按住 **EDL** 按钮。
+2. 使用 USB 线将开发板连接到电脑。
+3. 打开 **Armbian Imager**，选择开发板和镜像。
+4. 开始写入。Imager 会上传固件加载程序，再写入各分区。
 
-!!! warning "UFS images are a separate download"
+!!! warning "UFS 镜像需要单独下载"
 
-    Boards that flash to UFS need an image built for UFS &mdash; its filename
-    carries a `-ufs` marker. An ordinary SD-card image will not boot from UFS.
+    需要写入 UFS 的开发板必须使用为 UFS 构建的镜像，文件名带有 `-ufs` 标记。普通 SD 卡镜像无法从 UFS 启动。
 
 !!! question "Linux: `USB access denied`"
 
-    An EDL device appears as USB ID `05c6:9008`, and the in-tree `qcserial`
-    driver claims that same ID. Give your user access to the device and stop
-    `qcserial` from taking it:
+    EDL 设备的 USB ID 为 `05c6:9008`，内核自带的 `qcserial` 驱动也会绑定这个 ID。可以按以下方式为当前用户授权，并阻止 `qcserial` 占用设备：
 
     ``` bash
     echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", ATTR{idProduct}=="9008", MODE="0660", GROUP="plugdev", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/51-qdl.rules
@@ -139,113 +128,75 @@ Steps:
     sudo udevadm control --reload-rules
     ```
 
-    `uaccess` covers you when you are logged in at the machine itself; over SSH,
-    add yourself to `plugdev` with `sudo usermod -aG plugdev $USER` and log back
-    in.
+    在本机登录时，`uaccess` 会授予访问权限。通过 SSH 操作时，请用 `sudo usermod -aG plugdev $USER` 将当前用户加入 `plugdev`，然后重新登录。
 
-    The blacklist only stops `qcserial` loading in future &mdash; it does not
-    release a board it has already taken. If the module is loaded, unplug the
-    board, unload it, then plug the board back in:
+    黑名单仅阻止后续加载 `qcserial`。如果它已经占用开发板，请先拔下开发板，卸载模块，再重新插入：
 
     ``` bash
     sudo modprobe -r qcserial
     ```
 
-    Reboot instead if it will not unload. Note that the blacklist is permanent
-    and also stops `qcserial` driving other Qualcomm serial devices, such as USB
-    modems; delete `/etc/modprobe.d/blacklist-qcserial.conf` to undo it.
+    如果无法卸载，请重启。这个黑名单会持续生效，也会阻止 `qcserial` 驱动其他 Qualcomm 串口设备，例如 USB 调制解调器。要撤销设置，请删除 `/etc/modprobe.d/blacklist-qcserial.conf`。
 
 !!! tip "`No EDL device found`"
 
-    The board is not in EDL mode, or the cable is data-only. Re-enter EDL mode as
-    in step 1, try a different USB cable or port, and reconnect.
+    先确认开发板已按步骤 1 进入 EDL 模式，再按该板型的说明检查接口和线缆。请使用支持数据传输的 USB 线；如果仍未识别，请更换线缆或接口后重试。以 Radxa Dragon Q6A 为例，请参阅[厂商的 EDL 连接说明](https://docs.radxa.com/en/dragon/q6a/low-level-dev/edl-mode)。
 
 ### SpacemiT
 
-SpacemiT boards such as the **Firefly AIBOX-K3** keep their bootloader in SPI
-NOR flash. Their vendor U-Boot may not enumerate removable media, so the image
-is written directly to the board's **UFS** storage with SpacemiT's flashing
-suite, **TitanTools / TitanFlasher**, over USB. The suite runs on Windows, and
-on Linux as an AppImage.
+**Firefly AIBOX-K3** 等 SpacemiT 开发板将引导加载程序保存在 SPI NOR 闪存中。厂商提供的 U-Boot 可能无法识别可移动介质，因此需要通过 USB 使用 SpacemiT 的 **TitanTools / TitanFlasher**，直接将镜像写入开发板的 **UFS** 存储。该套件支持 Windows，Linux 版以 AppImage 提供。
 
-1. Download the Armbian image and unpack it if it is compressed, for example
-   with `unxz`.
+1. 下载 Armbian 镜像。如果镜像经过压缩，请先解压，例如使用 `unxz`。
 
-2. Split the image into its two partitions. On the AIBOX-K3 the layout is
-   fixed by the vendor firmware: `bootfs` starts at 12 MiB and is 256 MiB,
-   `rootfs` starts at 268 MiB and fills the rest of the image.
+2. 从镜像中提取两个分区。AIBOX-K3 的分区布局由厂商固件固定：`bootfs` 从 12 MiB 处开始，大小为 256 MiB，`rootfs` 从 268 MiB 处开始，占用镜像的其余空间。
 
-    Read the sector size and the sector counts from the image. The AIBOX-K3
-    image uses 4 KiB sectors, so pass the sector size to `fdisk`; otherwise it
-    reports only the protective MBR:
+    从镜像读取扇区大小和各分区的扇区数。AIBOX-K3 镜像使用 4 KiB 扇区，因此需要向 `fdisk` 指定扇区大小，否则它只会显示保护性 MBR：
 
     ``` bash
     fdisk --sector-size 4096 -l Armbian-...-aibox-k3-....img
     ```
 
-    Copy exactly the partition. The image ends with a backup copy of the
-    partition table, so a copy without `count` also puts that backup into
-    `rootfs.ext4`:
+    仅复制分区覆盖的范围。镜像末尾有一份分区表备份，如果省略 `count`，会将该备份一并写入 `rootfs.ext4`：
 
     ``` bash
     dd if=Armbian-...-aibox-k3-....img of=bootfs.img  bs=4096 skip=<start> count=<sectors>
     dd if=Armbian-...-aibox-k3-....img of=rootfs.ext4 bs=4096 skip=<start> count=<sectors>
     ```
 
-3. Download the firmware package that the board vendor provides and unpack it.
-   It contains the partition layout and the bootloader images.
+3. 下载并解压厂商提供的固件包。该包包含分区布局和引导加载程序镜像。
 
-4. Connect the PC to the board's **Type-C USB 3.0** port. Do not use the USB
-   serial port. Then hold the **Boot** button, connect the 12 V power and
-   release the button after 2~3 seconds.
+4. 将电脑连接到开发板的 **Type-C USB 3.0** 接口。请避开 USB 串口。按住 **Boot** 按钮，接通 12 V 电源，等待 2 至 3 秒后松开。
 
-    Without this order, TitanFlasher may not detect the board.
+    顺序不正确时，TitanFlasher 可能无法识别开发板。
 
-5. Open TitanFlasher and go to **Dev Tools** and **USB Download**. Click
-   **Scan Devices** and select the board, which is detected as a DFU device.
-   Choose the unpacked vendor directory with **Local Dir**, or the archive with
-   **Local File**. If no partition list appears, enable **Configure Partition
-   File** and select `partition_universal.json` (UFS layout).
+5. 打开 TitanFlasher，依次进入 **Dev Tools** 和 **USB Download**。点击 **Scan Devices**，选择识别为 DFU 设备的开发板。用 **Local Dir** 选择已解压的厂商固件目录，或用 **Local File** 选择压缩包。如果未显示分区列表，请启用 **Configure Partition File**，然后选择 `partition_universal.json`（UFS 布局）。
 
-    ![TitanFlasher USB Download](../images/titanflasher-usb-download.png)
+    ![TitanFlasher 的 USB Download 界面](../images/titanflasher-usb-download.png)
 
-6. TitanFlasher lists every partition of the layout. Press **Replace** next to
-   `bootfs` and `rootfs` and select the files from step 2. Leave the other
-   partitions as they are.
+6. TitanFlasher 会列出布局中的所有分区。在 `bootfs` 和 `rootfs` 旁点击 **Replace**，选择步骤 2 提取的文件。其余分区保持原样。
 
-7. Press **Start Flashing** and wait until the tool reports that flashing is
-   complete. If **Reboot After Flashing** is enabled, the board restarts by
-   itself; otherwise power-cycle it after the tool is done.
+7. 点击 **Start Flashing**，等待工具报告写入完成。如果启用了 **Reboot After Flashing**，开发板会自动重启。否则请在工具完成后断电再上电。
 
-    Do not remove the cable or cut power while the flash is running. An
-    interrupted write can leave the UFS unbootable.
+    写入时请勿拔线或断电。中途中断可能导致 UFS 无法启动。
 
-!!! note "Replacing the bootloader"
+!!! note "更换引导加载程序"
 
-    Only `bootfs` and `rootfs` belong to Armbian. Leave the remaining
-    partitions selected only if you also want to restore the vendor
-    bootloader into SPI NOR. In that case enable **Configure Partition File**
-    and select both `partition_4M.json` (NOR) and `partition_universal.json`
-    (UFS).
+    只有 `bootfs` 和 `rootfs` 属于 Armbian。只有在还需要将厂商引导加载程序恢复到 SPI NOR 时，才保留其他分区的选中状态。此时需开启 **Configure Partition File**，并同时选中 `partition_4M.json`（NOR）和 `partition_universal.json`（UFS）。
 
-![Select partition file](../images/titanflasher-partition-file.png)
+![选择分区文件](../images/titanflasher-partition-file.png)
 
-!!! note "Sector size"
+!!! note "扇区大小"
 
-    Armbian images for these boards use 4 KiB sectors because the UFS reports
-    4096-byte logical sectors. A 512-byte image cannot mount its boot partition
-    on this storage.
+    这些开发板的 Armbian 镜像使用 4 KiB 扇区，因为 UFS 报告的逻辑扇区大小为 4096 字节。使用 512 字节扇区的镜像无法在这类存储上挂载启动分区。
 
-!!! tip "Vendor manual"
+!!! tip "厂商手册"
 
-    See the [SpacemiT flashing tool manual](https://www.spacemit.com/community/document/info?lang=en&nodepath=tools%2Fuser_guide%2Fflasher_user_guide.md)
-    and the [Firefly AIBOX-K3 firmware upgrade guide](https://community.t-firefly.com/en/docs/products/computers/AIBOX-K3/upgrade-firmware)
-    for the full description of the interface.
+    界面的完整说明请参阅 [SpacemiT 刷机工具手册](https://www.spacemit.com/community/document/info?lang=en&nodepath=tools%2Fuser_guide%2Fflasher_user_guide.md)和 [Firefly AIBOX-K3 固件升级指南](https://community.t-firefly.com/en/docs/products/computers/AIBOX-K3/upgrade-firmware)。
 
 ---
 
-**Previous:** [Choosing an Armbian image](choosing-an-image.md)
+**上一篇：**[选择 Armbian 镜像](choosing-an-image.md)
 
-**Next:** [First boot and login](first-boot-and-login.md)
+**下一篇：**[首次启动与登录](first-boot-and-login.md)
 
-Back to the [Getting Started](index.md) overview.
+返回[入门指南](index.md)概览。

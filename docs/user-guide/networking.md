@@ -1,24 +1,25 @@
 ---
-seo_title: "Armbian networking: static IP, Wi-Fi & Netplan"
-description: "Configure Armbian networking on single-board computers with Netplan, systemd-networkd and NetworkManager, including static IP addresses and DHCP examples."
+title: 网络配置
+seo_title: "Armbian 网络配置：静态 IP、Wi-Fi 与 Netplan"
+description: "使用 Netplan、systemd-networkd 和 NetworkManager 配置单板计算机的网络，包含静态 IP 地址与 DHCP 示例。"
 ---
 
-## Networking
+# 网络配置 { #networking }
 
-Armbian uses [**Netplan.io**](https://netplan.io/) to describe networking configurations. Netplan is a utility to easily configure Linux networking, using a declarative approach.
-If you want to configure your network manually, it is as simple as editing and creating Netplan yaml files (see the yaml configuration reference at the [Netplan docs](https://netplan.readthedocs.io/en/stable/netplan-yaml/)).
+Armbian 使用 [**Netplan.io**](https://netplan.io/) 描述网络配置。Netplan 采用声明式方法配置 Linux 网络。
+手动配置网络时，可以创建或编辑 Netplan 的 YAML 文件。语法请参阅 [Netplan 配置参考](https://netplan.readthedocs.io/en/stable/netplan-yaml/)。
 
-_Netplan_ is used to configure networks on **all** Armbian images since Release 24.05, no matter if minimal, CLI or desktop, Debian or Ubuntu. However, the networking backends are different based on if you choose a _minimal_ image or not. 
+从 24.05 版开始，**所有** Armbian 镜像都使用 Netplan 配置网络，包括 Debian 和 Ubuntu 的精简版、命令行版及桌面版。精简版与其他版本使用不同的网络后端。
 
-## Minimal images
+## 精简版镜像 { #minimal-images }
 
-!!! tip "Netplan renderer: networkd"
+!!! tip "Netplan 渲染器：networkd"
 
-_Minimal_ images are using the `systemd-networkd` backend, which has a **smaller footprint** compared to `Network-Manager` which is used in all non-minimal images. `systemd-networkd` is a system daemon that manages network configurations. It detects and configures network devices as they appear; it can also create virtual network devices. This service is great for simple connections, but can also be useful to set up complex network configurations.
+精简版使用占用资源较少的 `systemd-networkd` 后端，其他版本使用 NetworkManager。这个系统守护进程会检测并配置出现的网络设备，也可以创建虚拟网络设备。它适用于简单连接，也能处理复杂的网络配置。
 
-### Armbian defaults
+### Armbian 默认配置 { #armbian-defaults }
 
-All ethernet interfaces are configured for DHCP and will automatically receive an IP address from your router.
+所有以太网接口默认启用 DHCP，会自动从路由器获取 IP 地址。
 
 [`/etc/netplan/10-dhcp-all-interfaces.yaml`](https://github.com/armbian/build/blob/main/extensions/network/config-networkd/netplan/10-dhcp-all-interfaces.yaml):
 
@@ -35,23 +36,23 @@ network:
       ipv6-privacy: yes
 ```
 
-### Configuration examples
+### 配置示例 { #configuration-examples }
 
-####  Setting a fixed IP address
+#### 设置静态 IP 地址 { #setting-a-fixed-ip-address }
 
-When creating an additional .yaml file be sure to remove the default file (/etc/netplan/10-dhcp-all-interfaces.yaml) as the default will overide.
+Netplan 会按文件名顺序合并配置。默认文件 `/etc/netplan/10-dhcp-all-interfaces.yaml` 的匹配规则也可能命中要配置静态地址的接口。使用下方示例前，请将默认文件备份到 Netplan 配置目录之外，或调整其匹配规则以排除该接口。如果其他接口仍需使用 DHCP，请保留它们的 DHCP 配置。参见 [Netplan 配置合并规则](https://netplan.readthedocs.io/en/stable/structure-id/#general-structure)。
 
-The following example configures a static IP `192.168.1.199` for the `eth0` interface. Please adjust as necessary.
+以下示例为 `eth0` 接口配置静态 IP 地址 `192.168.1.199`。请根据实际网络调整参数。
 
 
-!!! question "How to find your device's Ethernet interface?"
+!!! question "如何查看设备的以太网接口？"
 
-    Use command:
+    运行以下命令：
 
     ```sh
     ip addr
     ```
-    It is usually something like `eth0`, `enp4s3` or `lan`.
+    接口名通常类似 `eth0`、`enp4s3` 或 `lan`。
 
 `/etc/netplan/20-static-ip.yaml`:
 
@@ -72,14 +73,14 @@ network:
          - 1.1.1.1
 ```
 
-See also the [Netplan docs](https://netplan.readthedocs.io/en/latest/using-static-ip-addresses/) for reference.
+另请参阅 [Netplan 文档](https://netplan.readthedocs.io/en/latest/using-static-ip-addresses/)。
 
-#### Connecting to WiFI network
+#### 连接 Wi-Fi 网络 { #connecting-to-wifi-network }
 
 
-!!! tip "It is recommended to make a separate config file for wireless network."
+!!! tip "建议为无线网络单独创建配置文件。"
 
-Create the following file:
+创建以下文件：
 
 `sudo nano /etc/netplan/30-wifis-dhcp.yaml`:
 
@@ -96,65 +97,65 @@ network:
           password: "your-password"
 ```
 
-Replace `SSID` with the name of the network you want to connect to and `wlan0` with the wifi interface used on your system.
+将示例中的 `Your-SSID` 和 `your-password` 替换为无线网络名称和密码，将 `wlan0` 替换为系统实际使用的无线接口名。
 
-!!! question "How to find your device's WiFi interface?"
+!!! question "如何查看设备的 Wi-Fi 接口？"
 
-    Use command:
+    运行以下命令：
 
     ```sh
     iw dev | awk '$1=="Interface"{print $2}'
     ```
-    It is usually something like `wlan0`, `wlo1` or `wlx12334c47dec3`. If you get blank response, it means your WiFi device / dongle is not supported by the kernel.
+    接口名通常类似 `wlan0`、`wlo1` 或 `wlx12334c47dec3`。如果没有输出，内核可能不支持该无线设备或 USB 无线网卡。
 
 
-See also the [Netplan docs](https://netplan.readthedocs.io/en/latest/examples/#how-to-configure-your-computer-to-connect-to-your-home-wi-fi-network) for reference.
+另请参阅 [Netplan 文档](https://netplan.readthedocs.io/en/latest/examples/#how-to-configure-your-computer-to-connect-to-your-home-wi-fi-network)。
 
-### Applying your configuration
+### 应用配置 { #applying-your-configuration }
 
-Once you are done configuring your network, it is time to test syntax and apply it.
+网络配置写好后，先检查语法和连通性，再应用设置。
 
-#### Fix file permissions
+#### 设置文件权限 { #fix-file-permissions }
 
-According to the [Netplan docs](https://netplan.readthedocs.io/en/stable/security/), the permissions must be restricted to the `root` user.
+按照 [Netplan 文档](https://netplan.readthedocs.io/en/stable/security/)，应将配置文件的访问权限限制给 `root` 用户。
 
 ```bash
 sudo chmod 600 /etc/netplan/*.yaml
 ```
 
-#### Test syntax
+#### 检查语法 { #test-syntax }
 
-This will verify the syntax and test if your device can connect
+以下命令会试用网络配置。运行后请验证网络连通性，并在提示的时限内确认：
 
 ```bash
 sudo netplan try
 ```
-If there are no warmings or errors and you hit ENTER as suggested the changes will be made and the next, nextplan apply, step can be skipped.
+确认网络正常后，按提示按 Enter 保留配置，可以跳过下一步。如果未确认，Netplan 会尝试回退。若超时或取消，请核对配置是否确实恢复。参见 [Netplan try 文档](https://netplan.readthedocs.io/en/stable/netplan-try/)。
 
-#### Apply the configuration
+#### 应用网络配置 { #apply-the-configuration }
 
 ```bash
 sudo netplan apply
 ```
 
-# CLI and desktop images
+## 命令行版和桌面版镜像 { #cli-and-desktop-images }
 
-!!! tip "Netplan renderer: Network Manager"
+!!! tip "Netplan 渲染器：NetworkManager"
 
-Server CLI and desktop images are using the `Network-Manager` backend. You can use similar methods for configuring your network as with the `networkd` backend used on minimal images.
+命令行版服务器镜像和桌面版镜像使用 NetworkManager 后端。配置方法与精简版的 `networkd` 类似。
 
-### Setting a fixed IP address
+### 设置静态 IP 地址 { #setting-a-fixed-ip-address_1 }
 
-The following example configures a static IP `192.168.1.199` for the `eth0` interface. Please adjust the example to your likings.
+以下示例为 `eth0` 接口配置静态 IP 地址 `192.168.1.199`。请根据实际网络调整参数。
 
-!!! question "How to find your device's Ethernet interface?"
+!!! question "如何查看设备的以太网接口？"
 
-    Use command:
+    运行以下命令：
 
     ```sh
     ip addr
     ```
-    It is usually something like `eth0`, `enp4s3` or `lan`.
+    接口名通常类似 `eth0`、`enp4s3` 或 `lan`。
 
 `/etc/netplan/20-static-ip.yaml`:
 
@@ -175,29 +176,29 @@ network:
          - 1.1.1.1
 ```
 
-See also the [Netplan docs](https://netplan.readthedocs.io/en/latest/using-static-ip-addresses/) for reference.
+另请参阅 [Netplan 文档](https://netplan.readthedocs.io/en/latest/using-static-ip-addresses/)。
 
-Alternatively, you can also use Network-Manager directly via the command line or GUI tools on your desktop:
+也可以直接使用 NetworkManager 的命令行工具或桌面图形界面：
 
 ```bash
 nmtui-edit eth0
 ```
-??? note "Display screenshot"
-    ![Editing a network connection in the terminal UI](../images/edit-connection.png)
+??? note "查看截图"
+    ![在终端界面编辑网络连接](../images/edit-connection.png)
 
-Replace `eth0` with the name of your Ethernet Interface.
+将 `eth0` 替换为实际的以太网接口名。
 
-### Connecting to WiFI network
+### 连接 Wi-Fi 网络 { #connecting-to-wifi-network_1 }
 
-For connecting to a wireless network, you can use the same method as mention above for use with `networkd` [on minimal images](#minimal-images). Just make sure to replace `renderer: networkd` with `renderer: NetworkManager`.
+可以沿用[精简版镜像](#minimal-images)的无线网络配置方法，将 `renderer: networkd` 换成 `renderer: NetworkManager`。
 
-Alternatively, you can also use Network-Manager directly via the command line or GUI tools on your desktop:
+也可以直接使用 NetworkManager 的命令行工具或桌面图形界面：
 
 ```bash
 nmtui-connect SSID
 ```
 
-??? note "Display screenshot"
-    ![Selecting a Wi-Fi network to connect to](../images/wifi-connect.png)
+??? note "查看截图"
+    ![选择要连接的 Wi-Fi 网络](../images/wifi-connect.png)
 
-Replace `SSID` with the name of your wireless network.
+使用 `nmtui-connect` 时，将命令中的 `SSID` 替换为无线网络名称。
