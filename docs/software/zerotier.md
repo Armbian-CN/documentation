@@ -1,7 +1,7 @@
 ---
 title: "ZeroTier"
-seo_title: "Install ZeroTier on Armbian"
-description: "Install and run ZeroTier on Armbian — ZeroTier connect devices over your own private network in the world. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 ZeroTier"
+description: "在 Armbian 上安装和运行 ZeroTier。通过私有网络连接各地的设备。适用于 ARM64 和 x86 单板计算机。"
 image: /images/ZTR001.png
 category: "VPN"
 comments: true
@@ -9,7 +9,7 @@ comments: true
 # ZeroTier
 
 
-ZeroTier connect devices over your own private network in the world
+借助 ZeroTier，可通过自己的私有网络连接各地的设备。
 
 
 <!--- section image START from tools/include/images/ZTR001.png --->
@@ -17,15 +17,15 @@ ZeroTier connect devices over your own private network in the world
 <!--- section image STOP from tools/include/images/ZTR001.png --->
 
 
-Install from **[armbian-config](/config/) → Software → VPN → ZeroTier**
+安装入口为 **[armbian-config](/config/) → Software → VPN → ZeroTier**
 
 The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app.
 
-~~~ custombash title="ZeroTier connect devices over your own private network in the world."
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd ZTR001
 ~~~
 
 
 ---
 
-_Part of Armbian's [Virtual Private Network tools](/software/vpn/) software._
+_本应用归入 Armbian [虚拟专用网络工具](/software/vpn/) 分类。_

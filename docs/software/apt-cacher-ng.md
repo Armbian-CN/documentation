@@ -1,7 +1,7 @@
 ---
 title: "apt-cacher-ng"
-seo_title: "Install apt-cacher-ng on Armbian"
-description: "Install and run apt-cacher-ng on Armbian — apt-cacher-ng caching proxy install. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 apt-cacher-ng"
+description: "在 Armbian 上安装和运行 apt-cacher-ng。为 Debian 和 Ubuntu 的 apt 下载提供本地缓存。适用于 ARM64 和 x86 单板计算机。"
 image: /images/APT001.png
 category: "Management"
 comments: true
@@ -14,46 +14,46 @@ comments: true
 <!--- section image STOP from tools/include/images/APT001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://www.unix-ag.uni-kl.de/~bloch/acng/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:3142`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://www.unix-ag.uni-kl.de/~bloch/acng/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:3142`
 
 
 <!--- header START from tools/include/markdown/APT001-header.md --->
-**apt-cacher-ng** is a caching HTTP proxy for Debian and Ubuntu apt repositories. The first host on the LAN to fetch a `.deb` populates the cache; every subsequent `apt-get install` / `apt-get dist-upgrade` on any other host serves the same package from local disk — saving WAN bandwidth and turning multi-minute upgrades into seconds.
+**apt-cacher-ng** 是 Debian 和 Ubuntu apt 仓库的 HTTP 缓存代理。局域网上第一台下载某个 `.deb` 的主机会填充缓存，其他主机随后执行 `apt-get install` 或 `apt-get dist-upgrade` 时可从本地磁盘获取同一软件包，节省广域网带宽，并将数分钟的升级缩短到数秒。
 
-**Key Features**
+**主要功能**
 
-- Transparent HTTP proxy in front of `deb.debian.org` / `archive.ubuntu.com` / vendor mirrors
-- Single-port (`3142`), single-container deployment
-- Per-package hit-rate report at `/acng-report.html`
-- Survives container restart — cache lives on a host bind-mount
+- 为 `deb.debian.org`、`archive.ubuntu.com` 及厂商镜像站提供透明 HTTP 代理。
+- 使用单一端口（`3142`）和单个容器部署。
+- 在 `/acng-report.html` 查看各软件包的缓存命中率。
+- 缓存保存在宿主机绑定挂载目录中，容器重启后仍可使用。
 
 <!--- header STOP from tools/include/markdown/APT001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Management → apt-cacher-ng**
+安装入口为 **[armbian-config](/config/) → Software → Management → apt-cacher-ng**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://www.unix-ag.uni-kl.de/~bloch/acng/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://www.unix-ag.uni-kl.de/~bloch/acng/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd APT001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/APT001-footer.md --->
-=== "Client configuration"
+=== "客户端配置"
 
-    On each apt host on the LAN:
+    在局域网中每台使用 apt 的主机上配置如下。
 
     ```sh
     echo 'Acquire::http::Proxy "http://<your.IP>:3142";' \
       | sudo tee /etc/apt/apt.conf.d/00aptproxy
     ```
 
-=== "Directories"
+=== "目录"
 
-    - Cache: `/armbian/apt-cacher-ng/cache/`
+    - 缓存目录 `/armbian/apt-cacher-ng/cache/`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f apt-cacher-ng
@@ -62,16 +62,16 @@ armbian-config --cmd APT001
 <!--- footer STOP from tools/include/markdown/APT001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_aptcacherng install` |
-| apt-cacher-ng remove | `armbian-config --api module_aptcacherng remove` |
-| apt-cacher-ng purge with cache folder | `armbian-config --api module_aptcacherng purge` |
-| Status | `armbian-config --api module_aptcacherng status` |
-| Help | `armbian-config --api module_aptcacherng help` |
+| 安装 | `armbian-config --api module_aptcacherng install` |
+| 移除 apt-cacher-ng | `armbian-config --api module_aptcacherng remove` |
+| 彻底清除 apt-cacher-ng 及缓存目录 | `armbian-config --api module_aptcacherng purge` |
+| 查看状态 | `armbian-config --api module_aptcacherng status` |
+| 查看帮助 | `armbian-config --api module_aptcacherng help` |
 
 ---
 
-_Part of Armbian's [Remote File & Management tools](/software/management/) software._
+_本应用归入 Armbian [远程文件与系统管理工具](/software/management/) 分类。_

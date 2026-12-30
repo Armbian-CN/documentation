@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **46** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **135** 篇。
+共 **181** 篇，未开始 **32** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **149** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -142,9 +142,9 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`cdn-router.md`](docs/software/cdn-router.md) | CDN router | CDN router | 未开始 | — | — | `7078ced` | — |
-| [`gh-runners.md`](docs/software/gh-runners.md) | GH runners | GH runners | 未开始 | — | — | `7078ced` | — |
-| [`rsyncd-server.md`](docs/software/rsyncd-server.md) | Rsyncd server | Rsyncd server | 未开始 | — | — | `7078ced` | — |
+| [`cdn-router.md`](docs/software/cdn-router.md) | CDN router | CDN router | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`gh-runners.md`](docs/software/gh-runners.md) | GH runners | GH runners | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对运行器权限、参数、退出状态及命令；修复原页三个标签页的内容缩进，未实际注册运行器。 |
+| [`rsyncd-server.md`](docs/software/rsyncd-server.md) | Rsyncd server | Rsyncd server | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 
 ### 备份
 
@@ -227,13 +227,13 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`apt-cacher-ng.md`](docs/software/apt-cacher-ng.md) | apt-cacher-ng | apt-cacher-ng | 未开始 | — | — | `7078ced` | — |
+| [`apt-cacher-ng.md`](docs/software/apt-cacher-ng.md) | apt-cacher-ng | apt-cacher-ng | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 | [`cockpit.md`](docs/software/cockpit.md) | Cockpit | Cockpit | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 9890 端口、系统凭据和虚拟机清除说明；未实际部署。 |
-| [`git-cdn.md`](docs/software/git-cdn.md) | git_cdn | git_cdn | 未开始 | — | — | `7078ced` | — |
-| [`homepage.md`](docs/software/homepage.md) | Homepage | Homepage | 未开始 | — | — | `7078ced` | — |
+| [`git-cdn.md`](docs/software/git-cdn.md) | git_cdn | git_cdn | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`homepage.md`](docs/software/homepage.md) | Homepage | Homepage | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 | [`netbox.md`](docs/software/netbox.md) | NetBox | NetBox | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 8222 端口、依赖软件、目录及命令；保留上游功能说明，未实际部署。 |
-| [`proxmox-ve.md`](docs/software/proxmox-ve.md) | Proxmox VE | Proxmox VE | 未开始 | — | — | `7078ced` | — |
-| [`registry-cache.md`](docs/software/registry-cache.md) | registry-cache | registry-cache | 未开始 | — | — | `7078ced` | — |
+| [`proxmox-ve.md`](docs/software/proxmox-ve.md) | Proxmox VE | Proxmox VE | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Debian 13、架构、原有内核、ZFS 和主机名条件；未实际部署。 |
+| [`registry-cache.md`](docs/software/registry-cache.md) | registry-cache | registry-cache | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 5000 端口、缓存有效期、监听范围及明文访问限制；未实际部署。 |
 | [`samba.md`](docs/software/samba.md) | Samba | Samba | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Linux、Unix、Windows 共享说明及安装命令；未搭建文件共享。 |
 | [`webmin.md`](docs/software/webmin.md) | Webmin | Webmin | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对系统登录凭据及安装命令；未实际部署。 |
 
@@ -285,17 +285,17 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`wireguard.md`](docs/software/wireguard.md) | WireGuard | WireGuard | 未开始 | — | — | `7078ced` | — |
-| [`zerotier.md`](docs/software/zerotier.md) | ZeroTier | ZeroTier | 未开始 | — | — | `7078ced` | — |
+| [`wireguard.md`](docs/software/wireguard.md) | WireGuard | WireGuard | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对客户端与服务端顺序、配置路径、子网及 UDP 端口；未建立 VPN 或修改路由。 |
+| [`zerotier.md`](docs/software/zerotier.md) | ZeroTier | ZeroTier | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 
 ### 网站托管
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`ghost.md`](docs/software/ghost.md) | Ghost | Ghost | 未开始 | — | — | `7078ced` | — |
-| [`hedgedoc.md`](docs/software/hedgedoc.md) | HedgeDoc | HedgeDoc | 未开始 | — | — | `7078ced` | — |
-| [`shlink.md`](docs/software/shlink.md) | Shlink | Shlink | 未开始 | — | — | `7078ced` | — |
-| [`swag.md`](docs/software/swag.md) | SWAG | SWAG | 未开始 | — | — | `7078ced` | — |
+| [`ghost.md`](docs/software/ghost.md) | Ghost | Ghost | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`hedgedoc.md`](docs/software/hedgedoc.md) | HedgeDoc | HedgeDoc | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`shlink.md`](docs/software/shlink.md) | Shlink | Shlink | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`swag.md`](docs/software/swag.md) | SWAG | SWAG | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对域名解析、80/443 端口、证书和密码设置；未修改实际网络或部署代理。 |
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "CDN router"
-seo_title: "Install CDN router on Armbian"
-description: "Install and run CDN router on Armbian — Router for repository mirror automation. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 CDN router"
+description: "在 Armbian 上安装和运行 CDN router。按地理位置、站点状态和文件可用性选择下载镜像站。适用于 ARM64 和 x86 单板计算机。"
 image: /images/ART001.png
 category: "Armbian"
 comments: true
@@ -14,31 +14,31 @@ comments: true
 <!--- section image STOP from tools/include/images/ART001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://forum.armbian.com/)
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span> · :material-book-open-variant:{ title="文档" } [文档](https://forum.armbian.com/)
 
 
 <!--- header START from tools/include/markdown/ART001-header.md --->
-The Armbian Router is an intelligent redirector system that optimizes file downloads by automatically directing users to the best available mirror. It evaluates each download request based on geographic location, server health, and file availability, ensuring faster downloads, balanced load distribution, and high availability. This core service underpins Armbian's scalable mirror network, seamlessly routing traffic to improve performance and reliability for end users worldwide.
+Armbian Router 是一个自动选择镜像站的下载重定向服务。它根据地理位置、服务器状态及文件可用性为每个下载请求选择合适的镜像站，从而加快下载、均衡负载并提高可用性。它是 Armbian 镜像站网络的核心服务，能够在全球范围内为用户分配流量。
 
 <!--- header STOP from tools/include/markdown/ART001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Armbian → CDN router**
+安装入口为 **[armbian-config](/config/) → Software → Armbian → CDN router**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://forum.armbian.com/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://forum.armbian.com/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd ART001
 ~~~
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_armbianrouter install` |
-| Remove CDN router | `armbian-config --api module_armbianrouter remove` |
+| 安装 | `armbian-config --api module_armbianrouter install` |
+| 移除 CDN 路由服务 | `armbian-config --api module_armbianrouter remove` |
 
 ---
 
-_Part of Armbian's [Armbian infrastructure services](/software/armbian/) software._
+_本应用归入 Armbian [Armbian 基础设施服务](/software/armbian/) 分类。_

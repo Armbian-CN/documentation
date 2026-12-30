@@ -1,7 +1,7 @@
 ---
 title: "WireGuard"
-seo_title: "Install WireGuard on Armbian"
-description: "Install and run WireGuard on Armbian — WireGuard VPN server. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 WireGuard"
+description: "在 Armbian 上安装和运行 WireGuard。配置 WireGuard VPN 服务端或客户端。适用于 ARM64 和 x86 单板计算机。"
 image: /images/WRG001.png
 category: "VPN"
 comments: true
@@ -14,46 +14,46 @@ comments: true
 <!--- section image STOP from tools/include/images/WRG001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://docs.linuxserver.io/images/docker-wireguard/#server-mode) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:51820`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://docs.linuxserver.io/images/docker-wireguard/#server-mode) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:51820`
 
 
 <!--- header START from tools/include/markdown/WRG001-header.md --->
-WireGuard is an extremely simple yet fast and modern VPN that utilizes state-of-the-art cryptography. It aims to be faster, simpler, leaner, and more useful than IPsec, while avoiding the massive headache. It intends to be considerably more performant than OpenVPN. WireGuard is designed as a general purpose VPN for running on embedded interfaces and super computers alike, fit for many different circumstances. Initially released for the Linux kernel, it is now cross-platform (Windows, macOS, BSD, iOS, Android) and widely deployable. Regarded as the most secure, easiest to use, and simplest VPN solution in the industry.
+WireGuard 是一款轻量、快速的现代 VPN，采用现代密码技术，设计目标包括简化 IPsec 的使用和提供比 OpenVPN 更好的性能。它是通用 VPN，适合从嵌入式接口到超级计算机等多种场景。它最初面向 Linux 内核发布，现在支持 Windows、macOS、BSD、iOS 和 Android 等平台，以安全、易用和配置简洁著称。
 <!--- header STOP from tools/include/markdown/WRG001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → VPN → WireGuard**
+安装入口为 **[armbian-config](/config/) → Software → VPN → WireGuard**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://docs.linuxserver.io/images/docker-wireguard/#server-mode).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://docs.linuxserver.io/images/docker-wireguard/#server-mode)。
 
-~~~ custombash title="WireGuard VPN server"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd WRG001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/WRG001-footer.md --->
-=== "Server"
+=== "服务端"
 
-    1. Launch `armbian-config --api module_wireguard server`.
+    1. 运行 `armbian-config --api module_wireguard server`。
 
-    2. When prompted, enter a comma-separated list of peer names (e.g., laptop,phone,router).
+    2. 按提示输入逗号分隔的对等端名称，例如 laptop,phone,router。
 
-    3. Peer configuration files will be created in
+    3. 对等端配置文件将写入下列路径。
 
         ```
         /armbian/wireguard/config/wg_confs/peer_laptop.conf
         ```
-    4. Scan the QR code (for mobile) or transfer .conf to your client system.
+    4. 在移动端扫描二维码，或将 `.conf` 文件传到客户端系统。
 
-    5. Connect the client using the configuration.
+    5. 使用该配置连接客户端。
 
-=== "Client"
+=== "客户端"
 
-    1. Launch `armbian-config --api module_wireguard client`.
+    1. 运行 `armbian-config --api module_wireguard client`。
 
-    2. You will be asked to edit or paste a valid WireGuard configuration.
+    2. 按提示编辑或粘贴有效的 WireGuard 配置。
 
-    3. Provide the client configuration in this format:
+    3. 按以下格式提供客户端配置。
 
     ```sh
     [Interface]
@@ -68,28 +68,28 @@ armbian-config --cmd WRG001
     PersistentKeepalive = 25
     ```
 
-    4. The configuration will be saved to:
+    4. 配置将保存到以下位置。
 
         ```
         /armbian/wireguard/config/wg_confs/client.conf
         ```
 
-    5. When prompted, enter the local LAN subnets you wish to route via VPN (e.g., `10.0.10.0/24,192.168.0.0/16`).
+    5. 按提示输入要通过 VPN 路由的本地局域网子网，例如 `10.0.10.0/24,192.168.0.0/16`。
 
-    6. The VPN container will be started and routing rules will be generated accordingly.
+    6. 系统会启动 VPN 容器并生成相应的路由规则。
 
-    7. Routing will be restored automatically on boot via systemd service.
+    7. 启动时由 systemd 服务自动恢复路由。
 
-=== "Access to the server from internet"
+=== "从互联网访问服务端"
 
-    Remember to open/forward the port 51820 (UDP) through NAT on your router.
+    在路由器上打开或通过 NAT 转发 UDP 51820 端口。
     
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/wireguard`
-    - Site configuration directory: `/armbian/wireguard/config`
+    - 安装目录 `/armbian/wireguard`
+    - 站点配置目录 `/armbian/wireguard/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f wireguard
@@ -97,19 +97,19 @@ armbian-config --cmd WRG001
 <!--- footer STOP from tools/include/markdown/WRG001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_wireguard install` |
-| WireGuard VPN client | `armbian-config --api module_wireguard client` |
-| WireGuard VPN server | `armbian-config --api module_wireguard server` |
-| WireGuard remove | `armbian-config --api module_wireguard remove` |
-| WireGuard purge with data folder | `armbian-config --api module_wireguard purge` |
-| WireGuard VPN server QR codes for clients | `armbian-config --api module_wireguard qrcode` |
-| Status | `armbian-config --api module_wireguard status` |
-| Help | `armbian-config --api module_wireguard help` |
+| 安装 | `armbian-config --api module_wireguard install` |
+| WireGuard VPN 客户端 | `armbian-config --api module_wireguard client` |
+| WireGuard VPN 服务端 | `armbian-config --api module_wireguard server` |
+| 移除 WireGuard | `armbian-config --api module_wireguard remove` |
+| 彻底清除 WireGuard及数据目录 | `armbian-config --api module_wireguard purge` |
+| 生成 WireGuard VPN 客户端二维码 | `armbian-config --api module_wireguard qrcode` |
+| 查看状态 | `armbian-config --api module_wireguard status` |
+| 查看帮助 | `armbian-config --api module_wireguard help` |
 
 ---
 
-_Part of Armbian's [Virtual Private Network tools](/software/vpn/) software._
+_本应用归入 Armbian [虚拟专用网络工具](/software/vpn/) 分类。_

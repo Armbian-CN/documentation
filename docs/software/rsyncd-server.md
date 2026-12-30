@@ -1,7 +1,7 @@
 ---
 title: "Rsyncd server"
-seo_title: "Install Rsyncd server on Armbian"
-description: "Install and run Rsyncd server on Armbian — Rsyncd server. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Rsyncd server"
+description: "在 Armbian 上安装和运行 Rsyncd server。部署 Armbian 的 rsyncd 文件同步服务。适用于 ARM64 和 x86 单板计算机。"
 image: /images/RSD001.png
 category: "Armbian"
 comments: true
@@ -14,25 +14,25 @@ comments: true
 <!--- section image STOP from tools/include/images/RSD001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://forum.armbian.com/)
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span> · :material-book-open-variant:{ title="文档" } [文档](https://forum.armbian.com/)
 
 
-Install from **[armbian-config](/config/) → Software → Armbian → Rsyncd server**
+安装入口为 **[armbian-config](/config/) → Software → Armbian → Rsyncd server**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://forum.armbian.com/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://forum.armbian.com/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd RSD001
 ~~~
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_armbian_rsyncd install` |
-| Remove Armbian rsyncd server | `armbian-config --api module_armbian_rsyncd remove` |
+| 安装 | `armbian-config --api module_armbian_rsyncd install` |
+| 移除 Armbian rsyncd 服务 | `armbian-config --api module_armbian_rsyncd remove` |
 
 ---
 
-_Part of Armbian's [Armbian infrastructure services](/software/armbian/) software._
+_本应用归入 Armbian [Armbian 基础设施服务](/software/armbian/) 分类。_

@@ -1,7 +1,7 @@
 ---
 title: "Proxmox VE"
-seo_title: "Install Proxmox VE on Armbian"
-description: "Install and run Proxmox VE on Armbian — Proxmox VE virtualization platform (keeps the Armbian kernel). Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Proxmox VE"
+description: "在 Armbian 上安装和运行 Proxmox VE。部署保留 Armbian 内核的虚拟化平台。适用于 ARM64 和 x86 单板计算机。"
 image: /images/PVE001.png
 category: "Management"
 comments: true
@@ -14,90 +14,90 @@ comments: true
 <!--- section image STOP from tools/include/images/PVE001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_13_Trixie) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8006`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · :material-book-open-variant:{ title="文档" } [文档](https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_13_Trixie) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8006`
 
 
 <!--- header START from tools/include/markdown/PVE001-header.md --->
-[Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment) is a complete, open-source server virtualization platform for running **KVM virtual machines** and **LXC containers** from a single, integrated web interface. It combines the tooling for compute, storage and software-defined networking so you can manage a whole host — or a cluster of them — from your browser.
+[Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment) 是一个开源服务器虚拟化平台，可在统一的网页界面运行 **KVM 虚拟机**和 **LXC 容器**。它集成计算、存储和软件定义网络工具，可通过浏览器管理整台主机或一个集群。
 
-This module installs Proxmox VE 9 from the official *no-subscription* repository on **Debian 13 (trixie)**, on both **amd64 and arm64**, and — unlike the upstream guide — **keeps the running Armbian kernel** instead of pulling the Proxmox one.
+此模块在 **amd64 或 arm64** 的 **Debian 13（trixie）** 上，通过官方 *no-subscription* 仓库安装 Proxmox VE 9，并**保留正在运行的 Armbian 内核**。
 
-*Key Features*
+*主要功能*
 
-- **KVM virtual machines**: Full hardware-accelerated VMs via the board's KVM-enabled Armbian kernel.
-- **LXC containers**: Lightweight, fast system containers alongside your VMs.
-- **Web management**: Manage guests, storage, backups and networking from `https://<ip>:8006`.
-- **ZFS storage**: Installs ZFS (via DKMS, built against the Armbian kernel) so you can create ZFS pools and datasets for VM/container storage.
-- **Keeps your kernel**: Installs `pve-manager` (no kernel dependency) rather than the `proxmox-ve` meta, so your Armbian kernel and DTBs stay in place.
-- **No subscription needed**: Uses the public `pve-no-subscription` repository.
+- **KVM 虚拟机**。通过支持 KVM 的 Armbian 内核运行硬件加速的虚拟机。
+- **LXC 容器**。在虚拟机之外运行轻量、快速的系统容器。
+- **网页管理**。在 `https://<ip>:8006` 管理来宾系统、存储、备份及网络。
+- **ZFS 存储**。通过 DKMS 针对 Armbian 内核构建并安装 ZFS，可创建用于虚拟机和容器存储的 ZFS 池及数据集。
+- **保留内核**。安装无需依赖内核的 `pve-manager`，因此会保留现有的 Armbian 内核和 DTB。上游的元软件包为 `proxmox-ve`。
+- **无需订阅**。使用公开的 `pve-no-subscription` 仓库。
 
 ---
 
-Ideal for turning an Armbian board into a lightweight hypervisor without giving up the board's own kernel and hardware support.
+可将 Armbian 开发板用作轻量虚拟化主机，并继续使用原有内核及其硬件支持。
 
 <!--- header STOP from tools/include/markdown/PVE001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Management → Proxmox VE**
+安装入口为 **[armbian-config](/config/) → Software → Management → Proxmox VE**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_13_Trixie).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_13_Trixie)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd PVE001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/PVE001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username: `root` (your system root password)
+    - 用户名 `root`，密码为系统的 root 密码。
 
-    Official documentation: <https://pve.proxmox.com/pve-docs/>
+    官方文档 <https://pve.proxmox.com/pve-docs/>。
 
-=== "Runs on the Armbian kernel"
+=== "在 Armbian 内核上运行"
 
-    This install intentionally omits the Proxmox kernel and runs on the board's
-    Armbian kernel:
+    此安装方式使用开发板的 Armbian 内核。
 
-    - KVM virtual machines and LXC containers work provided the running kernel
-      offers the needed support (KVM / `/dev/kvm` and container
-      cgroups/namespaces) — which the Armbian kernels for these arches normally do.
-    - This module **installs ZFS** for you (via DKMS, built against the Armbian
-      kernel), so ZFS storage pools work out of the box; only ZFS-on-**root**
-      (boot) is out of scope.
 
-=== "Requirements"
+    - 正在运行的内核须支持 KVM（`/dev/kvm`）及容器所需的 cgroup 和命名空间，才能运行 KVM 虚拟机和 LXC 容器。
+      上述架构上的 Armbian 内核通常提供这些功能。
 
-    - **Armbian Trixie** (Debian 13) on **amd64** or **arm64** (enforced by the installer).
-    - **Recommended:** the hostname should resolve to a non-loopback IP in
-      `/etc/hosts`, e.g.:
+    - 此模块通过 DKMS 针对 Armbian 内核构建并**安装 ZFS**，安装后即可使用 ZFS 存储池。
+      将 **根文件系统**放在 ZFS 上引导启动超出此模块的范围。
+
+
+=== "系统要求"
+
+    - **amd64** 或 **arm64** 的 **Armbian Trixie**（Debian 13），安装器会检查。
+    - **建议**在 `/etc/hosts` 中将主机名解析到非回环 IP，例如下面所示。
+
 
         ```
         192.168.1.50   pve.local pve
         ```
 
-        If it resolves only to a loopback address (`127.x` or IPv6 `::1`), the
-        installer warns and lets you continue, but the web UI and clustering
-        may not work until you fix `/etc/hosts`.
+        如果主机名只能解析到回环地址（`127.x` 或 IPv6 `::1`），安装器会发出警告，并允许继续。
+        修正 `/etc/hosts` 前，网页界面或集群功能可能无法使用。
 
-=== "Directories"
 
-    - Configuration: `/etc/pve`
-    - Cluster data: `/var/lib/pve-cluster`
+=== "目录"
+
+    - 配置目录 `/etc/pve`
+    - 集群数据 `/var/lib/pve-cluster`
 
 <!--- footer STOP from tools/include/markdown/PVE001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_proxmox install` |
-| Remove Proxmox VE | `armbian-config --api module_proxmox remove` |
-| Purge Proxmox VE with cluster data | `armbian-config --api module_proxmox purge` |
-| Status | `armbian-config --api module_proxmox status` |
-| Help | `armbian-config --api module_proxmox help` |
+| 安装 | `armbian-config --api module_proxmox install` |
+| 移除 Proxmox VE | `armbian-config --api module_proxmox remove` |
+| 彻底清除 Proxmox VE 及集群数据 | `armbian-config --api module_proxmox purge` |
+| 查看状态 | `armbian-config --api module_proxmox status` |
+| 查看帮助 | `armbian-config --api module_proxmox help` |
 
 ---
 
-_Part of Armbian's [Remote File & Management tools](/software/management/) software._
+_本应用归入 Armbian [远程文件与系统管理工具](/software/management/) 分类。_
