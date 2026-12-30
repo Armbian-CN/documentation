@@ -1,185 +1,185 @@
 ---
-seo_title: "Update & upgrade Armbian"
-description: "Apply OS updates and run Debian and Ubuntu distribution upgrades on Armbian single-board computers with the armbian-config utility."
+seo_title: "更新和升级 Armbian"
+description: "使用 armbian-config 安装 Armbian 系统更新，并了解 Debian 与 Ubuntu 跨版本升级的选项和风险。"
 comments: true
 ---
 
-# OS Updates
+# 系统更新 { #os-updates }
 
 
-OS updates and distribution upgrades
+操作系统更新与发行版升级
 
-## Firmware
+## 固件更新 { #firmware }
 
 
-Enable Armbian firmware upgrades
+启用 Armbian 固件更新
 
 
 <!--- section image START from tools/include/images/UPD001.png --->
-![Firmware](/images/UPD001.png)
+![固件更新](/images/UPD001.png)
 <!--- section image STOP from tools/include/images/UPD001.png --->
 
 
 <!--- header START from tools/include/markdown/UPD001-header.md --->
-**Enable Armbian firmware upgrades** manages whether the Armbian firmware (kernel + u-boot + firmware) packages are held or unheld in the package manager. By removing or setting the hold, it controls if firmware updates are applied automatically through regular `apt update` and `apt upgrade` processes. This allows users to either freeze the firmware version for stability or enable updates for improved hardware support.
+此项控制软件包管理器是否锁定 Armbian 的内核、U-Boot 和固件软件包。解除锁定后，常规的 `apt update` 和 `apt upgrade` 流程可以更新这些包；锁定后则保留现有版本。
 
 <!--- header STOP from tools/include/markdown/UPD001-header.md --->
 
 
-~~~ bash title="Firmware"
+~~~ bash title="固件更新"
 armbian-config --cmd UPD001
 ~~~
 
 
-~~~ bash title="Disable Armbian firmware upgrades"
+~~~ bash title="禁用 Armbian 固件更新"
 armbian-config --cmd UPD002
 ~~~
 
 
 
-## Rolling
+## 滚动仓库 { #rolling }
 
 
-Switch system to rolling packages repository
+将系统切换到滚动软件包仓库
 
 
 <!--- header START from tools/include/markdown/ROLLIN-header.md --->
-The daily rolling repository offers frequently updated packages directly from development branches. It provides access to the latest features, bug fixes, and hardware support improvements but may introduce instability or regressions. This channel is intended for testing, development, and users who need the newest updates at the cost of reduced stability.
+每日滚动仓库直接提供开发分支中的软件包，更新较频繁。它能较早提供新功能、修复和硬件支持改进，但也可能引入不稳定或功能回退。适合测试、开发和愿意承担稳定性风险的用户。
 
 <!--- header STOP from tools/include/markdown/ROLLIN-header.md --->
 
 
-~~~ bash title="Rolling"
+~~~ bash title="滚动仓库"
 armbian-config --cmd ROLLIN
 ~~~
 
 
-## Stable
+## 稳定仓库 { #stable }
 
 
-Switch system to stable packages repository
+将系统切换到稳定软件包仓库
 
 
 <!--- header START from tools/include/markdown/STABLE-header.md --->
-The stable repository provides thoroughly tested packages intended for production use. Updates from this channel prioritize stability, long-term reliability, and minimal risk, ensuring systems remain secure and operational without unexpected changes. Only critical bug fixes and essential improvements are introduced after extensive testing.
+稳定仓库提供经过测试的软件包，适合生产环境。更新以长期可靠性和降低风险为优先，只在充分测试后引入关键修复与必要改进。
 
 <!--- header STOP from tools/include/markdown/STABLE-header.md --->
 
 
-~~~ bash title="Stable"
+~~~ bash title="稳定仓库"
 armbian-config --cmd STABLE
 ~~~
 
 
-## Stable Distro Upgrade
+## 升级到稳定发行版 { #stable-distro-upgrade }
 
 
-Distribution upgrade to latest stable / LTS
+升级到较新的稳定版或 LTS
 
 
 <!--- header START from tools/include/markdown/STD001-header.md --->
-Stable / LTS upgrades move your system to a newer release of Debian or Ubuntu, bringing updated system packages along with long-term security fixes and bug patches. This makes them the safest choice for reliable, everyday use.
+此选项将系统升级到较新的稳定版 Debian 或 Ubuntu，获得更新的软件包、安全修复和缺陷补丁。升级过程仍有以下风险。
 
-!!! Warning "Risks of Stable Upgrades"
+!!! warning "跨版本升级到稳定版的风险"
 
-    Distribution upgrades are experimental and **not supported by Armbian**. Use at your own risk.
+    发行版跨版本升级为实验功能，**Armbian 不提供支持**，请自行评估其风险。
 
-    Even LTS → LTS upgrades (e.g., **Debian Bookworm → Trixie**, **Ubuntu Jammy → Noble**) carry some risks:
+    即使是稳定版之间的升级，例如 **Debian Bookworm → Trixie** 或 **Ubuntu Jammy → Noble**，也可能出现：
 
-    - **Broken dependencies** – some packages may fail to upgrade or be removed.  
-    - **Configuration overrides** – local changes may be replaced by defaults.  
-    - **Downtime** – failed upgrades may require console access, manual recovery, or a full reinstall.  
+    - **依赖关系损坏**：部分软件包可能无法升级或被移除。
+    - **配置被覆盖**：本地改动可能被默认配置替换。
+    - **服务中断**：升级失败后可能需要进入控制台、手动恢复或重新安装。
 
-    Because Armbian integrates upstream Debian/Ubuntu with custom board support packages, upgrades may still trigger **unexpected breakage** on some devices.  
+    Armbian 将上游 Debian 或 Ubuntu 与板级支持包集成。部分设备在升级后可能遇到兼容性问题。
 
 <!--- header STOP from tools/include/markdown/STD001-header.md --->
 
 
-~~~ bash title="Stable Distro Upgrade"
+~~~ bash title="升级到稳定发行版"
 armbian-config --cmd STD001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/STD001-footer.md --->
-Best Practices
+建议做法
 
-1. **Back up your data** (system and configuration).  
-2. **Test on a spare device or SD card** before upgrading production systems.  
-3. **Read the official release notes** of your target distribution:  
-- [Armbian FAQ: Can I upgrade my userspace flavor?](/user-guide/faq/#can-i-upgrade-my-userspace-flavor-like-bookworm-trixie-or-jammy-noble)  
-- [Debian upgrade notes](https://www.debian.org/releases/trixie/release-notes/upgrading.en.html)  
-- [Ubuntu release upgrade guide](https://documentation.ubuntu.com/server/how-to/software/upgrade-your-release/)  
-4. **Ensure you have console access** (serial, HDMI + keyboard, SSH).  
-5. **Consider fresh installs** if uptime and stability matter more than keeping the old environment.  
+1. **备份数据**，包括系统和配置。
+2. **先在备用设备或 SD 卡上测试**，再升级生产系统。
+3. **阅读目标发行版的官方版本说明**：
+- [Armbian 常见问题：可以跨版本升级用户空间吗？](/user-guide/faq/#can-i-upgrade-my-userspace-flavor-like-bookworm-trixie-or-noble-resolute)
+- [Debian 升级说明](https://www.debian.org/releases/trixie/release-notes/upgrading.en.html)
+- [Ubuntu 发行版升级指南](https://documentation.ubuntu.com/server/how-to/software/upgrade-your-release/)
+4. **确认可以访问控制台**（如串口、HDMI 加键盘或 SSH）。
+5. 如果稳定性和可用性比保留旧环境更重要，**考虑全新安装**。
 
 <!--- footer STOP from tools/include/markdown/STD001-footer.md --->
 
 
-## Unstable Distro Upgrade
+## 升级到非稳定发行版 { #unstable-distro-upgrade }
 
 
-Distribution upgrade to rolling unstable
+将发行版升级到滚动的非稳定版本
 
 
 <!--- header START from tools/include/markdown/UNS001-header.md --->
-Non-LTS releases are intended for **developers, testers, and enthusiasts** who want the latest features — **not for production systems**.  
+非 LTS 版本适合想尝试新功能的开发者、测试者和进阶用户，不适用于生产系统。
 
-!!! Warning "Risks of Unstable Upgrades"
+!!! warning "升级到非稳定版的风险"
 
-    Distribution upgrades are experimental and **not supported by Armbian**. Use at your own risk.
+    发行版跨版本升级为实验功能，**Armbian 不提供支持**，请自行评估其风险。
 
-    - **High chance of breakage** – dependencies, bootloader, or kernel may fail.  
-    - **Short lifecycle** – requires frequent re-upgrades (every ~6–9 months).  
-    - **Unfinished features** – packages may be experimental or not fully supported.  
-    - **Armbian compatibility** – integration with board support packages is less tested.  
+    - **故障概率较高**：依赖、引导加载程序或内核可能出错。
+    - **生命周期短**：通常每约 6 至 9 个月需要再次升级。
+    - **功能可能尚未完成**：软件包可能还在试验阶段，或没有完整支持。
+    - **Armbian 兼容性**：与板级支持包的集成测试较少。
 
 <!--- header STOP from tools/include/markdown/UNS001-header.md --->
 
 
-~~~ bash title="Unstable Distro Upgrade"
+~~~ bash title="升级到非稳定发行版"
 armbian-config --cmd UNS001
 ~~~
 
 
-## Remove Watchtower
+## 移除 Watchtower { #remove-watchtower }
 
 
-Disable automating Docker image updating (Watchtower, unmaintained)
+关闭 Docker 镜像自动更新（Watchtower 已无人维护）
 
 
-~~~ bash title="Remove Watchtower"
+~~~ bash title="移除 Watchtower"
 armbian-config --cmd WTC002
 ~~~
 
 
-## Packages
+## 软件包更新 { #packages }
 
 
-Enable automatic package updates.
+启用软件包自动更新
 
 
 <!--- section image START from tools/include/images/UNAT01.png --->
-![Packages](/images/UNAT01.png)
+![软件包更新](/images/UNAT01.png)
 <!--- section image STOP from tools/include/images/UNAT01.png --->
 
 
 <!--- header START from tools/include/markdown/UNAT01-header.md --->
-Unattended upgrades automatically install security updates and important package updates on your system without requiring manual intervention. It helps keep your system secure, stable, and up-to-date by silently applying patches. The behavior is fully configurable — you can control which packages are upgraded, set reboot options, and customize notifications or logging.
+无人值守升级可以自动安装安全更新和重要的软件包更新，无需手动操作。可配置更新范围、重启选项、通知和日志记录。
 
 <!--- header STOP from tools/include/markdown/UNAT01-header.md --->
 
 
-~~~ bash title="Packages"
+~~~ bash title="启用软件包自动更新"
 armbian-config --cmd UNAT01
 ~~~
 
 
-~~~ bash title="Configure automatic package updates"
+~~~ bash title="配置软件包自动更新"
 armbian-config --cmd UNAT02
 ~~~
 
 
-~~~ bash title="Disable automatic package updates"
+~~~ bash title="禁用软件包自动更新"
 armbian-config --cmd UNAT03
 ~~~
 

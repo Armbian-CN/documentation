@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **167** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **14** 篇。
+共 **181** 篇，未开始 **156** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **25** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -80,9 +80,9 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`advanced-configuration.md`](docs/user-guide/advanced-configuration.md) | Advanced features and tasks | 高级配置 | 未开始 | — | — | `7078ced` | — |
+| [`advanced-configuration.md`](docs/user-guide/advanced-configuration.md) | Advanced features and tasks | 高级配置 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对命令、适用条件及旧版本提示，未执行实机配置 |
 | [`networking.md`](docs/user-guide/networking.md) | CLI and desktop images | 网络配置 | 已完成 | 2026-12-30 | 2026-12-31 | `7078ced` | Netplan 合并与试用步骤已按官方文档校对，YAML 语法已检查，未做设备实测 |
-| [`autoconfig.md`](docs/user-guide/autoconfig.md) | Automatic first boot configuration | 首次启动配置 | 未开始 | — | — | `7078ced` | — |
+| [`autoconfig.md`](docs/user-guide/autoconfig.md) | Automatic first boot configuration | 首次启动配置 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对指令表和默认行为，保留示例并补充安全传输提示，未运行首次启动配置 |
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
@@ -104,23 +104,23 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/config/index.md) | Armbian Config | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/config/index.md) | Armbian Config | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对命令用法和仓库安装示例，未在其他发行版实装 |
 
 ### 系统
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`kernel.md`](docs/config/kernel.md) | Hardware | 内核 | 未开始 | — | — | `7078ced` | — |
-| [`desktops.md`](docs/config/desktops.md) | Desktop | 桌面环境 | 未开始 | — | — | `7078ced` | — |
-| [`storage.md`](docs/config/storage.md) | Storage | 存储 | 未开始 | — | — | `7078ced` | — |
-| [`access.md`](docs/config/access.md) | SSH daemon | 访问 | 未开始 | — | — | `7078ced` | — |
-| [`user.md`](docs/config/user.md) | Shell and MOTD | 用户 | 未开始 | — | — | `7078ced` | — |
-| [`updates.md`](docs/config/updates.md) | OS Updates | 更新 | 未开始 | — | — | `7078ced` | — |
+| [`kernel.md`](docs/config/kernel.md) | Hardware | 内核 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对内核切换、设备树与恢复提醒，未切换实机内核 |
+| [`desktops.md`](docs/config/desktops.md) | Desktop | 桌面环境 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对各桌面档位、自动登录选项、命令编号和配图，未实机安装 |
+| [`storage.md`](docs/config/storage.md) | Storage | 存储 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 按 OpenZFS 和内核文档核对 ARC 上限、强制导入和 ZRAM 容量解释，未实机调整存储 |
+| [`access.md`](docs/config/access.md) | SSH daemon | 访问 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对 SSH 菜单与命令编号，未修改运行中的 SSH 服务 |
+| [`user.md`](docs/config/user.md) | Shell and MOTD | 用户 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对 Shell 与登录提示的菜单和命令编号，未更改现有账户 |
+| [`updates.md`](docs/config/updates.md) | OS Updates | 更新 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对冻结、滚动仓库与升级警告，修正 FAQ 锚点，未执行升级 |
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`network.md`](docs/config/network.md) | Fixed and wireless network settings | 网络 | 未开始 | — | — | `7078ced` | — |
-| [`localisation.md`](docs/config/localisation.md) | Localisation | 区域与语言 | 未开始 | — | — | `7078ced` | — |
+| [`network.md`](docs/config/network.md) | Fixed and wireless network settings | 网络 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对地址字段、示例命令和网卡检查，未更改实机网络配置 |
+| [`localisation.md`](docs/config/localisation.md) | Localisation | 区域与语言 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对设置对应的命令编号，未改动实机配置 |
 
 ---
 

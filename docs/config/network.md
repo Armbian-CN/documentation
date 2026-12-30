@@ -1,19 +1,19 @@
 ---
-seo_title: "Armbian networking: Wi-Fi & static IP"
-description: "Configure wired and wireless networking on Armbian: Wi-Fi, static IP, DHCP and advanced bridged setups on single-board computers with armbian-config."
+seo_title: "Armbian 网络设置：Wi-Fi 与静态 IP"
+description: "使用 armbian-config 配置有线和无线网络，包括 Wi-Fi、静态 IP、DHCP 和网桥等高级设置。"
 comments: true
 ---
 
-# Fixed and wireless network settings
+# 有线与无线网络设置 { #fixed-and-wireless-network-settings }
 
-## Basic setup
+## 基础配置 { #basic-setup }
 
 
-Basic network setup
+基础网络配置
 
 
 <!--- section image START from tools/include/images/BNS001.png --->
-![Basic setup](/images/BNS001.png)
+![基础配置](/images/BNS001.png)
 <!--- section image STOP from tools/include/images/BNS001.png --->
 
 
@@ -32,86 +32,86 @@ graph LR
 <!--- header STOP from tools/include/markdown/BNS001-header.md --->
 
 
-~~~ bash title="Basic setup"
+~~~ bash title="基础配置"
 armbian-config --cmd BNS001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/BNS001-footer.md --->
-**Select Interface:**  
-Choose the desired network interface, such as:
+**选择接口**
+选取需要配置的网络接口，例如：
 
-- `eth0` for wired Ethernet
-- `wlan0` for wireless connections
+- `eth0`：有线以太网。
+- `wlan0`：无线连接。
 
-If selecting a **wireless interface**:
+如果选择**无线接口**：
 
-- A list of available Access Points (APs) will be displayed.
-- Select your preferred AP and enter the password when prompted.
-- Leave the password field empty for open networks.
+- 程序会列出可用接入点（AP）。
+- 选择所需的接入点，按提示输入密码。
+- 开放网络的密码栏留空。
 
-**IP Address Configuration:**  
-Choose between:
+**配置 IP 地址**
+选择以下一种方式：
 
-- **DHCP (Dynamic Host Configuration Protocol):**  
-  Automatically assigns an IP address.
+- **DHCP（动态主机配置协议）**
+  自动获取 IP 地址。
 
-- **Static IP:**  
-  Manually enter the following details:
-  - **MAC Address (optional):** Specify if you want to spoof the MAC address.
-  - **IP Address:** Use CIDR notation (e.g., `192.168.1.10/24`).
-  - **Route:** Default is `0.0.0.0/0`.
-  - **Gateway:** Typically the router’s IP (e.g., `192.168.1.1`).
-  - **DNS:** Default is `9.9.9.9`, but you can specify another.
+- **静态 IP**
+  手动填写以下信息：
+  - **MAC 地址（可选）**：如需覆盖接口原有的 MAC 地址，请在此填写。
+  - **IP 地址**：使用 CIDR 格式，例如 `192.168.1.10/24`。
+  - **路由**：默认为 `0.0.0.0/0`。
+  - **网关**：通常填写路由器的 IP 地址，例如 `192.168.1.1`。
+  - **DNS**：默认为 `9.9.9.9`，也可指定其他地址。
 
-**Finalize Configuration:**  
+**应用配置**
 
-- Review and confirm your settings.
-- The system will apply the configurations.
-- Your network connection should then be fully established.
+- 检查并确认设置。
+- 系统将应用配置。
+- 配置完成后，检查网络连接是否正常。
 
-If you experience issues or prefer full control, follow the [manual networking setup guide](https://docs.armbian.com/user-guide/networking/).
+如果遇到问题或需要手动配置，请参阅[手动网络配置指南](https://docs.armbian.com/user-guide/networking/)。
 
 <!--- footer STOP from tools/include/markdown/BNS001-footer.md --->
 
 
-~~~ bash title="Remove Fallback DHCP Configuration"
+~~~ bash title="移除备用 DHCP 配置"
 armbian-config --cmd BNS002
 ~~~
 
 
 
-## View configuration
+## 查看配置 { #view-configuration }
 
 
-View Network Configuration
+查看网络配置
 
 
 <!--- section image START from tools/include/images/VNS001.png --->
-![View configuration](/images/VNS001.png)
+![查看配置](/images/VNS001.png)
 <!--- section image STOP from tools/include/images/VNS001.png --->
 
 
 <!--- header START from tools/include/markdown/VNS001-header.md --->
-View Network Configuration allows you to display the system’s active network settings as a Netplan YAML configuration. This shows interfaces, IP addresses, gateways, DNS servers, and other networking details in a clean, human-readable format. Useful for verifying, troubleshooting, or manually editing network setup on systems that use Netplan for managing network interfaces.
+以 Netplan YAML 格式查看系统当前生效的网络配置，包括接口、IP 地址、网关和 DNS 服务器。使用 Netplan 管理网络时，可以用这项功能核对设置、排查问题或准备手动修改配置。
 
 <!--- header STOP from tools/include/markdown/VNS001-header.md --->
 
 
-~~~ bash title="View configuration"
+~~~ bash title="查看配置"
 armbian-config --cmd VNS001
 ~~~
 
 
-## Advanced
+## 高级配置 { #advanced }
 
 
-Advanced bridged network configuration
+高级网桥配置
 
-#### Add or Change
+#### 添加或更改 { #add-or-change }
 
 
-Add / change interface
+添加或更改网络接口
 
 
 <!--- header START from tools/include/markdown/NEA002-header.md --->
@@ -132,50 +132,50 @@ graph LR
 <!--- header STOP from tools/include/markdown/NEA002-header.md --->
 
 
-~~~ bash title="Add or Change"
+~~~ bash title="添加或更改"
 armbian-config --cmd NEA002
 ~~~
 
 
 <!--- footer START from tools/include/markdown/NEA002-footer.md --->
-=== "Wired device check"
+=== "检查有线设备"
 
-    In order to configure your network devices, they need to be supported the kernel.
+    网卡需要内核驱动支持，才能进行配置。
 
-    To verify, use command:
+    运行以下命令检查：
 
     ```sh
     ip addr
     ```
 
-    It is usually something like eth0, enp4s3 or lan.
+    接口名称通常类似 `eth0`、`enp4s3` 或 `lan`。
 
-=== "Wireless device check"
+=== "检查无线设备"
 
-    In order to configure your wireless network devices, they need to be supported the kernel.
+    无线网卡需要内核驱动支持，才能进行配置。
 
-    To verify, use command:
+    运行以下命令检查：
 
     ```sh
     iw dev | awk '$1=="Interface"{print $2}'
     ```
 
-    It is usually something like `wlan0`, `wlo1` or `wlx12334c47dec3`. If you get blank response, it means your WiFi device / dongle is not supported by the kernel.
+    接口名称通常类似 `wlan0`、`wlo1` 或 `wlx12334c47dec3`。如果没有输出，内核可能不支持这块无线网卡或 USB 无线适配器。
 
 <!--- footer STOP from tools/include/markdown/NEA002-footer.md --->
 
 
-~~~ bash title="Revert to Armbian defaults"
+~~~ bash title="恢复 Armbian 默认配置"
 armbian-config --cmd NEA003
 ~~~
 
 
-~~~ bash title="Show configuration"
+~~~ bash title="显示配置"
 armbian-config --cmd NEA004
 ~~~
 
 
-~~~ bash title="Show active status"
+~~~ bash title="显示当前状态"
 armbian-config --cmd NEA005
 ~~~
 

@@ -1,155 +1,155 @@
 ---
-seo_title: "Armbian kernels, headers & device-tree overlays"
-description: "Switch kernels, install headers and manage device-tree overlays and the boot environment on Armbian single-board computers with armbian-config."
+seo_title: "Armbian 内核、头文件与设备树覆盖层"
+description: "通过 armbian-config 切换内核、安装头文件并管理设备树覆盖层和启动环境。"
 comments: true
 ---
 
-# Hardware
+# 硬件 { #hardware }
 
 
-Alternative kernels, headers, overlays, bootenv
+内核切换、内核头文件、设备树覆盖层与启动环境
 
-## Alternative kernels
+## 切换内核 { #alternative-kernels }
 
 
-Use alternative kernels
+使用其他内核
 
 
 <!--- section image START from tools/include/images/KER001.png --->
-![Alternative kernels](/images/KER001.png)
+![切换内核](/images/KER001.png)
 <!--- section image STOP from tools/include/images/KER001.png --->
 
 
 <!--- header START from tools/include/markdown/KER001-header.md --->
-Switching between different kernel versions can significantly impact the functionality of your device. A newer or older kernel may introduce changes to hardware compatibility, drivers, and system stability. Some features may stop working, while others may improve or be reintroduced.
+切换内核版本可能影响硬件兼容性、驱动和系统稳定性。升级或降级后，有些功能可能失效，另一些功能可能改善或恢复。
 
-!!! danger "Kernel changes carry inherent risks!"
+!!! danger "切换内核有风险"
 
-    - A mismatched or incompatible kernel may result in **boot failures**, rendering the system unresponsive.
-    - Certain peripherals or hardware components (e.g., Wi-Fi, GPU acceleration, or power management) may no longer function correctly.
-    - Custom configurations or third-party modules might need to be recompiled or adjusted to work with the new kernel.
+    - 内核不匹配或不兼容时，系统可能**无法启动**。
+    - Wi-Fi、GPU 加速、电源管理等外设或硬件功能可能无法正常工作。
+    - 自定义配置和第三方模块可能需要调整或重新编译。
 
-    Precautions Before Switching Kernels
-    Before switching kernels, it is **strongly recommended** to:
+    切换前的准备
+    切换内核前，强烈建议：
 
-    1. **Back up your system** to prevent data loss.
-    2. **Verify compatibility** of your hardware and essential drivers with the target kernel version.
-    3. **Keep a rescue method available**, such as a bootable SD card / USB drive or serial console access, to recover the system if necessary.
+    1. **备份系统**，以免数据丢失。
+    2. **确认兼容性**，检查硬件和关键驱动能否在目标内核上工作。
+    3. **准备恢复手段**，例如可启动的 SD 卡、U 盘或串口控制台。
 
-    Recovery Steps if Boot Fails
-    If your device fails to boot after a kernel change, you may need to:
+    启动失败后的恢复步骤
+    切换内核后如果无法启动，可以尝试：
 
-    - **Revert to a previous working kernel** using recovery options.
-    - **Use a serial console or debug mode** to diagnose the issue.
-    - **Reinstall the system** if no recovery options are available.
+    - 通过恢复选项**切回能正常工作的内核**。
+    - **通过串口控制台或调试模式**诊断问题。
+    - 如果没有其他恢复手段，可以**重新安装系统**。
 
-    **Exercise caution when switching kernels, especially on production systems or devices with limited recovery options.**
+    **请谨慎切换内核，尤其是在生产系统或恢复手段有限的设备上。**
 
 <!--- header STOP from tools/include/markdown/KER001-header.md --->
 
 
-~~~ bash title="Alternative kernels"
+~~~ bash title="切换内核"
 armbian-config --cmd KER001
 ~~~
 
 
-## Kernel Headers
+## 内核头文件 { #kernel-headers }
 
 
-Install Linux headers
+安装 Linux 内核头文件
 
 
 <!--- section image START from tools/include/images/HEAD01.png --->
-![Kernel Headers](/images/HEAD01.png)
+![内核头文件](/images/HEAD01.png)
 <!--- section image STOP from tools/include/images/HEAD01.png --->
 
 
 <!--- header START from tools/include/markdown/HEAD01-header.md --->
-Kernel headers are files required to build modules (drivers) or software that interfaces directly with the Linux kernel. Installing headers ensures compatibility when compiling custom drivers, DKMS modules (like ZFS, WireGuard), or updating third-party software that requires access to kernel internals. The installed headers match your running kernel version and are critical for system extensions and hardware support.
+编译内核模块、驱动或需要直接与内核交互的软件时，要使用与当前内核版本匹配的头文件。自定义驱动、ZFS 等 DKMS 模块，以及依赖内核内部结构的第三方软件，都可能需要这些文件。
 
 <!--- header STOP from tools/include/markdown/HEAD01-header.md --->
 
 
-~~~ bash title="Kernel Headers"
+~~~ bash title="安装内核头文件"
 armbian-config --cmd HEAD01
 ~~~
 
 
-~~~ bash title="Remove Headers"
+~~~ bash title="移除内核头文件"
 armbian-config --cmd HEAD02
 ~~~
 
 
 
-## Device Tree Overlays
+## 设备树覆盖层 { #device-tree-overlays }
 
 
-Manage device tree overlays
+管理设备树覆盖层
 
 
 <!--- section image START from tools/include/images/DTO001.png --->
-![Device Tree Overlays](/images/DTO001.png)
+![设备树覆盖层](/images/DTO001.png)
 <!--- section image STOP from tools/include/images/DTO001.png --->
 
 
 <!--- header START from tools/include/markdown/DTO001-header.md --->
-Device Tree Overlays allow you to dynamically modify the Linux device tree at runtime, without rebuilding the kernel. They are used to enable or configure specific hardware features (like GPIO pins, I²C, SPI, sensors, displays) on single-board computers. Overlays are small snippets that can add, change, or remove parts of the hardware description, making it flexible to adapt the system for different peripherals without recompiling the full device tree.
+设备树覆盖层可在无需重新构建内核的情况下修改设备树。覆盖层可以增加、修改或删除部分硬件描述，用于启用或配置 GPIO、I²C、SPI、传感器和显示器等外设。
 
 <!--- header STOP from tools/include/markdown/DTO001-header.md --->
 
 
-~~~ bash title="Device Tree Overlays"
+~~~ bash title="设备树覆盖层"
 armbian-config --cmd DTO001
 ~~~
 
 
-## Device Tree Editor
+## 设备树编辑器 { #device-tree-editor }
 
 
-Edit device tree
+编辑设备树
 
 
 <!--- section image START from tools/include/images/DTE001.png --->
-![Device Tree Editor](/images/DTE001.png)
+![设备树编辑器](/images/DTE001.png)
 <!--- section image STOP from tools/include/images/DTE001.png --->
 
 
 <!--- header START from tools/include/markdown/DTE001-header.md --->
-The Device Tree Editor allows you to decompile, edit, and recompile device tree blobs (DTB) directly on your system. Device trees describe the hardware layout of your board to the Linux kernel. This tool provides a safe way to modify DTB files by decompiling them to human-readable DTS source, opening them in a text editor, validating the changes, and recompiling back to binary format.
+设备树告诉 Linux 内核开发板的硬件布局。设备树编辑器可以将二进制设备树（DTB）反编译成易读的 DTS 源文件，在文本编辑器中打开，验证修改，再编译回二进制格式。
 
-!!! danger "Incorrect device tree changes can prevent your system from booting!"
+!!! danger "错误的设备树改动可能导致系统无法启动"
 
-    - Modifying the device tree can cause **hardware to stop functioning** or the system to **fail to boot entirely**.
-    - Always verify your changes carefully before applying them.
-    - A backup is created automatically before any modification, and can be restored from the module menu.
-    - **Keep a rescue method available**, such as a bootable SD card or serial console access, to recover the system if necessary.
+    - 修改设备树可能导致**硬件失效**，甚至使**整个系统无法启动**。
+    - 应用前请仔细核对改动。
+    - 每次修改前都会自动备份，可在模块菜单中恢复。
+    - **准备恢复手段**，例如可启动的 SD 卡或串口控制台。
 
 <!--- header STOP from tools/include/markdown/DTE001-header.md --->
 
 
-~~~ bash title="Device Tree Editor"
+~~~ bash title="设备树编辑器"
 armbian-config --cmd DTE001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/DTE001-footer.md --->
-=== "Features"
+=== "功能"
 
-    - **Select and edit** any DTB file from the device tree directory
-    - **Edit active DTB** directly based on the `fdtfile` setting in `/boot/armbianEnv.txt`
-    - **Automatic backups** before every modification with timestamped filenames
-    - **Restore from backup** to revert to a previous device tree
-    - **Validation** of edited DTS source before applying changes
-    - **View device tree info** including model, compatible strings, and DTC version
+    - **选择并编辑**设备树目录中的任意 DTB 文件。
+    - 根据 `/boot/armbianEnv.txt` 的 `fdtfile` 设置直接编辑当前 DTB。
+    - **自动备份**每次修改前的版本，文件名带有时间戳。
+    - **从备份恢复**到之前的设备树版本。
+    - 应用前**验证**修改后的 DTS 源文件。
+    - **查看设备树信息**，包括型号、兼容字符串及 DTC 版本。
 
-=== "Requirements"
+=== "要求"
 
-    - Package: `device-tree-compiler` (installed automatically if missing)
-    - Device tree directory: `/boot/dtb/`
+    - 软件包：`device-tree-compiler`，缺少时会自动安装。
+    - 设备树目录：`/boot/dtb/`。
 
-=== "Backup location"
+=== "备份位置"
 
-    Backups are stored in `/boot/dtb/backup/` with the naming format:
+    备份保存在 `/boot/dtb/backup/`，文件名格式为：
 
     ```
     <original-name>.dtb.<YYYYMMDD_HHMMSS>.bak
@@ -158,35 +158,35 @@ armbian-config --cmd DTE001
 <!--- footer STOP from tools/include/markdown/DTE001-footer.md --->
 
 
-## Odroid Boards Config
+## ODROID 开发板配置 { #odroid-boards-config }
 
 
-Select Odroid board configuration
+选择 ODROID 开发板配置
 
 
-~~~ bash title="Odroid Boards Config"
+~~~ bash title="ODROID 开发板配置"
 armbian-config --cmd ODR001
 ~~~
 
 
-## Boot Environment
+## 启动环境 { #boot-environment }
 
 
-Edit the boot environment
+编辑启动环境
 
 
 <!--- section image START from tools/include/images/BOOT01.png --->
-![Boot Environment](/images/BOOT01.png)
+![启动环境](/images/BOOT01.png)
 <!--- section image STOP from tools/include/images/BOOT01.png --->
 
 
 <!--- header START from tools/include/markdown/BOOT01-header.md --->
-Edit the boot environment allows you to modify critical boot settings stored in `/boot/armbianEnv.txt`. You can adjust options such as root filesystem location, kernel parameters, overlays, boot targets, or enable advanced features like early serial console. This is essential for fine-tuning hardware support, troubleshooting, or optimizing system startup behavior.
+通过编辑 `/boot/armbianEnv.txt` 中的启动环境，可以调整根文件系统的位置、内核参数、设备树覆盖层和启动目标，也可以启用早期串口控制台等功能，用于硬件适配、故障排查和启动优化。
 
 <!--- header STOP from tools/include/markdown/BOOT01-header.md --->
 
 
-~~~ bash title="Boot Environment"
+~~~ bash title="启动环境"
 armbian-config --cmd BOOT01
 ~~~
 

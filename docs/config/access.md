@@ -1,87 +1,87 @@
 ---
-seo_title: "Armbian SSH daemon & 2FA remote access"
-description: "Manage the SSH daemon, harden remote access and enable two-factor authentication (2FA) on Armbian single-board computers with armbian-config."
+seo_title: "Armbian SSH 服务与双因素认证"
+description: "通过 armbian-config 管理 SSH 服务、加固远程访问，并在 Armbian 单板计算机上启用双因素认证（2FA）。"
 comments: true
 ---
 
-# SSH daemon
+# SSH 服务 { #ssh-daemon }
 
 
-Manage SSH daemon options, enable 2FA
+管理 SSH 服务选项与双因素认证
 
-## Native
+## 原生服务 { #native }
 
 
-Disable root login
+禁用 root 登录
 
 
 <!--- section image START from tools/include/images/ACC001.png --->
-![Native](/images/ACC001.png)
+![原生 SSH 服务](/images/ACC001.png)
 <!--- section image STOP from tools/include/images/ACC001.png --->
 
 
 <!--- header START from tools/include/markdown/ACC001-header.md --->
-Manage native SSH daemon allows you to configure SSH server settings such as login security, authentication methods, and connection restrictions. It also enables setting up Two-Factor Authentication (2FA) to further secure SSH access using time-based codes (TOTP), adding an extra layer of protection beyond passwords.
+可以管理原生 SSH 服务的登录安全、认证方式和连接限制，也可以启用基于时间的一次性密码（TOTP），为 SSH 访问增加一层双因素认证（2FA）。
 
 <!--- header STOP from tools/include/markdown/ACC001-header.md --->
 
 
-~~~ bash title="Native"
+~~~ bash title="原生 SSH 服务"
 armbian-config --cmd ACC001
 ~~~
 
 
-~~~ bash title="Enable root login"
+~~~ bash title="允许 root 登录"
 armbian-config --cmd ACC002
 ~~~
 
 
-~~~ bash title="Disable password login"
+~~~ bash title="禁用密码登录"
 armbian-config --cmd ACC003
 ~~~
 
 
-~~~ bash title="Enable password login"
+~~~ bash title="启用密码登录"
 armbian-config --cmd ACC004
 ~~~
 
 
-~~~ bash title="Disable Public key authentication login"
+~~~ bash title="禁用公钥登录"
 armbian-config --cmd ACC005
 ~~~
 
 
-~~~ bash title="Enable Public key authentication login"
+~~~ bash title="启用公钥登录"
 armbian-config --cmd ACC006
 ~~~
 
 
-~~~ bash title="Disable OTP authentication"
+~~~ bash title="禁用 OTP 认证"
 armbian-config --cmd ACC007
 ~~~
 
 
-~~~ bash title="Enable OTP authentication"
+~~~ bash title="启用 OTP 认证"
 armbian-config --cmd ACC008
 ~~~
 
 
-~~~ bash title="Generate new OTP authentication QR code"
+~~~ bash title="生成新的 OTP 认证二维码"
 armbian-config --cmd ACC009
 ~~~
 
 
-~~~ bash title="Show OTP authentication QR code"
+~~~ bash title="显示 OTP 认证二维码"
 armbian-config --cmd ACC010
 ~~~
 
 
-~~~ bash title="Disable last login banner"
+~~~ bash title="禁用上次登录提示"
 armbian-config --cmd ACC011
 ~~~
 
 
-~~~ bash title="Enable last login banner"
+~~~ bash title="启用上次登录提示"
 armbian-config --cmd ACC012
 ~~~
 
@@ -97,39 +97,39 @@ armbian-config --cmd ACC012
 
 
 
-## Containerised
+## 容器化服务 { #containerised }
 
 
-Sandboxed & containerised SSH server
+在沙箱容器中运行 SSH 服务
 
 
 <!--- section image START from tools/include/images/SSH001.png --->
-![Containerised](/images/SSH001.png)
+![容器化 SSH 服务](/images/SSH001.png)
 <!--- section image STOP from tools/include/images/SSH001.png --->
 
 
 <!--- header START from tools/include/markdown/SSH001-header.md --->
-Sandboxed & containerised SSH server allows ssh access without giving keys to the entire server. Giving ssh access via private key often means giving full access to the server. This container creates a limited and sandboxed environment that others can ssh into. The users only have access to the folders mapped and the processes running inside this container.
+容器化 SSH 服务在隔离环境内提供远程访问。用户通过 SSH 登录后，只能访问映射进容器的目录和在容器内运行的进程，不会因此取得宿主机的直接 SSH 访问权限。
 <!--- header STOP from tools/include/markdown/SSH001-header.md --->
 
 
-~~~ bash title="Containerised"
+~~~ bash title="容器化 SSH 服务"
 armbian-config --cmd SSH001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/SSH001-footer.md --->
-=== "Access to SSH server"
+=== "连接 SSH 服务"
 
     - `ssh username@<your.IP> -p 2222`
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/openssh-server`
-    - Configuration directory: `/armbian/openssh-server/config`
-    - Shared storage directory: `USER_DEFINED`
+    - 安装目录：`/armbian/openssh-server`
+    - 配置目录：`/armbian/openssh-server/config`
+    - 共享存储目录：`USER_DEFINED`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f openssh-server
@@ -138,12 +138,12 @@ armbian-config --cmd SSH001
 <!--- footer STOP from tools/include/markdown/SSH001-footer.md --->
 
 
-~~~ bash title="Remove sandboxed SSH server"
+~~~ bash title="移除容器化 SSH 服务"
 armbian-config --cmd SSH002
 ~~~
 
 
-~~~ bash title="Purge sandboxed SSH server with data folder"
+~~~ bash title="彻底移除容器化 SSH 服务及数据目录"
 armbian-config --cmd SSH003
 ~~~
 
