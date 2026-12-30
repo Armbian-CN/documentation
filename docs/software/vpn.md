@@ -1,14 +1,14 @@
 ---
 title: "VPN"
-seo_title: "VPN apps for Armbian"
-description: "Virtual Private Network tools for Armbian on ARM64 and x86 single-board computers: WireGuard, ZeroTier."
+seo_title: "Armbian VPN应用"
+description: "适用于运行 Armbian 的 ARM64 和 x86 单板计算机。虚拟专用网络工具包括 WireGuard、ZeroTier。"
 hub: true
 comments: true
 ---
-# Virtual Private Network tools
+# 虚拟专用网络工具 { #virtual-private-network-tools }
 
 
-Install and configure these applications through [`armbian-config`](/config/) or from the pages below:
+可通过 [`armbian-config`](/config/) 安装和配置这些应用，具体操作见下方各页。
 
-- [WireGuard](/software/wireguard/) — WireGuard VPN server
-- [ZeroTier](/software/zerotier/) — ZeroTier connect devices over your own private network in the world
+- [WireGuard](/software/wireguard/)。WireGuard VPN 服务器
+- [ZeroTier](/software/zerotier/)。通过私有网络连接世界各地的设备

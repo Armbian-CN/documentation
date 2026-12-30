@@ -1,13 +1,13 @@
 ---
-title: "Printing"
-seo_title: "Printing apps for Armbian"
-description: "Tools for printing and 3D printing for Armbian on ARM64 and x86 single-board computers: OctoPrint."
+title: "打印"
+seo_title: "Armbian 打印应用"
+description: "适用于运行 Armbian 的 ARM64 和 x86 单板计算机。打印与 3D 打印工具包括 OctoPrint。"
 hub: true
 comments: true
 ---
-# Tools for printing and 3D printing
+# 打印与 3D 打印工具 { #tools-for-printing-and-3d-printing }
 
 
-Install and configure these applications through [`armbian-config`](/config/) or from the pages below:
+可通过 [`armbian-config`](/config/) 安装和配置这些应用，具体操作见下方各页。
 
-- [OctoPrint](/software/octoprint/) — OctoPrint web-based 3D printers management tool
+- [OctoPrint](/software/octoprint/)。通过网页管理 3D 打印机

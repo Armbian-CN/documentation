@@ -2,7 +2,15 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **104** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **77** 篇。
+共 **181** 篇，未开始 **86** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **95** 篇。
+
+> 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
+>
+> - 第一轮完成软件应用首页和全部 17 个软件分类页。
+> - 第二轮完成 Docker、Portainer、Cockpit、Samba、Webmin、Code-server、Git CLI、NetBox 和 iperf3。
+> - 第三轮完成 AdGuard Home、Pi-hole、Unbound、Duplicati、MariaDB、MySQL、phpMyAdmin、PostgreSQL 和 Redis。
+> - 第四轮完成影音媒体分类下的 12 篇应用指南，涵盖媒体服务、文件协作与同步。
+> - 第五轮完成监控分类下的 7 篇应用指南，以及 avahi-daemon、iptraf-ng 和 nload。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -128,7 +136,7 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/software/index.md) | Armbian Software | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/software/index.md) | Armbian Software | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对安装顺序、Software 菜单、架构与支持范围，并保留安装说明锚点；未安装应用。 |
 
 ### Armbian
 
@@ -436,20 +444,20 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`armbian.md`](docs/software/armbian.md) | Armbian infrastructure services | Armbian 基础设施服务 | 未开始 | — | — | `7078ced` | — |
-| [`backup.md`](docs/software/backup.md) | Backup solutions for your data | 备份工具 | 未开始 | — | — | `7078ced` | — |
-| [`containers.md`](docs/software/containers.md) | Docker containerization and KVM virtual machines | 容器与虚拟机 | 未开始 | — | — | `7078ced` | — |
-| [`database.md`](docs/software/database.md) | SQL database servers and web interface managers | 数据库 | 未开始 | — | — | `7078ced` | — |
-| [`dev-tools.md`](docs/software/dev-tools.md) | Applications and tools for development | 开发工具 | 未开始 | — | — | `7078ced` | — |
-| [`dns.md`](docs/software/dns.md) | Network-wide ad blockers servers | DNS 广告拦截 | 未开始 | — | — | `7078ced` | — |
-| [`downloaders.md`](docs/software/downloaders.md) | Download apps for movies, TV shows, music and subtitles | 下载工具 | 未开始 | — | — | `7078ced` | — |
-| [`finance.md`](docs/software/finance.md) | Manage your finances | 财务 | 未开始 | — | — | `7078ced` | — |
-| [`gaming.md`](docs/software/gaming.md) | Game clients and compatibility tools | 游戏 | 未开始 | — | — | `7078ced` | — |
-| [`home-automation.md`](docs/software/home-automation.md) | Home Automation for control home appliances | 智能家居 | 未开始 | — | — | `7078ced` | — |
-| [`management.md`](docs/software/management.md) | Remote File & Management tools | 管理工具 | 未开始 | — | — | `7078ced` | — |
-| [`media.md`](docs/software/media.md) | Media servers, organizers and editors | 影音媒体 | 未开始 | — | — | `7078ced` | — |
-| [`monitoring.md`](docs/software/monitoring.md) | Real-time monitoring, collecting metrics, up-time status | 监控 | 未开始 | — | — | `7078ced` | — |
-| [`netconfig.md`](docs/software/netconfig.md) | Console network tools for measuring load and bandwidth | 网络工具 | 未开始 | — | — | `7078ced` | — |
-| [`printing.md`](docs/software/printing.md) | Tools for printing and 3D printing | 打印 | 未开始 | — | — | `7078ced` | — |
-| [`vpn.md`](docs/software/vpn.md) | Virtual Private Network tools | 虚拟专用网络 | 未开始 | — | — | `7078ced` | — |
-| [`web-hosting.md`](docs/software/web-hosting.md) | Web server, LEMP, reverse proxy, Let's Encrypt SSL | 网站托管 | 未开始 | — | — | `7078ced` | — |
+| [`armbian.md`](docs/software/armbian.md) | Armbian infrastructure services | Armbian 基础设施服务 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`backup.md`](docs/software/backup.md) | Backup solutions for your data | 备份工具 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`containers.md`](docs/software/containers.md) | Docker containerization and KVM virtual machines | 容器与虚拟机 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`database.md`](docs/software/database.md) | SQL database servers and web interface managers | 数据库 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`dev-tools.md`](docs/software/dev-tools.md) | Applications and tools for development | 开发工具 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`dns.md`](docs/software/dns.md) | Network-wide ad blockers servers | DNS 广告拦截 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`downloaders.md`](docs/software/downloaders.md) | Download apps for movies, TV shows, music and subtitles | 下载工具 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`finance.md`](docs/software/finance.md) | Manage your finances | 财务 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`gaming.md`](docs/software/gaming.md) | Game clients and compatibility tools | 游戏 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`home-automation.md`](docs/software/home-automation.md) | Home Automation for control home appliances | 智能家居 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`management.md`](docs/software/management.md) | Remote File & Management tools | 管理工具 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`media.md`](docs/software/media.md) | Media servers, organizers and editors | 影音媒体 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`monitoring.md`](docs/software/monitoring.md) | Real-time monitoring, collecting metrics, up-time status | 监控 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`netconfig.md`](docs/software/netconfig.md) | Console network tools for measuring load and bandwidth | 网络工具 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`printing.md`](docs/software/printing.md) | Tools for printing and 3D printing | 打印 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`vpn.md`](docs/software/vpn.md) | Virtual Private Network tools | 虚拟专用网络 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |
+| [`web-hosting.md`](docs/software/web-hosting.md) | Web server, LEMP, reverse proxy, Let's Encrypt SSL | 网站托管 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分类说明、应用条目及链接；严格构建和预览通过。 |

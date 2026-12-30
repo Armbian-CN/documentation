@@ -1,15 +1,15 @@
 ---
 title: "Armbian"
-seo_title: "Armbian apps for Armbian"
-description: "Armbian infrastructure services for Armbian on ARM64 and x86 single-board computers: CDN router, GH runners, Rsyncd server."
+seo_title: "Armbian 基础设施服务"
+description: "适用于运行 Armbian 的 ARM64 和 x86 单板计算机。基础设施服务包括 CDN router、GH runners、Rsyncd server。"
 hub: true
 comments: true
 ---
-# Armbian infrastructure services
+# 基础设施服务 { #armbian-infrastructure-services }
 
 
-Install and configure these applications through [`armbian-config`](/config/) or from the pages below:
+可通过 [`armbian-config`](/config/) 安装和配置这些应用，具体操作见下方各页。
 
-- [CDN router](/software/cdn-router/) — Router for repository mirror automation
-- [GH runners](/software/gh-runners/) — GitHub runners for Armbian automation
-- [Rsyncd server](/software/rsyncd-server/) — Rsyncd server
+- [CDN router](/software/cdn-router/)。仓库镜像站自动化路由服务
+- [GH runners](/software/gh-runners/)。用于 Armbian 自动化的 GitHub 运行器
+- [Rsyncd server](/software/rsyncd-server/)。rsyncd 服务器

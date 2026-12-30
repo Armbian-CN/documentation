@@ -1,16 +1,16 @@
 ---
-title: "Web Hosting"
-seo_title: "Web Hosting apps for Armbian"
-description: "Web server, LEMP, reverse proxy, Let's Encrypt SSL for Armbian on ARM64 and x86 single-board computers: SWAG, Ghost, HedgeDoc, Shlink."
+title: "网站托管"
+seo_title: "Armbian 网站托管应用"
+description: "适用于运行 Armbian 的 ARM64 和 x86 单板计算机。Web 服务器、LEMP、反向代理与 Let's Encrypt 证书包括 SWAG、Ghost、HedgeDoc、Shlink。"
 hub: true
 comments: true
 ---
-# Web server, LEMP, reverse proxy, Let's Encrypt SSL
+# Web 服务器、LEMP、反向代理与 Let's Encrypt 证书 { #web-server-lemp-reverse-proxy-lets-encrypt-ssl }
 
 
-Install and configure these applications through [`armbian-config`](/config/) or from the pages below:
+可通过 [`armbian-config`](/config/) 安装和配置这些应用，具体操作见下方各页。
 
-- [SWAG](/software/swag/) — SWAG reverse proxy
-- [Ghost](/software/ghost/) — Ghost CMS install
-- [HedgeDoc](/software/hedgedoc/) — HedgeDoc collaborative markdown editor install
-- [Shlink](/software/shlink/) — Shlink URL shortener
+- [SWAG](/software/swag/)。SWAG 反向代理
+- [Ghost](/software/ghost/)。安装 Ghost 内容管理系统
+- [HedgeDoc](/software/hedgedoc/)。安装 HedgeDoc 协作式 Markdown 编辑器
+- [Shlink](/software/shlink/)。Shlink 短链接服务

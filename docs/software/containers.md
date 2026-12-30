@@ -1,14 +1,14 @@
 ---
-title: "Containers"
-seo_title: "Containers apps for Armbian"
-description: "Docker containerization and KVM virtual machines for Armbian on ARM64 and x86 single-board computers: Docker, Portainer."
+title: "容器"
+seo_title: "Armbian 容器应用"
+description: "适用于运行 Armbian 的 ARM64 和 x86 单板计算机。Docker 容器与 KVM 虚拟机包括 Docker、Portainer。"
 hub: true
 comments: true
 ---
-# Docker containerization and KVM virtual machines
+# Docker 容器与 KVM 虚拟机 { #docker-containerization-and-kvm-virtual-machines }
 
 
-Install and configure these applications through [`armbian-config`](/config/) or from the pages below:
+可通过 [`armbian-config`](/config/) 安装和配置这些应用，具体操作见下方各页。
 
-- [Docker](/software/docker/) — Docker
-- [Portainer](/software/portainer/) — Portainer container management platform
+- [Docker](/software/docker/)。Docker 容器运行环境
+- [Portainer](/software/portainer/)。Portainer 容器管理平台

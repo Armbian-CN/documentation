@@ -1,13 +1,13 @@
 ---
-title: "Backup"
-seo_title: "Backup apps for Armbian"
-description: "Backup solutions for your data for Armbian on ARM64 and x86 single-board computers: Duplicati."
+title: "备份"
+seo_title: "Armbian 备份应用"
+description: "适用于运行 Armbian 的 ARM64 和 x86 单板计算机。数据备份工具包括 Duplicati。"
 hub: true
 comments: true
 ---
-# Backup solutions for your data
+# 数据备份工具 { #backup-solutions-for-your-data }
 
 
-Install and configure these applications through [`armbian-config`](/config/) or from the pages below:
+可通过 [`armbian-config`](/config/) 安装和配置这些应用，具体操作见下方各页。
 
-- [Duplicati](/software/duplicati/) — Duplicati install
+- [Duplicati](/software/duplicati/)。安装 Duplicati
