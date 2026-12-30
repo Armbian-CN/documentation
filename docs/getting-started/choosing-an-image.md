@@ -1,50 +1,50 @@
 ---
-title: Choosing an Armbian image
-description: "Pick the right Armbian image for your board: Debian or Ubuntu, minimal, server or desktop, and the vendor, current, edge and legacy kernel branches."
+title: 选择 Armbian 镜像
+description: "为开发板选择合适的 Armbian 镜像，了解 Debian、Ubuntu、精简版、服务器版、桌面版及各内核分支的区别。"
 ---
-# Choosing an image
+# 选择镜像 { #choosing-an-image }
 
-If your hardware is [supported](../index.md#which-hardware-is-supported), the recommended way to get started is to use **[Armbian Imager](https://imager.armbian.com/)** to select your board, download the appropriate image, and flash it in one step; alternatively, images can also be downloaded manually from [https://www.armbian.com/download/](https://www.armbian.com/download/) and flashed using Armbian Imager.
+如果你的硬件[受支持](../index.md#which-hardware-is-supported)，推荐使用 **[Armbian Imager](https://imager.armbian.com/)**，在同一工具中完成选择板型、下载镜像和写入。也可以从 [Armbian 下载页](https://www.armbian.com/download/)手动下载镜像，再用 Armbian Imager 写入。
 
 <!-- TODO: add some information about using the user interface on the site -->
 
 
-## Debian or Ubuntu
+## Debian 或 Ubuntu { #debian-or-ubuntu }
 
-If you have no special preferences or requirements, we recommend using an Ubuntu based Armbian image.
-
-
-## Minimal, Server, or Desktop
-
-For each board, we usually provide these types of images:
-
-- **Minimal** - lightweight CLI with only a bare minimum of packages and no graphical user environment
-- **Server** - server variant with preinstalled standard utilities and no graphical user environment
-- **Desktop** - full featured desktop image
-
-For some boards we provide only minimal images due to their hardware limitations.
+如果没有特殊偏好或要求，建议使用基于 Ubuntu 的 Armbian 镜像。
 
 
-## Vendor, Current, Edge, or Legacy
+## 精简版、服务器版或桌面版 { #minimal-server-or-desktop }
 
-In some cases we provide images with different firmware. They differ in the level of hardware support and can be classified as follows:
+通常，每款开发板会提供以下类型的镜像：
 
-- **vendor** contains a vendor-provided kernel which usually has the best hardware support while package version can be outdated, containing less general fixes <!-- TODO: phrasing -->
-- **current** is following the latest [Linux mainline LTS kernel](https://www.kernel.org/category/releases.html) and is in most cases the _best choice_.
+- **精简版（Minimal）**：轻量的命令行环境，仅包含最基本的软件包，不提供图形界面。
+- **服务器版（Server）**：预装常用工具，不提供图形界面。
+- **桌面版（Desktop）**：提供完整的桌面环境。
 
-Use the following images only if these are the only ones provided, or if you want to participate in testing:
-
-- **edge** is, as the name implies, cutting-edge fresh / development / latest stable. It is only automatically tested, it can break at any time, and it is recommended only for experienced users.
-- **legacy** is the old stable current kernel. Use it if _current_ is not available or if something does not work well with it.
-
-The level of kernel support, however, always depends on the board family. If in your specific case something does not work well, you are always free to try an image with another kernel included, or change the kernel with [armbian-config](../config/index.md).
+受硬件限制，部分开发板只提供精简版。
 
 
-## Rolling releases
+## 内核分支：Vendor、Current、Edge 和 Legacy { #vendor-current-edge-or-legacy }
+
+部分板型提供不同内核的镜像。各分支的硬件支持程度不同：
+
+- **vendor** 使用厂商提供的内核，通常对该硬件的支持最好，但软件包版本可能较旧，通用修复也可能较少。 <!-- TODO: phrasing -->
+- **current** 跟随近期的 [Linux 主线长期支持（LTS）内核](https://www.kernel.org/category/releases.html)，通常是首选。
+
+当只有以下版本可用，或你希望参与测试时，再考虑这些镜像：
+
+- **edge** 使用较新的内核，可能是开发版或最新稳定版，仅经过自动化测试，随时可能出现故障。建议仅由有经验的用户使用。
+- **legacy** 使用较早的稳定内核。如果没有 `current` 可用，或它在你的设备上运行不佳，可以尝试这一分支。
+
+内核支持程度仍取决于板型系列。遇到兼容性问题时，可以尝试使用其他内核的镜像，或通过 [armbian-config](../config/index.md) 切换内核。
+
+
+## 滚动发布 { #rolling-releases }
 
 <!-- TODO: this might be too much here; explanation could go into development docs, or appendix maybe?? -->
 
-Rolling releases are suitable for Linux enthusiasts who want cutting edge packages and have the skills to fix the damage that a bad update might cause. If you want stability in a production environment or low headaches as a novice user, skip rolling releases. They are not at a suitable support quality level!
+滚动发布适合希望尽快使用新软件包，并能自行处理更新故障的 Linux 用户。如果你需要稳定的生产环境，或刚开始使用 Armbian，请选用常规发布版。滚动发布的支持程度有限。
 
 ``` mermaid
 graph LR
@@ -70,38 +70,38 @@ graph LR
 
 !!! danger
 
-    **Do not use** rolling release or edge images in a productive environment. Their purpose is testing and providing constructive [feedback to developers](https://forum.armbian.com/forum/4-development/).
+    **请勿在生产环境中使用**滚动发布镜像或 `edge` 镜像。这些镜像用于测试，并便于向[开发者反馈问题](https://forum.armbian.com/forum/4-development/)。
 
 
-## Download and verification
+## 下载与校验 { #download-and-verification }
 
-After you have determined the image you want, the download for each image consists of three separate files:
+选定镜像后，下载项由三个独立文件组成：
 
-- the **.xz** compressed image file
-- the **.sha file** for download verification (optional)
-- the **.asc file** for image authentication (optional)
+- **.xz**：压缩镜像。
+- **.sha**：用于校验下载完整性（可选）。
+- **.asc**：用于验证镜像签名（可选）。
 
-After you have downloaded these files, we recommend checking the integrity and the authenticity of the compressed image file.
+下载后，建议检查压缩镜像的完整性和真实性。
 
-!!! question "How to check the download integrity?"
+!!! question "如何检查下载的完整性？"
 
-    Since it might happen that your download got somehow corrupted, we publish a checksum/hash for each of our images. You can compare the image's SHA-256 hash with the one contained in the `.sha` file.
+    文件在下载过程中可能损坏，因此我们为每个镜像提供校验和。请将镜像的 SHA-256 哈希值与 `.sha` 文件中的值进行比对。
 
-    On Windows, you can download and use the [QuickHash GUI](https://www.quickhash-gui.org/download/quickhash-v3-1-0-windows/) and follow the instructions in the gui. Linux and macOS users can simply do this in the directory with the compressed image and the checksum file:
+    Windows 用户可以下载 [QuickHash GUI](https://www.quickhash-gui.org/download/quickhash-v3-1-0-windows/)，按界面提示操作。Linux 或 macOS 上，如果已安装 `sha256sum`，请在压缩镜像与校验文件所在目录运行：
 
     ```sh
     sha256sum -c Armbian_25.2.1_Bananapicm4io_bookworm_current_6.12.13_minimal.img.xz.sha
     ```
 
-    The integrity is verified if the output looks something like this:
+    校验通过时，输出类似如下：
 
     ```sh
     Armbian_25.2.1_Bananapicm4io_bookworm_current_6.12.13_minimal.img.xz: OK
     ```
 
-!!! question "How to check the download authenticity?"
+!!! question "如何验证镜像签名？"
 
-    All our images are digitally signed. It is therefore possible to check their authenticity. Linux and macOS user might need to install the required tools first: for Debian/Ubuntu, this can be done via `sudo apt-get install gnupg `, and for macOS use `brew install gnupg `. Windows users can install [GnuPG from here](https://gnupg.org/download/). To check the authenticity, you will need the public key that was used to sign the images. This key can be retrieved from a keyserver or from the Debian/Ubuntu package repository (this step only needs to be done once):
+    所有镜像都有数字签名。Linux 和 macOS 用户可能需要先安装 GnuPG。在 Debian 或 Ubuntu 上运行 `sudo apt-get install gnupg`，macOS 上运行 `brew install gnupg`。Windows 用户可以从 [GnuPG 下载页](https://gnupg.org/download/)安装。验证前需要导入镜像签名公钥，可从密钥服务器或 Armbian 的软件包仓库获取，通常只需导入一次：
 
     ```sh
     # download public keys either from a keyserver
@@ -111,13 +111,13 @@ After you have downloaded these files, we recommend checking the integrity and t
     wget -O- https://apt.armbian.com/armbian.key | gpg --import -
     ```
 
-    To perform the verfification, run the command shown below.
+    运行以下命令验证签名：
 
     ```sh
     gpg --verify Armbian_25.2.1_Bananapicm4io_bookworm_current_6.12.13_minimal.img.xz.asc
     ```
 
-    While the output can very depending on the GnuPG version, it should result in a response similar to the one below. It is safe to ignore the message `WARNING: This key is not certified with a trusted signature!`.
+    输出会因 GnuPG 版本而异。出现 `Good signature` 表示签名通过所用公钥的验证。如果同时出现公钥未受信任的警告，请先通过可信渠道核对完整的签名公钥指纹，再确认镜像来源。参见 [GnuPG 完整性检查指南](https://gnupg.org/download/integrity_check.html)。示例输出如下：
 
     ```sh
     gpg: Signature made Thu Feb 13 11:53:18 2025 CET
@@ -129,7 +129,7 @@ After you have downloaded these files, we recommend checking the integrity and t
     Primary key fingerprint: DF00 FAF1 C577 104B 50BF  1D00 93D6 889F 9F0E 78D5
     ```
 
-    If something is wrong, the output will look something like this:
+    签名验证失败时，输出类似如下：
 
     ```sh
     gpg: Signature made Thu Feb 13 11:53:18 2025 CET
@@ -139,8 +139,8 @@ After you have downloaded these files, we recommend checking the integrity and t
 
 ---
 
-**Previous:** [Getting Started](index.md)
+**上一篇：** [入门指南](index.md)
 
-**Next:** [Writing the image to media](writing-the-image.md)
+**下一篇：** [写入镜像](writing-the-image.md)
 
-Back to the [Getting Started](index.md) overview.
+返回[入门指南](index.md)概览。

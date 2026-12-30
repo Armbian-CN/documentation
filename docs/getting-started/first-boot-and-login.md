@@ -1,73 +1,73 @@
 ---
-title: First boot and login
-seo_title: "First boot & login on Armbian"
-description: "Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard. Unlock and log in with a FIDO2 security key."
+title: 首次启动与登录
+seo_title: "Armbian 首次启动与登录"
+description: "首次启动开发板后，使用图形或文本向导设置账户、密码、网络、语言、GitHub 密钥、桌面与内核，并了解如何使用 FIDO2 安全密钥解锁和登录。"
 ---
-# First boot and login
+# 首次启动与登录 { #first-boot-and-login }
 
-## First boot
+## 首次启动 { #first-boot }
 
-If you used an SD card, insert it into the slot and power on the board. On a slow board with a class 10 SD card, the first boot (with DHCP) can take up to two minutes.
+如果使用 SD 卡，请将卡插入插槽，再给开发板通电。使用速度较慢的开发板和 Class 10 SD 卡时，通过 DHCP 联网的首次启动过程可能需要两分钟。
 
-## First-run setup
+## 首次启动设置 { #first-run-setup }
 
-At the first boot, a setup wizard asks a few questions and creates your user account. It has the same steps in two forms:
+首次启动时，设置向导会询问几个问题并创建用户账户。向导有两种界面，设置步骤相同：
 
-- **Graphical wizard**: desktop images, and boards with a touchscreen and no keyboard. It shows on the screen.
-- **Text wizard**: CLI images on the screen, a serial console and SSH.
+- **图形向导**：用于桌面镜像，以及配有触摸屏且未连接键盘的开发板，在屏幕上显示。
+- **文本向导**：用于命令行镜像，可通过屏幕、串口控制台或 SSH 操作。
 
-To reach the board over SSH, log in as **root** with the password **1234**. To find the IP address of the board, you can use [this tool](https://angryip.org/).
+首次通过 SSH 连接开发板时，使用 **root** 登录，初始密码为 **1234**。可以使用 [Angry IP Scanner](https://angryip.org/)查找开发板的 IP 地址。
 
-The setup asks for:
+向导会依次询问：
 
-1. **Network.** Without a wired connection, the wizard offers the Wi-Fi networks it finds. You can also skip this step.
-2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
-3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
-4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, and apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login). On some images also **Desktop** and **Kernel**. See [Desktop and kernel](#desktop-and-kernel).
-5. **Install** (UEFI only). With another drive, the wizard then offers to copy the system to it. The graphical wizard can also install it with a new file system and encryption, under **Advanced**. On a live ISO, the text wizard also offers encryption. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
+1. **网络（Network）。** 没有有线连接时，向导会列出找到的 Wi-Fi 网络。也可以跳过此步。
+2. **用户名（Username）。** 创建本地账户时，输入新用户名，例如 `jane`。也可输入 `@` 和 GitHub 用户名，例如 `@jane-doe`，向导会查找该账户并使用它的姓名、用户名和 SSH 公钥。
+3. **密码（Password）。** 为新用户和 `root` 设置同一个密码。新用户可以使用 `sudo`。
+4. **自定义（Customize，可选）。** 可以设置 Shell、语言、时区、键盘、姓名和用户名，并选择**禁用 root 通过 SSH 使用密码登录（Disable root password login over SSH）**。如果使用 GitHub 账户，还可导入其 SSH 密钥并应用 dotfiles。镜像需要支持首次登录时应用 dotfiles，向导会将该账户下公开的 `armbian-dotfiles` 仓库文件放入新用户的主目录。部分镜像也可选择**桌面**和**内核**，参见[桌面与内核](#desktop-and-kernel)。
+5. **安装（Install，仅 UEFI）。** 如果有另一块存储设备，向导会询问是否将系统复制过去。图形向导还可通过**高级（Advanced）**选项使用新的文件系统和加密功能进行安装。从 Live ISO 启动时，文本向导也支持加密。参见[安装到内部存储](install-to-internal-storage.md#copy-from-the-first-run-wizard)。
 
-**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` (`-C` applies the `Match` blocks for `root`). To keep password login for `root`, clear the option in Customize.
+**禁用 root 通过 SSH 使用密码登录**默认开启。有可用密钥时，`root` 只使用密钥通过 SSH 登录，导入的 SSH 密钥对 `root` 也有效。如无可用密钥，则仍保留密码登录。如果其他 sshd 配置允许 root 密码登录，首次登录时会显示警告。可运行 `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` 检查，`-C` 会应用与 `root` 匹配的 `Match` 配置块。如果希望保留 `root` 的密码登录，可在「自定义」中取消勾选此选项。
 
-The language, time zone and keyboard come from the location of the board. Press **F2** to switch the wizard to English and back.
+向导根据开发板所在位置选择语言、时区和键盘。按 **F2** 可切换到英语，再按一次可切回。
 
-### Desktop and kernel
+### 桌面与内核 { #desktop-and-kernel }
 
-**Desktop** shows on desktop images. It lists the desktops that Armbian supports for this release, and the package set: minimal, mid or full. The new desktop downloads during the setup and replaces the installed desktop.
+桌面镜像会显示**桌面（Desktop）**选项，列出本版本支持的桌面环境和软件包组合，包括精简、中等或完整。向导会在设置过程中下载所选桌面并替换已安装的桌面。
 
-**Kernel** shows when the repository has another kernel branch and the board has a network. Each branch shows its Linux version:
+如果软件仓库中有其他内核分支，且开发板已联网，向导会显示**内核（Kernel）**选项。每个分支都会显示对应的 Linux 版本：
 
-* **current**: the recommended kernel.
-* **edge**: the newest kernel, less tested.
-* **legacy**: an older kernel, for hardware that needs it.
-* **vendor**: the kernel of the board maker.
+* **current**：推荐使用的内核。
+* **edge**：较新的内核，测试较少。
+* **legacy**：供需要旧内核的硬件使用。
+* **vendor**：开发板厂商提供的内核。
 
-The new kernel installs during the setup and starts after a restart. The last page then offers **Restart now**.
+新内核会在设置过程中安装，重启后生效。向导的最后一页会提供**立即重启（Restart now）**选项。
 
-* Graphical wizard: **Desktop** and **Kernel** are in Customize. Each opens its own page.
-* Text wizard: **desktop** is in Customize. The kernel is a separate step after the password: **Left** and **Right** change the branch.
+* 图形向导：**桌面**和**内核**都在「自定义」中，各自打开独立页面。
+* 文本向导：**桌面**在「自定义」中。内核是设置密码之后的独立步骤，可用**左方向键**和**右方向键**切换分支。
 
-On a live ISO, both choices are in the **Advanced** section of the install. The install downloads the packages. The installed system switches at its first start.
+从 Live ISO 启动时，两项设置都位于安装界面的**高级**部分。安装过程会下载所需的软件包，已安装的系统会在首次启动时切换到所选配置。
 
-### Encrypted disk
+### 加密磁盘 { #encrypted-disk }
 
-On an encrypted system with a passphrase, the boot screen asks for the passphrase. With a key file, the boot screen shows **Unlocking encrypted disk** and the disk unlocks without a question.
+如果加密系统使用加密口令，启动界面会提示输入口令。如果使用密钥文件，启动界面会显示 **Unlocking encrypted disk**（正在解锁加密磁盘），磁盘会自动解锁。
 
-With a security key, the boot screen shows **Touch the security key to unlock the disk.** Touch the key. Without the key:
+如果使用安全密钥，屏幕会显示 **Touch the security key to unlock the disk.**（触碰安全密钥以解锁磁盘）。按提示触碰密钥。如果手边没有安全密钥：
 
-* Plug in the recovery stick: the disk unlocks without a question.
-* Or press **Enter**, then type the recovery key with the dashes.
+* 插入恢复 U 盘，磁盘会自动解锁。
+* 也可以按 **Enter**，输入包含连字符的恢复密钥。
 
-The graphical wizard can encrypt an install to another drive. On a live ISO, the text wizard can too. See [Encryption from the first-run wizard](install-to-internal-storage.md#encryption-from-the-first-run-wizard).
+图形向导可以将系统加密安装到另一块存储设备。从 Live ISO 启动时，文本向导也支持此操作。参见[在首次启动向导中加密](install-to-internal-storage.md#encryption-from-the-first-run-wizard)。
 
-### Security key
+### 安全密钥 { #security-key }
 
-With **Also log in with a touch**, a FIDO2 security key logs you in. The password still works.
+启用 **Also log in with a touch**（也可触碰登录）后，可使用 FIDO2 安全密钥登录，密码也仍然可用。
 
-* Login on the screen of the board: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.
-* Login screen, lock screen, `sudo`, `su` and polkit: press **Enter** on an empty password, then touch the key.
-* SSH, Cockpit, xrdp and a serial console: the key does not answer. Use a password or an SSH key. A request from another computer cannot make the key blink.
+* 在开发板屏幕上登录时，按提示触碰安全密钥。约 30 秒没有触碰后，会改为提示输入密码。
+* 在登录界面、锁屏界面、`sudo`、`su` 和 polkit 中，可在密码栏留空时按 **Enter**，再触碰安全密钥。
+* 通过 SSH、Cockpit、xrdp 或串口控制台操作时，请使用密码或 SSH 密钥。来自另一台计算机的请求不会触发本机安全密钥闪烁。
 
-Manage the security key with `armbian-security-key`:
+使用 `armbian-security-key` 管理安全密钥：
 
     sudo armbian-security-key status                # the keys present and what they unlock
     sudo armbian-security-key enroll-login jane     # a touch logs jane in
@@ -76,81 +76,81 @@ Manage the security key with `armbian-security-key`:
     sudo armbian-security-key enroll-ssh jane       # an SSH key on the security key (ed25519-sk)
     sudo armbian-security-key enroll-disk --usb /dev/sdb1   # the key unlocks the disk, recovery key file on a USB stick
 
-**Lock on removal** works with the desktops that `loginctl lock-sessions` locks. It is tested with XFCE.
+**拔出时锁定（Lock on removal）**适用于支持通过 `loginctl lock-sessions` 锁定会话的桌面，已在 XFCE 上测试。
 
-A [YubiKey](https://link.amazon/B06zAnnZm) can also type a one-time password at a touch. At a login screen, a touch then types a wrong password first. You can turn off the OTP application over USB with `ykman config usb --disable OTP`. This also turns off HMAC-SHA1 challenge-response, for example for a password database or an encrypted disk. Check all uses of OTP and challenge-response first. To turn it on again, run `ykman config usb --enable OTP`.
+触碰 [YubiKey](https://link.amazon/B06zAnnZm) 也可能输入一次性密码（OTP），因此在登录界面可能先输入一个错误的密码。可通过 USB 运行 `ykman config usb --disable OTP` 关闭 OTP 应用。这也会关闭 HMAC-SHA1 质询应答功能，可能影响密码数据库或加密磁盘。请先核对所有依赖 OTP 或质询应答的用途。要重新启用，运行 `ykman config usb --enable OTP`。
 
-### GitHub sign-in
+### 登录 GitHub { #github-sign-in }
 
-With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR code. Open [github.com/login/device](https://github.com/login/device) on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.
+如果使用 GitHub 账户，向导会提供**登录（Sign in）**选项，并显示设备代码和二维码。在手机或电脑上打开 [github.com/login/device](https://github.com/login/device) 并输入代码。登录后，向导会为设备创建 SSH 密钥，并将其作为签名密钥添加到 GitHub 账户。随后，从该设备签名的提交会显示已验证标记。
 
-By default the device can only sign commits. **Push from this device** also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Select it before you sign in: the sign-in asks GitHub for the permissions of this choice.
+默认情况下，设备只能签署提交。启用**从此设备推送（Push from this device）**还会添加用于登录的密钥，并保留 GitHub CLI 的登录状态。这样，设备就可以向该账户的所有仓库推送。请在登录前选定该选项，登录时会向 GitHub 申请相应权限。
 
-With **Push from this device** and a FIDO2 security key plugged in, the setup makes a second SSH key on the security key. Touch the key when the setup asks. GitHub gets this key for login: a push then needs a touch of the key. After a touch, the connection stays open for 60 minutes: the next pushes need no touch. The device key still signs the commits, without a touch.
+如果启用**从此设备推送**，同时插有 FIDO2 安全密钥，向导会在安全密钥上创建第二个 SSH 密钥。按设置提示触碰安全密钥。GitHub 会将该密钥用于登录，推送时需要触碰安全密钥。触碰后连接会保持 60 分钟，这段时间内继续推送无需重复触碰。提交仍由设备的签名密钥签署，无需触碰。
 
-* Graphical wizard: the option is in the GitHub card, next to **Sign in**. It shows only before the sign-in.
-* Text wizard: the option is in Customize. A change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled.
+* 图形向导：该选项在 GitHub 卡片内，位于**登录**旁边，仅在登录前显示。
+* 文本向导：该选项位于「自定义」中。登录后修改会使用新代码重新发起登录，设置流程会等待登录完成或取消。
 
-Without a sign-in, a found account still sets the `git` name and email of the new user. The SSH keys of the account open the new user and `root`.
+即使不登录，向导也可根据查到的账户设置新用户的 `git` 姓名和电子邮件地址。该账户的 SSH 公钥可以用于以新用户或 `root` 登录。
 
-### Graphical wizard
+### 图形向导 { #graphical-wizard }
 
-![Graphical wizard: account](../images/firstrun-gui-account.png)
+![图形向导：设置账户](../images/firstrun-gui-account.png)
 
-The GitHub account was found. **Sign in** is optional:
+找到 GitHub 账户后，可以选择是否**登录**：
 
-![Graphical wizard: GitHub account found](../images/firstrun-gui-github.png)
+![图形向导：已找到 GitHub 账户](../images/firstrun-gui-github.png)
 
-The sign-in shows the code and a QR code of the page:
+登录界面会显示设备代码和登录页面的二维码：
 
-![Graphical wizard: GitHub sign-in](../images/firstrun-gui-signin.png)
+![图形向导：登录 GitHub](../images/firstrun-gui-signin.png)
 
-**Customize** opens the other settings:
+**自定义**会打开其他设置：
 
-![Graphical wizard: customize](../images/firstrun-gui-customize.png)
+![图形向导：自定义](../images/firstrun-gui-customize.png)
 
-**Time zone**, **Language** and **Keyboard** open a list with a search field:
+点击**时区**、**语言**或**键盘**，会打开带搜索框的列表：
 
-![Graphical wizard: region and keyboard](../images/firstrun-gui-region.png)
+![图形向导：地区和键盘](../images/firstrun-gui-region.png)
 
-**Desktop** and **Kernel** open their own page:
+**桌面**和**内核**各自打开独立页面：
 
-![Graphical wizard: desktop](../images/firstrun-gui-desktop.png)
+![图形向导：选择桌面](../images/firstrun-gui-desktop.png)
 
-![Graphical wizard: kernel](../images/firstrun-gui-kernel.png)
+![图形向导：选择内核](../images/firstrun-gui-kernel.png)
 
-Without a wired connection, the wizard starts with the Wi-Fi networks:
+没有有线连接时，向导会先显示可用的 Wi-Fi 网络：
 
-![Graphical wizard: Wi-Fi](../images/firstrun-gui-wifi.png)
+![图形向导：连接 Wi-Fi](../images/firstrun-gui-wifi.png)
 
-### Text wizard
+### 文本向导 { #text-wizard }
 
-The text wizard shows the same steps, one question per screen. The keys are at the bottom of each screen: **Enter** goes on, **Tab** opens Customize, **F3** starts the GitHub sign-in.
+文本向导使用相同的步骤，每个屏幕处理一个问题。屏幕底部显示快捷键。按 **Enter** 继续，按 **Tab** 打开「自定义」，按 **F3** 开始登录 GitHub。
 
-![Text wizard: username](../images/firstrun-text-username.png)
+![文本向导：设置用户名](../images/firstrun-text-username.png)
 
-![Text wizard: GitHub account found](../images/firstrun-text-account.png)
+![文本向导：已找到 GitHub 账户](../images/firstrun-text-account.png)
 
-The QR code shows where the terminal is large enough (80x24 or more) and the font has the half blocks. Else the page and the code show as text:
+当终端尺寸至少为 80 列、24 行，且字体支持半块字符时，会显示二维码。否则会以文本显示登录网址和设备代码：
 
-![Text wizard: GitHub sign-in](../images/firstrun-text-signin.png)
+![文本向导：登录 GitHub](../images/firstrun-text-signin.png)
 
-![Text wizard: Wi-Fi](../images/firstrun-text-wifi.png)
+![文本向导：连接 Wi-Fi](../images/firstrun-text-wifi.png)
 
-![Text wizard: customize](../images/firstrun-text-customize.png)
+![文本向导：自定义](../images/firstrun-text-customize.png)
 
-The kernel step shows when another kernel branch is available:
+如果有其他可用的内核分支，向导会显示内核选择步骤：
 
-![Text wizard: kernel](../images/firstrun-text-kernel.png)
+![文本向导：选择内核](../images/firstrun-text-kernel.png)
 
-After the setup, the login prompt follows. On a desktop image, the desktop starts.
+设置结束后会显示登录提示。使用桌面镜像时，桌面环境会启动。
 
-Press **Ctrl-C** in the text wizard to answer the plain text prompts instead.
+在文本向导中按 **Ctrl-C** 可以改用纯文本提示。
 
-??? note "Text prompts (fallback)"
-    The plain text prompts show when the wizard is not installed (for example on `armhf` images), after **Ctrl-C** in the text wizard, and on a terminal without a type (`TERM=dumb`, for example automation over SSH).
+??? note "纯文本提示（备用方式）"
+    未安装向导时（例如在 `armhf` 镜像上）、在文本向导中按 **Ctrl-C** 后，或终端类型不可用时（例如通过 SSH 自动化且设置了 `TERM=dumb`），会显示纯文本提示。
 
-    On the local console, the prompts also ask for the keyboard layout first. Over SSH and on a serial console, the layout of your computer applies.
+    在本机控制台上，提示会先询问键盘布局。通过 SSH 或串口控制台连接时，使用的是连接端计算机的键盘布局。
 
     ```text
     Welcome to Armbian!
@@ -196,13 +196,13 @@ Press **Ctrl-C** in the text wizard to answer the plain text prompts instead.
     root@bananapim2pro:~#
     ```
 
-???+ tip "Automated config"
-    All answers can be preset, so that the first boot needs no questions. See [Autoconfig](../user-guide/autoconfig.md).
+???+ tip "自动配置"
+    可以提前填写向导的所有答案，让系统在首次启动时跳过提问。参见[首次启动自动配置](../user-guide/autoconfig.md)。
 
 ---
 
-**Previous:** [Writing the image to media](writing-the-image.md)
+**上一篇：** [写入镜像](writing-the-image.md)
 
-**Next:** [First steps after login](first-steps.md)
+**下一篇：** [登录后的配置](first-steps.md)
 
-Back to the [Getting Started](index.md) overview.
+返回[入门指南](index.md)概览。

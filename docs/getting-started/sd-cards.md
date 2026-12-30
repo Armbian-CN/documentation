@@ -1,51 +1,51 @@
 ---
-title: Choosing an SD card
-seo_title: "Choosing an SD card for Armbian"
-description: "How to pick a reliable SD card for Armbian: Application Performance Class (A1/A2), what to buy, brands, avoiding counterfeits, and verifying the card with F3 or H2testw."
+title: 选择 SD 卡
+seo_title: "为 Armbian 选择 SD 卡"
+description: "了解如何为 Armbian 选择可靠的 SD 卡，包括 A1/A2 应用性能等级、选购建议、假卡辨别和 F3 或 H2testw 测试。"
 ---
-# Choosing an SD card
+# 选择 SD 卡 { #choosing-an-sd-card }
 
-In over 95% of "Armbian won't boot" or stability reports, the cause is the **SD card** or the **power supply** — not the board and not the image. Armbian cannot run reliably on unreliable storage, so the card you pick matters as much as the board itself.
+据上游文档估计，超过 95% 的 Armbian 无法启动或运行不稳定的报告与 **SD 卡**或**电源**有关。存储介质的可靠性会直接影响 Armbian 的稳定性，因此选卡和选板同样重要。
 
-## Why the card matters
+## 为什么 SD 卡很重要 { #why-the-card-matters }
 
-A single-board computer uses the card as its **system disk**: constant small, random reads and writes, not the large sequential transfers a camera makes. The familiar *speed class* (Class 10, U1/U3, V30) only rates **sequential** throughput. What actually matters for an operating system is **random IOPS**, which the SD Association rates separately as the [**Application Performance Class**](https://www.sdcard.org/developers/overview/application/index.html) — A1 and A2.
+单板计算机将 SD 卡作为**系统盘**使用，经常进行小块随机读写。相机则多进行大块连续传输。Class 10、U1/U3 和 V30 等常见速度等级衡量的是**顺序传输速度**。操作系统更关心**随机读写 IOPS**（每秒输入输出操作次数），SD 协会为此制定了 [**应用性能等级**](https://www.sdcard.org/developers/overview/application/index.html) A1 和 A2。
 
-| Application Performance Class | | Min. random read | Min. random write | Min. sustained sequential write |
+| 应用性能等级 | 标识 | 最低随机读取性能 | 最低随机写入性能 | 最低持续顺序写入速度 |
 |---|---|---|---|---|
-| Class 1 (A1) | ![a1-logo](../images/a1-logo.png) | 1500 4K IOPS | 500 4K IOPS | 10 MB/s |
-| Class 2 (A2) | ![a2-logo](../images/a2-logo.png) | 4000 4K IOPS | 2000 4K IOPS | 10 MB/s |
+| 1 级（A1） | ![A1 标识](../images/a1-logo.png) | 1500 IOPS（4 KiB） | 500 IOPS（4 KiB） | 10 MB/s |
+| 2 级（A2） | ![A2 标识](../images/a2-logo.png) | 4000 IOPS（4 KiB） | 2000 IOPS（4 KiB） | 10 MB/s |
 
-## What to buy
+## 选购建议 { #what-to-buy }
 
-Pick a card that is:
+建议选用符合以下条件的卡：
 
-- **A1 or A2 rated.** A2 is **not** slower or less supported than A1 on Armbian — where an A2 card's command-queuing feature isn't used it simply behaves like an A1, never worse. Either rating is fine; A2 is the safer target when buying new.
-- at least **UHS-I, U3 / V30** — the faster sequential write also speeds up flashing and large writes.
-- **32 GB or larger** — small cards wear out sooner, and images plus updates need the room.
-- from a **reputable brand.** A1/A2 cards are **not** exclusive to any single manufacturer: Samsung, SanDisk, Lexar, Kingston and others all make suitable A1/A2 cards. Choose a well-reviewed model from a trusted seller.
+- **A1 或 A2 等级。** 两种等级都可以选购。A2 标称的性能需要主机和 SD 卡都支持 A2 功能。在不支持 A2 的开发板或读卡器上，不要仅凭标识预期更高的性能。参见 [SD 协会的应用性能说明](https://www.sdcard.org/developers/sd-standard-overview/application-performance-class/)。
+- **至少为 UHS-I，速度等级为 U3 / V30。** 更高的顺序写入速度有助于加快镜像写入和大文件写入。
+- **容量不小于 32 GB。** 容量较小的卡更容易磨损，镜像和更新也需要足够空间。
+- **来自信誉良好的品牌。** Samsung、SanDisk、Lexar、Kingston 等都提供合适的 A1/A2 卡。请选择口碑良好的型号，并从可信卖家购买。
 
-For **24/7, logging-heavy, or write-heavy** use, a **high-endurance** card (the kind marketed for dashcams and CCTV) lasts far longer than a standard consumer card.
+如果设备需要**全天候运行、频繁写日志或大量写入**，建议选择**高耐久型** SD 卡，例如用于行车记录仪或监控摄像头的型号。这类卡通常比普通消费级卡更耐用。
 
-Avoid:
+建议避开以下产品：
 
-- **SD Express** cards — an SD Express card also carries a legacy SD/UHS-I interface, so it still works in an ordinary reader, but most SBC readers can't use its PCIe/NVMe path, so you gain nothing over a good UHS-I card. Buy one only if your board documents SD Express support.
-- **No-name or suspiciously cheap** cards and unfamiliar listings — counterfeits are common (see below).
+- **SD Express 卡。** 这类卡保留了兼容的 SD/UHS-I 接口，可以在普通读卡器中使用。但多数单板计算机的读卡器无法使用它的 PCIe/NVMe 通道，性能优势也就无法发挥。只有在板卡文档明确说明支持 SD Express 时，才考虑购买。
+- **无品牌、价格异常低或来历不明的卡。** 市面上有不少假卡，见下文。
 
-!!! tip "Further reading"
-    The community-maintained [SwitchRoot SD card guide](https://wiki.switchroot.org/wiki/sd-card-guide) has current, brand-by-brand benchmarks and a list of cards to avoid. Its rankings, benchmarks and compatibility notes are measured on the Nintendo Switch (DDR200, hekate) and do not necessarily carry over to Armbian boards or readers — treat them as a starting point, not verdicts for your hardware. Its counterfeit-card advice, however, applies anywhere.
+!!! tip "延伸阅读"
+    社区维护的 [SwitchRoot SD 卡指南](https://wiki.switchroot.org/wiki/sd-card-guide)汇总了不同品牌的测试结果，也列出了应避开的型号。其排名、性能和兼容性数据来自 Nintendo Switch（DDR200、hekate），可以作为选购参考。实际表现仍取决于你的 Armbian 开发板和读卡器。该指南关于识别假卡的建议也可用于其他设备。
 
-## Check the card before you trust it
+## 使用前测试 SD 卡 { #check-the-card-before-you-trust-it }
 
-Counterfeit and failing cards are the single most common cause of boot and corruption problems. **Verify every new card** — and any card you suspect — with:
+假卡和故障卡是启动失败和数据损坏的常见原因。**每张新卡和疑似有问题的卡**都应使用以下工具测试：
 
-- [F3](https://fight-flash-fraud.readthedocs.io/en/stable/) (Linux/macOS), or
-- [H2testw](https://www.heise.de/download/product/h2testw-50539) (Windows).
+- [F3](https://fight-flash-fraud.readthedocs.io/en/stable/)（Linux 或 macOS）
+- [H2testw](https://www.heise.de/download/product/h2testw-50539)（Windows）
 
-Both fill the card and read it back, so **test an empty card and back up anything on it first** (H2testw's full test needs the card formatted). This detects a [fake](https://www.happybison.com/reviews/how-to-check-and-spot-fake-micro-sd-card-8/) that reports false capacity and surfaces read/write errors — do it **right after purchase** so you can refund a bad card before you rely on it. It cannot guarantee a genuine card won't fail later.
+这两种工具通过写满存储空间并回读进行测试。**请先备份现有数据，在空卡上测试。** H2testw 的完整测试需要先格式化卡。测试能发现[虚报容量的假卡](https://www.happybison.com/reviews/how-to-check-and-spot-fake-micro-sd-card-8/)以及读写错误。建议购买后立即测试，发现问题可以及时退货。通过测试的正品卡以后仍可能发生故障。
 
-## Reusing an old card
+## 重新使用旧卡 { #reusing-an-old-card }
 
-A card that has been used before may have degraded write performance. Before writing Armbian, run the SD Association's [SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter/) — it rewrites the card with the SD-optimized filesystem and alignment it expects, which can help ([background](https://forum.armbian.com/topic/954-sd-card-performance/page/3/&tab=comments#comment-49811)). If the card is still slow or reports errors afterwards, replace it.
+用过的卡可能出现写入性能下降。写入 Armbian 前，可以用 SD 协会的 [SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter/)重新格式化。它会按适合 SD 卡的文件系统和对齐方式重新写入，可能有助于恢复性能。格式化前请备份数据。参见[社区讨论](https://forum.armbian.com/topic/954-sd-card-performance/page/3/&tab=comments#comment-49811)。如果格式化后仍然缓慢或出现错误，请换卡。
 
-Once you have a good card, continue with [writing the image](writing-the-image.md).
+选好并测试 SD 卡后，继续[写入镜像](writing-the-image.md)。

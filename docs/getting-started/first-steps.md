@@ -1,36 +1,36 @@
 ---
-title: First steps after login
-seo_title: "First steps after installing Armbian"
-description: "Configure a fresh Armbian system with armbian-config: language, keyboard, SSH, upgrades and networking, then install preconfigured software titles."
+title: 登录后的配置
+seo_title: "安装 Armbian 后的初始配置"
+description: "使用 armbian-config 配置新安装系统的语言、键盘、SSH、升级和网络，并安装预配置的软件。"
 ---
-# First steps
+# 登录后的配置 { #first-steps }
 
-You can customize your Armbian Linux before or after installing it onto your device's hard-drive. In many cases, you probably want to apply some basic customizations like adjusting the keyboard layout, the timezone, etc., so you can use the same SD card again if necessary. Or you want to adjust your [system or hardware configuration](../config/index.md) or [install preconfigured applications and advanced services](../software/index.md).
+将 Armbian 安装到设备硬盘之前或之后，都可以按需调整系统。你可以先设置键盘布局、时区等基本选项，方便日后重新使用这张 SD 卡。也可以继续[调整系统或硬件配置](../config/index.md)，或[安装预配置的应用和服务](../software/index.md)。
 
-Please note that the typical tool for all tasks is [_armbian-config_](../config/index.md). The section [_Advanced Configuration_](../user-guide/advanced-configuration.md) contains a selection of tasks that require a deeper understanding of the operating system.
-
-
-## Configuration
-
-Typical tasks include for example:
-
--  Set the default language and keyboard layout
--  Disable or enable root logins and/or SSH
--  Handle and configure system and firmware upgrades
--  Configure the network
+这些操作通常通过 [`armbian-config`](../config/index.md) 完成。需要深入了解操作系统的任务，参见[高级配置](../user-guide/advanced-configuration.md)。
 
 
-## Software titles
+## 系统配置 { #configuration }
 
-You can quickly and easily install popular software too! It is ready to run and optimized for Armbian. Here are few highlights:
+常见操作包括：
 
--  Desktops - install desktop environments
--  Netconfig - network tools
--  DevTools - development
--  Benchy - system benchmaking and diagnostics
--  Containers - containerization and virtual machines
--  Media - media servers and editors
--  Management - remote management tools
+- 设置默认语言和键盘布局。
+- 启用或禁用 root 登录、SSH，或两者一起配置。
+- 管理和配置系统及固件升级。
+- 配置网络。
+
+
+## 软件应用 { #software-titles }
+
+可以安装针对 Armbian 优化的软件。以下是常见分类：
+
+- 桌面环境（Desktops）：安装桌面环境。
+- 网络工具（Netconfig）：网络配置与诊断工具。
+- 开发工具（DevTools）：软件开发工具。
+- Benchy：系统基准测试与诊断。
+- 容器（Containers）：容器与虚拟机。
+- 影音媒体（Media）：媒体服务器与编辑工具。
+- 管理工具（Management）：远程管理工具。
 
 
 <!-- TODO:
@@ -42,8 +42,8 @@ You can quickly and easily install popular software too! It is ready to run and 
 
 ---
 
-**Previous:** [First boot and login](first-boot-and-login.md)
+**上一篇：** [首次启动与登录](first-boot-and-login.md)
 
-**Next:** [Installing to internal storage](install-to-internal-storage.md)
+**下一篇：** [安装到内部存储](install-to-internal-storage.md)
 
-Back to the [Getting Started](index.md) overview.
+返回[入门指南](index.md)概览。
