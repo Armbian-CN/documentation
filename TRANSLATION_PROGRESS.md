@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **32** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **149** 篇。
+共 **181** 篇，未开始 **12** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **169** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -188,40 +188,40 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`bazarr.md`](docs/software/bazarr.md) | Bazarr | Bazarr | 未开始 | — | — | `7078ced` | — |
-| [`deluge.md`](docs/software/deluge.md) | Deluge | Deluge | 未开始 | — | — | `7078ced` | — |
-| [`jellyseerr.md`](docs/software/jellyseerr.md) | Jellyseerr | Jellyseerr | 未开始 | — | — | `7078ced` | — |
-| [`lidarr.md`](docs/software/lidarr.md) | Lidarr | Lidarr | 未开始 | — | — | `7078ced` | — |
-| [`medusa.md`](docs/software/medusa.md) | Medusa | Medusa | 未开始 | — | — | `7078ced` | — |
-| [`prowlarr.md`](docs/software/prowlarr.md) | Prowlarr | Prowlarr | 未开始 | — | — | `7078ced` | — |
-| [`qbittorrent.md`](docs/software/qbittorrent.md) | qBittorrent | qBittorrent | 未开始 | — | — | `7078ced` | — |
-| [`radarr.md`](docs/software/radarr.md) | Radarr | Radarr | 未开始 | — | — | `7078ced` | — |
-| [`sabnzbd.md`](docs/software/sabnzbd.md) | SABnzbd | SABnzbd | 未开始 | — | — | `7078ced` | — |
-| [`sonarr.md`](docs/software/sonarr.md) | Sonarr | Sonarr | 未开始 | — | — | `7078ced` | — |
-| [`transmission.md`](docs/software/transmission.md) | Transmission | Transmission | 未开始 | — | — | `7078ced` | — |
+| [`bazarr.md`](docs/software/bazarr.md) | Bazarr | Bazarr | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`deluge.md`](docs/software/deluge.md) | Deluge | Deluge | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`jellyseerr.md`](docs/software/jellyseerr.md) | Jellyseerr | Jellyseerr | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`lidarr.md`](docs/software/lidarr.md) | Lidarr | Lidarr | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`medusa.md`](docs/software/medusa.md) | Medusa | Medusa | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`prowlarr.md`](docs/software/prowlarr.md) | Prowlarr | Prowlarr | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`qbittorrent.md`](docs/software/qbittorrent.md) | qBittorrent | qBittorrent | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`radarr.md`](docs/software/radarr.md) | Radarr | Radarr | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`sabnzbd.md`](docs/software/sabnzbd.md) | SABnzbd | SABnzbd | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`sonarr.md`](docs/software/sonarr.md) | Sonarr | Sonarr | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`transmission.md`](docs/software/transmission.md) | Transmission | Transmission | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 
 ### 财务
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`actual-budget.md`](docs/software/actual-budget.md) | Actual Budget | Actual Budget | 未开始 | — | — | `7078ced` | — |
-| [`wallos.md`](docs/software/wallos.md) | Wallos | Wallos | 未开始 | — | — | `7078ced` | — |
+| [`actual-budget.md`](docs/software/actual-budget.md) | Actual Budget | Actual Budget | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 HTTPS 证书要求、英文错误提示和求助入口；未实际部署。 |
+| [`wallos.md`](docs/software/wallos.md) | Wallos | Wallos | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 8282 端口、首次配置、持久化目录及排错命令；未实际部署。 |
 
 ### 游戏
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`heroic-launcher.md`](docs/software/heroic-launcher.md) | Heroic Launcher | Heroic Launcher | 未开始 | — | — | `7078ced` | — |
-| [`steam.md`](docs/software/steam.md) | Steam | Steam | 未开始 | — | — | `7078ced` | — |
+| [`heroic-launcher.md`](docs/software/heroic-launcher.md) | Heroic Launcher | Heroic Launcher | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`steam.md`](docs/software/steam.md) | Steam | Steam | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对两种架构的安装路径、签名仓库、兼容工具和移除范围；未安装或运行游戏。 |
 
 ### 智能家居
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`domoticz.md`](docs/software/domoticz.md) | Domoticz | Domoticz | 未开始 | — | — | `7078ced` | — |
-| [`evcc.md`](docs/software/evcc.md) | EVCC | EVCC | 未开始 | — | — | `7078ced` | — |
-| [`home-assistant.md`](docs/software/home-assistant.md) | Home Assistant | Home Assistant | 未开始 | — | — | `7078ced` | — |
-| [`openhab.md`](docs/software/openhab.md) | openHAB | openHAB | 未开始 | — | — | `7078ced` | — |
+| [`domoticz.md`](docs/software/domoticz.md) | Domoticz | Domoticz | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`evcc.md`](docs/software/evcc.md) | EVCC | EVCC | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
+| [`home-assistant.md`](docs/software/home-assistant.md) | Home Assistant | Home Assistant | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Supervised 支持范围、介质建议和配置路径；上游对照表存在多出的标记列，保留原数据；未实际部署。 |
+| [`openhab.md`](docs/software/openhab.md) | openHAB | openHAB | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 
 ### 管理工具
 
@@ -279,7 +279,7 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`octoprint.md`](docs/software/octoprint.md) | OctoPrint | OctoPrint | 未开始 | — | — | `7078ced` | — |
+| [`octoprint.md`](docs/software/octoprint.md) | OctoPrint | OctoPrint | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照原文核对安装、参数、链接及命令；严格构建和预览通过，未实际部署。 |
 
 ### VPN
 

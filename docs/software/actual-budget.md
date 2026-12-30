@@ -1,7 +1,7 @@
 ---
 title: "Actual Budget"
-seo_title: "Install Actual Budget on Armbian"
-description: "Install and run Actual Budget on Armbian — Do your finances with Actual Budget. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Actual Budget"
+description: "在 Armbian 上安装和运行 Actual Budget。使用信封预算法管理个人财务。适用于 ARM64 和 x86 单板计算机。"
 image: /images/ABU001.png
 category: "Finance"
 comments: true
@@ -14,57 +14,57 @@ comments: true
 <!--- section image STOP from tools/include/images/ABU001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://actualbudget.org/docs) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:5443`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://actualbudget.org/docs) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:5443`
 
 
 <!--- header START from tools/include/markdown/ABU001-header.md --->
-[Actual Budget](https://actualbudget.org/) is a **free, open-source personal finance app** built around the **envelope budgeting method**.
+[Actual Budget](https://actualbudget.org/) 是一款基于**信封预算法**的**免费开源个人财务应用**。
 
-- **Privacy-focused**: Users can self-host their data or use encrypted cloud syncing.
-- **Key Features**:
-  - Multi-account tracking
-  - Transaction importing
-  - Customizable financial reports
-  - Optional syncing via services like PikaPods
-- **Ideal for**: Those who want a **transparent**, **self-hosted** alternative to proprietary budgeting tools.
+- **注重隐私**。可以自行托管数据，或使用加密云同步。
+- **主要功能**
+  - 跟踪多个账户
+  - 导入交易
+  - 自定义财务报告
+  - 可选择通过 PikaPods 等服务同步
+- **适用人群**。希望使用透明、可自托管的工具替代专有预算软件的用户。
 
 <!--- header STOP from tools/include/markdown/ABU001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Finance → Actual Budget**
+安装入口为 **[armbian-config](/config/) → Software → Finance → Actual Budget**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://actualbudget.org/docs).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://actualbudget.org/docs)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd ABU001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/ABU001-footer.md --->
-!!! danger "Warning: HTTPS Certificate Required"
+!!! danger "需要 HTTPS 证书"
 
-    After initially installing the Actual server, you might get stuck at the step:  
-    **"Initializing the connection to the local database..."**
+    初次安装 Actual 服务端后，可能会停在下面的提示。
+    **"Initializing the connection to the local database..."（正在初始化本地数据库连接）**
 
-    The issue is due to the server not having an **HTTPS certificate**.  
-    After activating an HTTPS certificate for the Actual server, everything should work fine.
+    原因是服务端没有 **HTTPS 证书**。
+    为 Actual 服务端启用 HTTPS 证书后，通常可恢复正常。
 
-    If you still encounter issues even after setting up HTTPS, we highly recommend reaching out to the [Actual Budget Discord server](https://discord.gg/actualbudget) — the developers and community there are very kind and helpful.
+    配置 HTTPS 后仍有问题，可前往 [Actual Budget Discord 服务器](https://discord.gg/actualbudget)向开发者和社区求助。
 
 
 <!--- footer STOP from tools/include/markdown/ABU001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_actualbudget install` |
-| Actual Budget remove | `armbian-config --api module_actualbudget remove` |
-| Actual Budget purge with data folder | `armbian-config --api module_actualbudget purge` |
-| Status | `armbian-config --api module_actualbudget status` |
-| Help | `armbian-config --api module_actualbudget help` |
+| 安装 | `armbian-config --api module_actualbudget install` |
+| 移除 Actual Budget | `armbian-config --api module_actualbudget remove` |
+| 彻底清除 Actual Budget及数据目录 | `armbian-config --api module_actualbudget purge` |
+| 查看状态 | `armbian-config --api module_actualbudget status` |
+| 查看帮助 | `armbian-config --api module_actualbudget help` |
 
 ---
 
-_Part of Armbian's [Manage your finances](/software/finance/) software._
+_本应用归入 Armbian [财务](/software/finance/) 分类。_

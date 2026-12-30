@@ -1,7 +1,7 @@
 ---
 title: "Jellyseerr"
-seo_title: "Install Jellyseerr on Armbian"
-description: "Install and run Jellyseerr on Armbian — Jellyseerr Jellyfin/Emby/Plex integration install. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Jellyseerr"
+description: "在 Armbian 上安装和运行 Jellyseerr。管理 Jellyfin 或 Emby 媒体库请求。适用于 ARM64 和 x86 单板计算机。"
 image: /images/JEL001.png
 category: "Downloaders"
 comments: true
@@ -14,34 +14,34 @@ comments: true
 <!--- section image STOP from tools/include/images/JEL001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://docs.jellyseerr.dev/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:5055`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://docs.jellyseerr.dev/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:5055`
 
 
 <!--- header START from tools/include/markdown/JEL001-header.md --->
-Jellyseerr is a free and open source software application for managing requests for your media library. It is a fork of Overseerr built to bring support for Jellyfin & Emby media servers!
+Jellyseerr 是一款用于管理媒体库内容请求的自由开源应用。它由 Overseerr 分叉而来，并加入了对 Jellyfin 和 Emby 媒体服务器的支持。
 
 <!--- header STOP from tools/include/markdown/JEL001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → Jellyseerr**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → Jellyseerr**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://docs.jellyseerr.dev/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://docs.jellyseerr.dev/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd JEL001
 ~~~
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_jellyseerr install` |
-| Jellyseerr remove | `armbian-config --api module_jellyseerr remove` |
-| Jellyseerr purge with data folder | `armbian-config --api module_jellyseerr purge` |
-| Status | `armbian-config --api module_jellyseerr status` |
-| Help | `armbian-config --api module_jellyseerr help` |
+| 安装 | `armbian-config --api module_jellyseerr install` |
+| 移除 Jellyseerr | `armbian-config --api module_jellyseerr remove` |
+| 彻底清除 Jellyseerr及数据目录 | `armbian-config --api module_jellyseerr purge` |
+| 查看状态 | `armbian-config --api module_jellyseerr status` |
+| 查看帮助 | `armbian-config --api module_jellyseerr help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

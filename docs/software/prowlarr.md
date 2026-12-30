@@ -1,7 +1,7 @@
 ---
 title: "Prowlarr"
-seo_title: "Install Prowlarr on Armbian"
-description: "Install and run Prowlarr on Armbian — Prowlarr index manager and proxy for PVR. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Prowlarr"
+description: "在 Armbian 上安装和运行 Prowlarr。集中管理 Torrent 和 Usenet 索引器。适用于 ARM64 和 x86 单板计算机。"
 image: /images/PRW001.png
 category: "Downloaders"
 comments: true
@@ -14,35 +14,35 @@ comments: true
 <!--- section image STOP from tools/include/images/PRW001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://prowlarr.com/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:9696`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://prowlarr.com/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:9696`
 
 
 <!--- header START from tools/include/markdown/PRW001-header.md --->
-Prowlarr is a indexer manager/proxy built on the popular arr .net/reactjs base stack to integrate with your various PVR apps. Prowlarr supports both Torrent Trackers and Usenet Indexers. It integrates seamlessly with Sonarr, Radarr, Lidarr, and Readarr offering complete management of your indexers with no per app Indexer setup required (we do it all).
+Prowlarr 是基于常用 arr .NET 和 ReactJS 技术栈的索引器管理器与代理，可接入各类个人录像系统应用。它支持 Torrent Tracker 和 Usenet 索引器，可集成 Sonarr、Radarr、Lidarr 和 Readarr，从一处管理索引器，省去在各应用中分别配置。
 
 <!--- header STOP from tools/include/markdown/PRW001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → Prowlarr**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → Prowlarr**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://prowlarr.com/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://prowlarr.com/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd PRW001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/PRW001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / generate at first web interface login
+    - 用户名为 admin，密码在首次登录网页界面时生成。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/prowlarr`
-    - Site configuration directory: `/armbian/prowlarr/config`
+    - 安装目录 `/armbian/prowlarr`
+    - 站点配置目录 `/armbian/prowlarr/config`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f prowlarr
@@ -51,16 +51,16 @@ armbian-config --cmd PRW001
 <!--- footer STOP from tools/include/markdown/PRW001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_prowlarr install` |
-| Prowlarr remove | `armbian-config --api module_prowlarr remove` |
-| Prowlarr purge with data folder | `armbian-config --api module_prowlarr purge` |
-| Status | `armbian-config --api module_prowlarr status` |
-| Help | `armbian-config --api module_prowlarr help` |
+| 安装 | `armbian-config --api module_prowlarr install` |
+| 移除 Prowlarr | `armbian-config --api module_prowlarr remove` |
+| 彻底清除 Prowlarr及数据目录 | `armbian-config --api module_prowlarr purge` |
+| 查看状态 | `armbian-config --api module_prowlarr status` |
+| 查看帮助 | `armbian-config --api module_prowlarr help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

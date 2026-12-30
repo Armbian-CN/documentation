@@ -1,7 +1,7 @@
 ---
 title: "Wallos"
-seo_title: "Install Wallos on Armbian"
-description: "Install and run Wallos on Armbian — Install Wallos subscription tracker. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Wallos"
+description: "在 Armbian 上安装和运行 Wallos。跟踪订阅及其他周期性开支。适用于 ARM64 和 x86 单板计算机。"
 image: /images/WAL001.png
 category: "Finance"
 comments: true
@@ -14,77 +14,77 @@ comments: true
 <!--- section image STOP from tools/include/images/WAL001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://forum.armbian.com/)
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">aarch64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#f3d9fa; color:#6a1b9a; padding:3px 6px; border-radius:4px; font-size:90%;">riscv64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://forum.armbian.com/)
 
 
 <!--- header START from tools/include/markdown/WAL001-header.md --->
-Wallos is a self-hosted finance tracker and subscription management application. It helps you monitor recurring expenses, track subscriptions, and manage your financial commitments in one centralized location. With Wallos, you can visualize spending patterns, set renewal reminders, and take control of your recurring payments.
+Wallos 是一款自托管财务跟踪和订阅管理应用，可以在同一处跟踪订阅、查看周期性支出并管理付款计划。你可以查看消费趋势、设置续订提醒，管理定期付款。
 
-This Docker-based application runs as a lightweight web service, providing an intuitive interface for managing all your subscriptions and recurring expenses. The data is stored locally in SQLite database, ensuring your financial information remains private and under your control.
+这一基于 Docker 的应用以轻量网页服务运行，提供易用的界面来管理订阅和周期性支出。数据存放在本地 SQLite 数据库，由你掌控。
 
-=== "Features"
+=== "功能"
 
-    **Subscription Tracking**
+    **订阅跟踪**
 
-    - Add and manage all your subscriptions (Netflix, Spotify, cloud services, etc.)
-    - Track monthly, yearly, or one-time payments
-    - Categorize expenses by type (streaming, software, utilities, etc.)
-    - Set custom renewal dates and reminders
+    - 添加和管理 Netflix、Spotify、云服务等订阅。
+    - 跟踪每月、每年或一次性付款。
+    - 按流媒体、软件、公用事业等类型分类。
+    - 设置自定义续订日期和提醒。
 
-    **Financial Overview**
+    **财务概览**
 
-    - Visual dashboard showing total monthly/yearly expenses
-    - Breakdown by category and service provider
-    - Currency conversion support for international subscriptions
-    - Export data to CSV for further analysis
+    - 在可视化仪表板查看月度或年度总支出。
+    - 按类别和服务提供商查看明细。
+    - 为跨国订阅进行货币换算。
+    - 导出 CSV 数据，便于进一步分析。
 
-    **Data Management**
+    **数据管理**
 
-    - Upload custom logos for service providers
-    - Local SQLite database storage (no cloud dependency)
-    - Automatic backups through Docker volume mounts
-    - Import/export functionality for data portability
+    - 上传自定义服务商标志。
+    - 本地 SQLite 存储，无需云服务。
+    - 通过 Docker 卷挂载进行自动备份。
+    - 支持导入和导出，便于迁移数据。
 
-=== "Accessing Wallos"
+=== "访问 Wallos"
 
-    Once installed, access Wallos by navigating to:
+    安装后，请通过以下地址访问 Wallos。
 
     **http://your-server-ip:8282**
 
-    On first access, you'll be guided through the initial setup:
-    1. Create your admin account
-    2. Configure currency preferences
-    3. Set up default categories
-    4. Start adding subscriptions
+    首次访问时，按引导完成以下设置。
+    1. 创建管理员账号。
+    2. 配置货币偏好。
+    3. 设置默认类别。
+    4. 开始添加订阅。
 
-=== "Data Persistence"
+=== "数据持久化"
 
-    Wallos data is stored in Docker volumes for persistence:
+    Wallos 使用 Docker 卷持久保存数据。
 
-    - **Database volume**: `/var/www/html/db` → stored at `${config_dir}/db`
-    - **Logos volume**: `/var/www/html/images/uploads/logos` → stored at `${config_dir}/logos`
+    - **数据库卷** `/var/www/html/db`，对应 `${config_dir}/db`。
+    - **标志文件卷** `/var/www/html/images/uploads/logos`，对应 `${config_dir}/logos`。
 
-=== "Troubleshooting"
+=== "故障排除"
 
-    **Container won't start**
+    **容器无法启动**
 
-    - Check port conflicts: `docker ps -a | grep wallos`
-    - Verify volume mounts exist and have correct permissions
-    - Review logs: `docker logs wallos`
+    - 使用 `docker ps -a | grep wallos` 检查端口冲突。
+    - 确认卷挂载存在且权限正确。
+    - 使用 `docker logs wallos` 查看日志。
 
-    **Cannot access web interface**
+    **无法访问网页界面**
 
-    - Confirm container is running: `docker ps | grep wallos`
-    - Check firewall rules allow port 8282
-    - Verify correct IP address if accessing remotely
+    - 使用 `docker ps | grep wallos` 确认容器正在运行。
+    - 检查防火墙规则是否允许访问 8282 端口。
+    - 远程访问时确认 IP 地址正确。
 
-    **Data loss after restart**
+    **重启后数据丢失**
 
-    - Ensure Docker volumes are properly mounted
-    - Check that persistence directories are not cleaned on reboot
-    - Verify backup of `${config_dir}` before making changes
+    - 确认 Docker 卷已正确挂载。
+    - 检查持久化目录是否在重启时被清理。
+    - 修改前确认已备份 `${config_dir}`。
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f wallos
@@ -93,48 +93,48 @@ This Docker-based application runs as a lightweight web service, providing an in
 <!--- header STOP from tools/include/markdown/WAL001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Finance → Wallos**
+安装入口为 **[armbian-config](/config/) → Software → Finance → Wallos**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://forum.armbian.com/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://forum.armbian.com/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd WAL001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/WAL001-footer.md --->
-**Key Use Cases**
+**主要使用场景**
 
-Personal Finance Management
+个人财务管理
 
-- **Subscription Awareness**: Track all recurring payments in one place
-- **Budget Planning**: See exactly how much you spend monthly on subscriptions
-- **Renewal Reminders**: Never miss a payment or forget to cancel unwanted services
-- **Cost Optimization**: Identify unused or redundant subscriptions to cancel
+- **掌握订阅情况**。在同一处跟踪所有周期性付款。
+- **制定预算**。查看每月订阅的实际支出。
+- **续订提醒**。及时付款或取消不再需要的服务。
+- **优化成本**。找出可以取消的闲置或重复订阅。
 
-Family Finance
+家庭财务
 
-- **Shared Dashboard**: Multiple family members can access the same instance
-- **Categorization**: Organize expenses by person or category
-- **Total Visibility**: Get a complete picture of household recurring expenses
+- **共享仪表板**。多个家庭成员可访问同一实例。
+- **分类**。按成员或类别整理开支。
+- **了解总支出**。查看家庭周期性开支的全貌。
 
-Small Business
+小型企业
 
-- **Service Tracking**: Monitor software subscriptions, SaaS tools, and business services
-- **Expense Categorization**: Separate personal and business subscriptions
-- **Financial Planning**: Forecast recurring costs for better budget management
+- **服务跟踪**。监控软件订阅、SaaS 工具和业务服务。
+- **支出分类**。区分个人与企业订阅。
+- **财务规划**。预测周期性开支，便于安排预算。
 
 <!--- footer STOP from tools/include/markdown/WAL001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_wallos install` |
-| Remove Wallos subscription tracker | `armbian-config --api module_wallos remove` |
-| Purge Wallos subscription tracker | `armbian-config --api module_wallos purge` |
+| 安装 | `armbian-config --api module_wallos install` |
+| 移除 Wallos 订阅跟踪工具 | `armbian-config --api module_wallos remove` |
+| 彻底清除 Wallos 订阅跟踪工具 | `armbian-config --api module_wallos purge` |
 
 ---
 
-_Part of Armbian's [Manage your finances](/software/finance/) software._
+_本应用归入 Armbian [财务](/software/finance/) 分类。_

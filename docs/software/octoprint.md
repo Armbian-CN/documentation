@@ -1,7 +1,7 @@
 ---
 title: "OctoPrint"
-seo_title: "Install OctoPrint on Armbian"
-description: "Install and run OctoPrint on Armbian — OctoPrint web-based 3D printers management tool. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 OctoPrint"
+description: "在 Armbian 上安装和运行 OctoPrint。通过网页控制 3D 打印机。适用于 ARM64 和 x86 单板计算机。"
 image: /images/OCT001.png
 category: "Printing"
 comments: true
@@ -14,29 +14,29 @@ comments: true
 <!--- section image STOP from tools/include/images/OCT001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://transmissionbt.com/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:7981`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://transmissionbt.com/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:7981`
 
 
 <!--- header START from tools/include/markdown/OCT001-header.md --->
-OctoPrint is an open source 3D printer controller application, which provides a web interface for the connected printers. It displays printers status and key parameters and allows user to schedule prints and remotely control the printer.
+OctoPrint 是一款开源 3D 打印机控制应用，可以通过网页界面查看所连接打印机的状态和关键参数，安排打印任务并远程控制打印机。
 <!--- header STOP from tools/include/markdown/OCT001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Printing → OctoPrint**
+安装入口为 **[armbian-config](/config/) → Software → Printing → OctoPrint**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://transmissionbt.com/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://transmissionbt.com/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd OCT001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/OCT001-footer.md --->
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/octoprint`
+    - 安装目录 `/armbian/octoprint`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f octoprint
@@ -45,16 +45,16 @@ armbian-config --cmd OCT001
 <!--- footer STOP from tools/include/markdown/OCT001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_octoprint install` |
-| OctoPrint remove | `armbian-config --api module_octoprint remove` |
-| OctoPrint purge with data folder | `armbian-config --api module_octoprint purge` |
-| Status | `armbian-config --api module_octoprint status` |
-| Help | `armbian-config --api module_octoprint help` |
+| 安装 | `armbian-config --api module_octoprint install` |
+| 移除 OctoPrint | `armbian-config --api module_octoprint remove` |
+| 彻底清除 OctoPrint及数据目录 | `armbian-config --api module_octoprint purge` |
+| 查看状态 | `armbian-config --api module_octoprint status` |
+| 查看帮助 | `armbian-config --api module_octoprint help` |
 
 ---
 
-_Part of Armbian's [Tools for printing and 3D printing](/software/printing/) software._
+_本应用归入 Armbian [打印工具](/software/printing/) 分类。_

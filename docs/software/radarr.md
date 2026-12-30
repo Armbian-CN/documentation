@@ -1,7 +1,7 @@
 ---
 title: "Radarr"
-seo_title: "Install Radarr on Armbian"
-description: "Install and run Radarr on Armbian — Radarr automatic downloader for movies. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Radarr"
+description: "在 Armbian 上安装和运行 Radarr。自动管理电影库。适用于 ARM64 和 x86 单板计算机。"
 image: /images/RAD001.png
 category: "Downloaders"
 comments: true
@@ -14,37 +14,37 @@ comments: true
 <!--- section image STOP from tools/include/images/RAD001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://wiki.servarr.com/radarr) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:7878`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://wiki.servarr.com/radarr) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:7878`
 
 
 <!--- header START from tools/include/markdown/RAD001-header.md --->
-Radarr - A fork of Sonarr to work with movies à la Couchpotato.
+Radarr 是 Sonarr 的分支，用于管理电影，操作方式类似 CouchPotato。
 
 <!--- header STOP from tools/include/markdown/RAD001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → Radarr**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → Radarr**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://wiki.servarr.com/radarr).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://wiki.servarr.com/radarr)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd RAD001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/RAD001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / generate at first web interface login
+    - 用户名为 admin，密码在首次登录网页界面时生成。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/radarr`
-    - Site configuration directory: `/armbian/radarr/config`
-    - Download directory: `/armbian/radarr/movies`
-    - Client download directory: `/armbian/radarr/client`
+    - 安装目录 `/armbian/radarr`
+    - 站点配置目录 `/armbian/radarr/config`
+    - 下载目录 `/armbian/radarr/movies`
+    - 客户端下载目录 `/armbian/radarr/client`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f radarr
@@ -53,16 +53,16 @@ armbian-config --cmd RAD001
 <!--- footer STOP from tools/include/markdown/RAD001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_radarr install` |
-| Radarr remove | `armbian-config --api module_radarr remove` |
-| Radarr purge with data folder | `armbian-config --api module_radarr purge` |
-| Status | `armbian-config --api module_radarr status` |
-| Help | `armbian-config --api module_radarr help` |
+| 安装 | `armbian-config --api module_radarr install` |
+| 移除 Radarr | `armbian-config --api module_radarr remove` |
+| 彻底清除 Radarr及数据目录 | `armbian-config --api module_radarr purge` |
+| 查看状态 | `armbian-config --api module_radarr status` |
+| 查看帮助 | `armbian-config --api module_radarr help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

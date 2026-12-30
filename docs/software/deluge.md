@@ -1,7 +1,7 @@
 ---
 title: "Deluge"
-seo_title: "Install Deluge on Armbian"
-description: "Install and run Deluge on Armbian — Deluge BitTorrent client. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Deluge"
+description: "在 Armbian 上安装和运行 Deluge。部署轻量级、跨平台 BitTorrent 客户端。适用于 ARM64 和 x86 单板计算机。"
 image: /images/DEL001.png
 category: "Downloaders"
 comments: true
@@ -14,36 +14,36 @@ comments: true
 <!--- section image STOP from tools/include/images/DEL001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://deluge-torrent.org/userguide/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8112`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://deluge-torrent.org/userguide/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8112`
 
 
 <!--- header START from tools/include/markdown/DEL001-header.md --->
-Deluge⁠ is a lightweight, Free Software, cross-platform BitTorrent client.
+Deluge 是一款轻量级、跨平台的自由软件 BitTorrent 客户端。
 
 <!--- header STOP from tools/include/markdown/DEL001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → Deluge**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → Deluge**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://deluge-torrent.org/userguide/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://deluge-torrent.org/userguide/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd DEL001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/DEL001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: default user/password of admin/deluge
+    - 默认用户名为 admin，默认密码为 deluge。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/deluge`
-    - Site configuration directory: `/armbian/deluge/config`
-    - Download directory: `/armbian/deluge/downloads`
+    - 安装目录 `/armbian/deluge`
+    - 站点配置目录 `/armbian/deluge/config`
+    - 下载目录 `/armbian/deluge/downloads`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f deluge
@@ -52,16 +52,16 @@ armbian-config --cmd DEL001
 <!--- footer STOP from tools/include/markdown/DEL001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_deluge install` |
-| Deluge remove | `armbian-config --api module_deluge remove` |
-| Deluge purge with data folder | `armbian-config --api module_deluge purge` |
-| Status | `armbian-config --api module_deluge status` |
-| Help | `armbian-config --api module_deluge help` |
+| 安装 | `armbian-config --api module_deluge install` |
+| 移除 Deluge | `armbian-config --api module_deluge remove` |
+| 彻底清除 Deluge及数据目录 | `armbian-config --api module_deluge purge` |
+| 查看状态 | `armbian-config --api module_deluge status` |
+| 查看帮助 | `armbian-config --api module_deluge help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

@@ -1,7 +1,7 @@
 ---
 title: "Medusa"
-seo_title: "Install Medusa on Armbian"
-description: "Install and run Medusa on Armbian — Medusa automatic downloader for TV shows. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Medusa"
+description: "在 Armbian 上安装和运行 Medusa。自动管理剧集视频库。适用于 ARM64 和 x86 单板计算机。"
 image: /images/MDS001.png
 category: "Downloaders"
 comments: true
@@ -14,33 +14,33 @@ comments: true
 <!--- section image STOP from tools/include/images/MDS001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://github.com/pymedusa/Medusa/wiki) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8081`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://github.com/pymedusa/Medusa/wiki) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8081`
 
 
 <!--- header START from tools/include/markdown/MDS001-header.md --->
-Medusa is an automatic Video Library Manager for TV Shows. It watches for new episodes of your favorite shows, and when they are posted it does its magic.
+Medusa 是一款剧集视频库自动管理工具。它会监控你喜欢的剧集，发布新一集时自动处理。
 
 <!--- header STOP from tools/include/markdown/MDS001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → Medusa**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → Medusa**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://github.com/pymedusa/Medusa/wiki).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://github.com/pymedusa/Medusa/wiki)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd MDS001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/MDS001-footer.md --->
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/medusa`
-    - Site configuration directory: `/armbian/medusa/config`
-    - Download directory: `/armbian/medusa/downloads`
-    - Download directory TV shows: `/armbian/medusa/downloads/tv`
+    - 安装目录 `/armbian/medusa`
+    - 站点配置目录 `/armbian/medusa/config`
+    - 下载目录 `/armbian/medusa/downloads`
+    - 剧集下载目录 `/armbian/medusa/downloads/tv`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f medusa
@@ -49,16 +49,16 @@ armbian-config --cmd MDS001
 <!--- footer STOP from tools/include/markdown/MDS001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_medusa install` |
-| Medusa TV shows downloader remove | `armbian-config --api module_medusa remove` |
-| Medusa TV shows downloader purge | `armbian-config --api module_medusa purge` |
-| Status | `armbian-config --api module_medusa status` |
-| Help | `armbian-config --api module_medusa help` |
+| 安装 | `armbian-config --api module_medusa install` |
+| 移除 Medusa 剧集下载工具 | `armbian-config --api module_medusa remove` |
+| 彻底清除 Medusa 剧集下载工具 | `armbian-config --api module_medusa purge` |
+| 查看状态 | `armbian-config --api module_medusa status` |
+| 查看帮助 | `armbian-config --api module_medusa help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

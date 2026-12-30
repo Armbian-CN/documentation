@@ -1,7 +1,7 @@
 ---
 title: "qBittorrent"
-seo_title: "Install qBittorrent on Armbian"
-description: "Install and run qBittorrent on Armbian — qBittorrent BitTorrent client. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 qBittorrent"
+description: "在 Armbian 上安装和运行 qBittorrent。部署开源 BitTorrent 客户端。适用于 ARM64 和 x86 单板计算机。"
 image: /images/QBT001.png
 category: "Downloaders"
 comments: true
@@ -14,36 +14,36 @@ comments: true
 <!--- section image STOP from tools/include/images/QBT001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://github.com/qbittorrent/qBittorrent/wiki/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8090`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://github.com/qbittorrent/qBittorrent/wiki/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8090`
 
 
 <!--- header START from tools/include/markdown/QBT001-header.md --->
-The Qbittorrent⁠ project aims to provide an open-source software alternative to µTorrent. qBittorrent is based on the Qt toolkit and libtorrent-rasterbar library.
+qBittorrent 项目旨在提供 µTorrent 的开源替代方案，基于 Qt 工具包和 libtorrent-rasterbar 库。
 
 <!--- header STOP from tools/include/markdown/QBT001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → qBittorrent**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → qBittorrent**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://github.com/qbittorrent/qBittorrent/wiki/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://github.com/qbittorrent/qBittorrent/wiki/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd QBT001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/QBT001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / generate at first web interface login
+    - 用户名为 admin，密码在首次登录网页界面时生成。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/qbittorrent`
-    - Site configuration directory: `/armbian/qbittorrent/config`
-    - Download directory: `/armbian/qbittorrent/downloads`
+    - 安装目录 `/armbian/qbittorrent`
+    - 站点配置目录 `/armbian/qbittorrent/config`
+    - 下载目录 `/armbian/qbittorrent/downloads`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f qbittorrent
@@ -52,16 +52,16 @@ armbian-config --cmd QBT001
 <!--- footer STOP from tools/include/markdown/QBT001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_qbittorrent install` |
-| qBittorrent remove | `armbian-config --api module_qbittorrent remove` |
-| qBittorrent purge with data folder | `armbian-config --api module_qbittorrent purge` |
-| Status | `armbian-config --api module_qbittorrent status` |
-| Help | `armbian-config --api module_qbittorrent help` |
+| 安装 | `armbian-config --api module_qbittorrent install` |
+| 移除 qBittorrent | `armbian-config --api module_qbittorrent remove` |
+| 彻底清除 qBittorrent及数据目录 | `armbian-config --api module_qbittorrent purge` |
+| 查看状态 | `armbian-config --api module_qbittorrent status` |
+| 查看帮助 | `armbian-config --api module_qbittorrent help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

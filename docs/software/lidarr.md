@@ -1,7 +1,7 @@
 ---
 title: "Lidarr"
-seo_title: "Install Lidarr on Armbian"
-description: "Install and run Lidarr on Armbian — Lidarr automatic music downloader. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Lidarr"
+description: "在 Armbian 上安装和运行 Lidarr。通过 Usenet 和 BitTorrent 管理音乐收藏。适用于 ARM64 和 x86 单板计算机。"
 image: /images/LID001.png
 category: "Downloaders"
 comments: true
@@ -14,36 +14,36 @@ comments: true
 <!--- section image STOP from tools/include/images/LID001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://wiki.servarr.com/lidarr) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8686`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://wiki.servarr.com/lidarr) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8686`
 
 
 <!--- header START from tools/include/markdown/LID001-header.md --->
-Lidarr is a music collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new tracks from your favorite artists and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
+Lidarr 可为 Usenet 和 BitTorrent 用户管理音乐收藏。它能监控多个 RSS 源，查找喜爱艺人的新曲目，并获取、归类和重命名文件。也可配置为在更高质量的格式可用时自动替换已下载的文件。
 
 <!--- header STOP from tools/include/markdown/LID001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → Lidarr**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → Lidarr**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://wiki.servarr.com/lidarr).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://wiki.servarr.com/lidarr)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd LID001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/LID001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / generate at first web interface login
+    - 用户名为 admin，密码在首次登录网页界面时生成。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/lidarr`
-    - Site configuration directory: `/armbian/lidarr/config`
-    - Download directory: `/armbian/lidarr/downloads` `/armbian/lidarr/music`
+    - 安装目录 `/armbian/lidarr`
+    - 站点配置目录 `/armbian/lidarr/config`
+    - 下载目录 `/armbian/lidarr/downloads` `/armbian/lidarr/music`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f lidarr
@@ -52,16 +52,16 @@ armbian-config --cmd LID001
 <!--- footer STOP from tools/include/markdown/LID001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_lidarr install` |
-| Lidarr remove | `armbian-config --api module_lidarr remove` |
-| Lidarr purge with data folder | `armbian-config --api module_lidarr purge` |
-| Status | `armbian-config --api module_lidarr status` |
-| Help | `armbian-config --api module_lidarr help` |
+| 安装 | `armbian-config --api module_lidarr install` |
+| 移除 Lidarr | `armbian-config --api module_lidarr remove` |
+| 彻底清除 Lidarr及数据目录 | `armbian-config --api module_lidarr purge` |
+| 查看状态 | `armbian-config --api module_lidarr status` |
+| 查看帮助 | `armbian-config --api module_lidarr help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

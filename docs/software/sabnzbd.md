@@ -1,7 +1,7 @@
 ---
 title: "SABnzbd"
-seo_title: "Install SABnzbd on Armbian"
-description: "Install and run SABnzbd on Armbian — SABnzbd newsgroup downloader. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 SABnzbd"
+description: "在 Armbian 上安装和运行 SABnzbd。自动处理 Usenet 下载。适用于 ARM64 和 x86 单板计算机。"
 image: /images/SABN01.png
 category: "Downloaders"
 comments: true
@@ -14,37 +14,37 @@ comments: true
 <!--- section image STOP from tools/include/images/SABN01.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://sabnzbd.org/wiki/faq) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8380`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://sabnzbd.org/wiki/faq) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8380`
 
 
 <!--- header START from tools/include/markdown/SABN01-header.md --->
-Sabnzbd⁠ makes Usenet as simple and streamlined as possible by automating everything we can. All you have to do is add an .nzb. SABnzbd takes over from there, where it will be automatically downloaded, verified, repaired, extracted and filed away with zero human interaction.
+SABnzbd 通过自动化简化 Usenet 下载。添加 `.nzb` 文件后，它会自动下载、验证、修复、解压并归档文件，无需手动干预。
 
 <!--- header STOP from tools/include/markdown/SABN01-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Downloaders → SABnzbd**
+安装入口为 **[armbian-config](/config/) → Software → Downloaders → SABnzbd**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://sabnzbd.org/wiki/faq).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://sabnzbd.org/wiki/faq)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd SABN01
 ~~~
 
 
 <!--- footer START from tools/include/markdown/SABN01-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / generate at first web interface login
+    - 用户名为 admin，密码在首次登录网页界面时生成。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/sabnzbd`
-    - Site configuration directory: `/armbian/sabnzbd/config`
-    - Download directory: `/armbian/sabnzbd/downloads`
-    - Incomplete downloads: `/armbian/sabnzbd/incomplete`
+    - 安装目录 `/armbian/sabnzbd`
+    - 站点配置目录 `/armbian/sabnzbd/config`
+    - 下载目录 `/armbian/sabnzbd/downloads`
+    - 未完成下载目录 `/armbian/sabnzbd/incomplete`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f sabnzbd
@@ -53,16 +53,16 @@ armbian-config --cmd SABN01
 <!--- footer STOP from tools/include/markdown/SABN01-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_sabnzbd install` |
-| SABnzbd remove | `armbian-config --api module_sabnzbd remove` |
-| SABnzbd purge with data folder | `armbian-config --api module_sabnzbd purge` |
-| Status | `armbian-config --api module_sabnzbd status` |
-| Help | `armbian-config --api module_sabnzbd help` |
+| 安装 | `armbian-config --api module_sabnzbd install` |
+| 移除 SABnzbd | `armbian-config --api module_sabnzbd remove` |
+| 彻底清除 SABnzbd及数据目录 | `armbian-config --api module_sabnzbd purge` |
+| 查看状态 | `armbian-config --api module_sabnzbd status` |
+| 查看帮助 | `armbian-config --api module_sabnzbd help` |
 
 ---
 
-_Part of Armbian's [Download apps for movies, TV shows, music and subtitles](/software/downloaders/) software._
+_本应用归入 Armbian [下载工具](/software/downloaders/) 分类。_

@@ -1,7 +1,7 @@
 ---
 title: "Domoticz"
-seo_title: "Install Domoticz on Armbian"
-description: "Install and run Domoticz on Armbian — Domoticz open source home automation. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Domoticz"
+description: "在 Armbian 上安装和运行 Domoticz。监控和控制智能家居设备。适用于 ARM64 和 x86 单板计算机。"
 image: /images/DOM001.png
 category: "HomeAutomation"
 comments: true
@@ -14,47 +14,47 @@ comments: true
 <!--- section image STOP from tools/include/images/DOM001.png --->
 
 
-<span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://wiki.domoticz.com) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8780`
+<span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://wiki.domoticz.com) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8780`
 
 
 <!--- header START from tools/include/markdown/DOM001-header.md --->
-Domoticz is an open-source home automation platform that allows you to control and monitor smart devices in your home. It supports a wide range of devices, including lights, sensors, thermostats, and cameras. Through its web interface or mobile app, you can set up automation rules and schedules, providing greater convenience and energy efficiency. It’s customizable, flexible, and can be run on a variety of hardware platforms supported by Armbian.
+Domoticz 是一款开源家居自动化平台，可控制和监控灯具、传感器、温控器、摄像头等智能家居设备。通过网页界面或移动应用，可以设置自动化规则与计划，使操作更方便并提高能效。它可按需定制，可在 Armbian 支持的多种硬件平台上运行。
 
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / domoticz
+    - 用户名为 admin，密码为 domoticz。
 
-=== "Directories"
+=== "目录"
 
-    - Config directory: `/armbian/domoticz`
+    - 配置目录 `/armbian/domoticz`
 
-=== "Advanced setup"
+=== "进阶设置"
 
-    - Primary USB device passing through (`/dev/ttyUSB0`) to Docker container is enabled by default
-    - For more complex setup, please follow this comprehensive guide: <https://wiki.domoticz.com/Main_Page>
+    - 默认启用将主要 USB 设备（`/dev/ttyUSB0`）直通给 Docker 容器。
+    - 更复杂的设置见综合指南 <https://wiki.domoticz.com/Main_Page>。
 
 <!--- header STOP from tools/include/markdown/DOM001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Home Automation → Domoticz**
+安装入口为 **[armbian-config](/config/) → Software → Home Automation → Domoticz**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://wiki.domoticz.com).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://wiki.domoticz.com)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd DOM001
 ~~~
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_domoticz install` |
-| Domoticz remove | `armbian-config --api module_domoticz remove` |
-| Domoticz purge with data folder | `armbian-config --api module_domoticz purge` |
-| Status | `armbian-config --api module_domoticz status` |
-| Help | `armbian-config --api module_domoticz help` |
+| 安装 | `armbian-config --api module_domoticz install` |
+| 移除 Domoticz | `armbian-config --api module_domoticz remove` |
+| 彻底清除 Domoticz及数据目录 | `armbian-config --api module_domoticz purge` |
+| 查看状态 | `armbian-config --api module_domoticz status` |
+| 查看帮助 | `armbian-config --api module_domoticz help` |
 
 ---
 
-_Part of Armbian's [Home Automation for control home appliances](/software/home-automation/) software._
+_本应用归入 Armbian [智能家居](/software/home-automation/) 分类。_
