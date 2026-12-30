@@ -1,7 +1,7 @@
 ---
 title: "Owncloud"
-seo_title: "Install Owncloud on Armbian"
-description: "Install and run Owncloud on Armbian — Owncloud share files and folders, easy and secure. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Owncloud"
+description: "在 Armbian 上安装和运行 Owncloud。使用 ownCloud 共享和同步文件。适用于 ARM64 和 x86 单板计算机。"
 image: /images/OWC001.png
 category: "Media"
 comments: true
@@ -14,36 +14,36 @@ comments: true
 <!--- section image STOP from tools/include/images/OWC001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://doc.owncloud.com/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:7787`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://doc.owncloud.com/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:7787`
 
 
 <!--- header START from tools/include/markdown/OWC001-header.md --->
-ownCloud is a free and open-source software project for content collaboration and sharing and syncing of files in distributed and federated enterprise scenarios.
+ownCloud 是一款自由开源软件，用于在分布式和联邦式企业环境中进行内容协作、文件共享和同步。
 
 <!--- header STOP from tools/include/markdown/OWC001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Media → Owncloud**
+安装入口为 **[armbian-config](/config/) → Software → Media → Owncloud**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://doc.owncloud.com/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://doc.owncloud.com/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd OWC001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/OWC001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / admin
+    - 用户名和密码均为 admin。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/owncloud`
-    - Site configuration directory: `/armbian/owncloud/config`
-    - Data directory: `/armbian/owncloud/data`
+    - 安装目录 `/armbian/owncloud`
+    - 站点配置目录 `/armbian/owncloud/config`
+    - 数据目录 `/armbian/owncloud/data`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f owncloud
@@ -52,16 +52,16 @@ armbian-config --cmd OWC001
 <!--- footer STOP from tools/include/markdown/OWC001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_owncloud install` |
-| Owncloud remove | `armbian-config --api module_owncloud remove` |
-| Owncloud purge with data folder | `armbian-config --api module_owncloud purge` |
-| Status | `armbian-config --api module_owncloud status` |
-| Help | `armbian-config --api module_owncloud help` |
+| 安装 | `armbian-config --api module_owncloud install` |
+| 移除 ownCloud | `armbian-config --api module_owncloud remove` |
+| 彻底清除 ownCloud及数据目录 | `armbian-config --api module_owncloud purge` |
+| 查看状态 | `armbian-config --api module_owncloud status` |
+| 查看帮助 | `armbian-config --api module_owncloud help` |
 
 ---
 
-_Part of Armbian's [Media servers, organizers and editors](/software/media/) software._
+_本应用归入 Armbian [媒体服务器、整理与编辑工具](/software/media/) 分类。_

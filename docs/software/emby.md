@@ -1,7 +1,7 @@
 ---
 title: "Emby"
-seo_title: "Install Emby on Armbian"
-description: "Install and run Emby on Armbian — Emby organizes video, music, live TV, and photos. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Emby"
+description: "在 Armbian 上安装和运行 Emby。整理和串流视频、音乐、直播电视与照片。适用于 ARM64 和 x86 单板计算机。"
 image: /images/EMB001.png
 category: "Media"
 comments: true
@@ -14,32 +14,32 @@ comments: true
 <!--- section image STOP from tools/include/images/EMB001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://emby.media) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8091`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://emby.media) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8091`
 
 
 <!--- header START from tools/include/markdown/EMB001-header.md --->
-Emby organizes video, music, live TV, and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. This container is packaged as a standalone emby Media Server.
+Emby 可整理个人媒体库中的视频、音乐、直播电视和照片，并将内容串流到智能电视、流媒体播放盒和移动设备。此容器打包为独立的 Emby 媒体服务器。
 
 <!--- header STOP from tools/include/markdown/EMB001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Media → Emby**
+安装入口为 **[armbian-config](/config/) → Software → Media → Emby**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://emby.media).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://emby.media)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd EMB001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/EMB001-footer.md --->
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/emby`
-    - Site configuration directory: `/armbian/emby/config`
-    - Data directory: `/armbian/emby/tvshows` `/armbian/emby/movies`
+    - 安装目录 `/armbian/emby`
+    - 站点配置目录 `/armbian/emby/config`
+    - 数据目录 `/armbian/emby/tvshows`、`/armbian/emby/movies`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f emby
@@ -48,16 +48,16 @@ armbian-config --cmd EMB001
 <!--- footer STOP from tools/include/markdown/EMB001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_embyserver install` |
-| Emby server remove | `armbian-config --api module_embyserver remove` |
-| Emby server purge with data folder | `armbian-config --api module_embyserver purge` |
-| Status | `armbian-config --api module_embyserver status` |
-| Help | `armbian-config --api module_embyserver help` |
+| 安装 | `armbian-config --api module_embyserver install` |
+| 移除 Emby 服务器 | `armbian-config --api module_embyserver remove` |
+| 彻底清除 Emby 服务器及数据目录 | `armbian-config --api module_embyserver purge` |
+| 查看状态 | `armbian-config --api module_embyserver status` |
+| 查看帮助 | `armbian-config --api module_embyserver help` |
 
 ---
 
-_Part of Armbian's [Media servers, organizers and editors](/software/media/) software._
+_本应用归入 Armbian [媒体服务器、整理与编辑工具](/software/media/) 分类。_

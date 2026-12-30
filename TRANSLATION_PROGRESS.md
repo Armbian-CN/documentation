@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **68** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **113** 篇。
+共 **181** 篇，未开始 **56** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **125** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -241,18 +241,18 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`emby.md`](docs/software/emby.md) | Emby | Emby | 未开始 | — | — | `7078ced` | — |
-| [`filebrowser.md`](docs/software/filebrowser.md) | Filebrowser | Filebrowser | 未开始 | — | — | `7078ced` | — |
-| [`hastebin.md`](docs/software/hastebin.md) | Hastebin | Hastebin | 未开始 | — | — | `7078ced` | — |
-| [`immich.md`](docs/software/immich.md) | Immich | Immich | 未开始 | — | — | `7078ced` | — |
-| [`jellyfin.md`](docs/software/jellyfin.md) | Jellyfin | Jellyfin | 未开始 | — | — | `7078ced` | — |
-| [`navidrome.md`](docs/software/navidrome.md) | Navidrome | Navidrome | 未开始 | — | — | `7078ced` | — |
-| [`nextcloud.md`](docs/software/nextcloud.md) | Nextcloud | Nextcloud | 未开始 | — | — | `7078ced` | — |
-| [`obs-studio.md`](docs/software/obs-studio.md) | OBS Studio | OBS Studio | 未开始 | — | — | `7078ced` | — |
-| [`omv.md`](docs/software/omv.md) | OMV | OMV | 未开始 | — | — | `7078ced` | — |
-| [`owncloud.md`](docs/software/owncloud.md) | Owncloud | Owncloud | 未开始 | — | — | `7078ced` | — |
-| [`stirling.md`](docs/software/stirling.md) | Stirling | Stirling | 未开始 | — | — | `7078ced` | — |
-| [`syncthing.md`](docs/software/syncthing.md) | Syncthing | Syncthing | 未开始 | — | — | `7078ced` | — |
+| [`emby.md`](docs/software/emby.md) | Emby | Emby | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对媒体类型、配置和媒体目录、移除及清除命令；未实际部署。 |
+| [`filebrowser.md`](docs/software/filebrowser.md) | Filebrowser | Filebrowser | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对文件管理功能、目录和上游默认凭据；未实际部署。 |
+| [`hastebin.md`](docs/software/hastebin.md) | Hastebin | Hastebin | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对文本分享用途、容器安装入口和清除命令；未实际部署。 |
+| [`immich.md`](docs/software/immich.md) | Immich | Immich | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对照片目录、初始配置及三款应用对照表；产品功能与价格沿用上游基线，未实测。 |
+| [`jellyfin.md`](docs/software/jellyfin.md) | Jellyfin | Jellyfin | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Web 登录和剧集、电影目录及清除命令；未实际部署。 |
+| [`navidrome.md`](docs/software/navidrome.md) | Navidrome | Navidrome | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Subsonic/Airsonic 兼容性描述及清除命令；未实际部署。 |
+| [`nextcloud.md`](docs/software/nextcloud.md) | Nextcloud | Nextcloud | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对首次登录、数据目录及清除命令；未实际部署。 |
+| [`obs-studio.md`](docs/software/obs-studio.md) | OBS Studio | OBS Studio | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对架构、内核条件、软件包、硬件编码与回退路径；未实测硬件加速。 |
+| [`omv.md`](docs/software/omv.md) | OMV | OMV | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Debian bookworm 安装限制、首次改密及插件说明；未实际部署。 |
+| [`owncloud.md`](docs/software/owncloud.md) | Owncloud | Owncloud | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对共享功能、上游默认凭据、数据目录和清除命令；未实际部署。 |
+| [`stirling.md`](docs/software/stirling.md) | Stirling | Stirling | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 PDF 操作、安装目录与清除命令；未实际部署。 |
+| [`syncthing.md`](docs/software/syncthing.md) | Syncthing | Syncthing | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对默认登录状态、设置凭据的菜单、同步目录和清除命令；未实际部署。 |
 
 ### 监控
 

@@ -1,7 +1,7 @@
 ---
 title: "Filebrowser"
-seo_title: "Install Filebrowser on Armbian"
-description: "Install and run Filebrowser on Armbian — Filebrowser provides a web-based file manager accessible via a browser. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 Filebrowser"
+description: "在 Armbian 上安装和运行 Filebrowser。通过浏览器管理文件。适用于 ARM64 和 x86 单板计算机。"
 image: /images/FIL001.png
 category: "Media"
 comments: true
@@ -14,49 +14,49 @@ comments: true
 <!--- section image STOP from tools/include/images/FIL001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://filebrowser.org/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8095`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://filebrowser.org/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8095`
 
 
 <!--- header START from tools/include/markdown/FIL001-header.md --->
-**Filebrowser** is a lightweight, web-based file manager that gives you direct access to your files from any browser. It allows users to upload, delete, preview, rename, and organize files and folders — all through a clean, responsive interface.
+**Filebrowser** 是轻量级网页文件管理器，可以通过任意浏览器直接访问文件。你可以使用简洁、自适应的界面上传、删除、预览、重命名和整理文件或文件夹。
 
-**Key Features**
+**主要功能**
 
-- Modern and intuitive web interface
-- User management with role-based access
-- File uploads, downloads, sharing, and previews
-- Custom branding support
-- Configurable directory access
-- Runs as a single binary or Docker container
+- 现代、直观的网页界面
+- 支持基于角色的用户权限管理
+- 上传、下载、共享和预览文件
+- 支持自定义品牌
+- 可配置目录访问权限
+- 可作为单个可执行文件或 Docker 容器运行
 
-Official site: [https://filebrowser.org](https://filebrowser.org)
+官方网站 [https://filebrowser.org](https://filebrowser.org)
 
 <!--- header STOP from tools/include/markdown/FIL001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Media → Filebrowser**
+安装入口为 **[armbian-config](/config/) → Software → Media → Filebrowser**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://filebrowser.org/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://filebrowser.org/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd FIL001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/FIL001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / admin
+    - 用户名和密码均为 admin。
 
-=== "Directories"
+=== "目录"
 
-    - Install directory: `/armbian/filebrowser`
-    - Root directory: `/armbian/filebrowser/srv`
-    - Database directory: `/armbian/filebrowser/database`
-    - Configuration file: `/armbian/filebrowser/filebrowser.json`
-    - Branding directory: `/armbian/filebrowser/branding`
+    - 安装目录 `/armbian/filebrowser`
+    - 根目录 `/armbian/filebrowser/srv`
+    - 数据库目录 `/armbian/filebrowser/database`
+    - 配置文件 `/armbian/filebrowser/filebrowser.json`
+    - 品牌资源目录 `/armbian/filebrowser/branding`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f filebrowser
@@ -65,16 +65,16 @@ armbian-config --cmd FIL001
 <!--- footer STOP from tools/include/markdown/FIL001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_filebrowser install` |
-| Filebrowser container remove | `armbian-config --api module_filebrowser remove` |
-| Filebrowser container purge with data folder | `armbian-config --api module_filebrowser purge` |
-| Status | `armbian-config --api module_filebrowser status` |
-| Help | `armbian-config --api module_filebrowser help` |
+| 安装 | `armbian-config --api module_filebrowser install` |
+| 移除 Filebrowser 容器 | `armbian-config --api module_filebrowser remove` |
+| 彻底清除 Filebrowser 容器及数据目录 | `armbian-config --api module_filebrowser purge` |
+| 查看状态 | `armbian-config --api module_filebrowser status` |
+| 查看帮助 | `armbian-config --api module_filebrowser help` |
 
 ---
 
-_Part of Armbian's [Media servers, organizers and editors](/software/media/) software._
+_本应用归入 Armbian [媒体服务器、整理与编辑工具](/software/media/) 分类。_

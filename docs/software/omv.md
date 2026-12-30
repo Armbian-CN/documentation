@@ -1,7 +1,7 @@
 ---
 title: "OMV"
-seo_title: "Install OMV on Armbian"
-description: "Install and run OMV on Armbian — Deploy NAS using OpenMediaVault. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 OMV"
+description: "在 Armbian 上安装和运行 OMV。部署基于 Debian 的 OpenMediaVault 网络附加存储。适用于 ARM64 和 x86 单板计算机。"
 image: /images/OMV001.png
 category: "Media"
 comments: true
@@ -14,60 +14,60 @@ comments: true
 <!--- section image STOP from tools/include/images/OMV001.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">amd64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">i386</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://docs.openmediavault.org/en/stable/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:80`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">amd64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> <span style="background-color:#fff3bf; color:#7c4d00; padding:3px 6px; border-radius:4px; font-size:90%;">armhf</span> <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">i386</span> · :material-book-open-variant:{ title="文档" } [文档](https://docs.openmediavault.org/en/stable/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:80`
 
 
 <!--- header START from tools/include/markdown/OMV001-header.md --->
-OpenMediaVault (OMV) is a powerful, open-source network-attached storage (NAS) operating system built on the Debian Linux distribution. It is designed to provide a simple and intuitive web-based interface for managing storage devices and network services, making it ideal for home users, small offices, and even advanced users looking for a customizable and efficient NAS solution.
+OpenMediaVault（OMV）是基于 Debian Linux 的开源网络附加存储（NAS）系统。它提供易用的网页界面管理存储设备与网络服务，适合家庭、小型办公室，以及需要可定制、高效 NAS 的进阶用户。
 
-OMV supports a wide range of features, including various file systems (EXT4, XFS, BTRFS, etc.), software RAID configurations, scheduled backups, and user and group management. It offers support for common network protocols such as SMB/CIFS (Windows file sharing), NFS, FTP, and SSH, enabling seamless file access across different platforms.
+OMV 支持 EXT4、XFS、BTRFS 等文件系统，以及软件 RAID、定时备份、用户和组管理。它支持 SMB/CIFS（Windows 文件共享）、NFS、FTP 和 SSH 等常用协议，便于跨平台访问文件。
 
-Through its modular design, OpenMediaVault can be easily extended with plugins, allowing users to add functionality like Docker support, media servers, cloud synchronization tools, BitTorrent clients, and more. The system is designed for stability and ease of use, with regular updates and a strong community supporting development and troubleshooting.
+OpenMediaVault 采用模块化设计，可通过插件添加 Docker 支持、媒体服务器、云同步工具和 BitTorrent 客户端等功能。系统注重稳定性与易用性，定期更新，并由社区协助开发和排查问题。
 
-Whether used on a dedicated server, a Raspberry Pi, or virtualized hardware, OMV provides a flexible and reliable way to build your own custom NAS.  
+可在专用服务器、Raspberry Pi 或虚拟化环境上使用 OMV，搭建自定义 NAS。
 
-**Warning**: installation works only on Debian (bookworm) based Armbian image.
+**警告**。此安装方式仅适用于基于 Debian（bookworm）的 Armbian 镜像。
 <!--- header STOP from tools/include/markdown/OMV001-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Media → OMV**
+安装入口为 **[armbian-config](/config/) → Software → Media → OMV**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://docs.openmediavault.org/en/stable/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://docs.openmediavault.org/en/stable/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd OMV001
 ~~~
 
 
 <!--- footer START from tools/include/markdown/OMV001-footer.md --->
-=== "Access to the web interface"
+=== "访问网页界面"
 
-    - Username/Password: admin / openmediavault (change after first login)
+    - 用户名为 admin，密码为 openmediavault。首次登录后请修改密码。
 
-=== "Directories"
+=== "目录"
 
-    - Default config directory: `/etc/openmediavault/`
-    - Shared folders base path: `/srv/dev-disk-by-.../`
-    - Plugin data directories may vary by service (e.g., Docker, SMB, etc.)
+    - 默认配置目录 `/etc/openmediavault/`
+    - 共享文件夹基础路径 `/srv/dev-disk-by-.../`
+    - 插件的数据目录因服务而异，例如 Docker、SMB。
 
-=== "Usage"
+=== "使用方式"
 
-    - Use the web interface to configure storage, users, services, and plugins
-    - Create shared folders and enable SMB/NFS to access files over the network
-    - Monitor system status, performance, and logs from the dashboard
+    - 使用网页界面配置存储、用户、服务和插件。
+    - 创建共享文件夹，并启用 SMB 或 NFS 以通过网络访问文件。
+    - 在仪表板查看系统状态、性能和日志。
 
-=== "Plugins and Add-ons"
+=== "插件和扩展"
 
-    OpenMediaVault supports a wide range of community plugins:
+    OpenMediaVault 支持多种社区插件。
 
-    - Docker support via `openmediavault-compose` or `omv-extras`
-    - Media servers (e.g., Plex, Jellyfin)
-    - Backup tools (e.g., rsync, USB backup)
-    - Cloud sync (e.g., Rclone)
+    - 通过 `openmediavault-compose` 或 `omv-extras` 支持 Docker
+    - 媒体服务器，例如 Plex、Jellyfin
+    - 备份工具，例如 rsync、USB 备份
+    - 云同步，例如 Rclone
 
-    Install plugins through the web interface after enabling OMV-Extras.
+    启用 OMV-Extras 后，通过网页界面安装插件。
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     journalctl -u openmediavault-engined
@@ -77,15 +77,15 @@ armbian-config --cmd OMV001
 <!--- footer STOP from tools/include/markdown/OMV001-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_omv install` |
-| OpenMediaVault remove | `armbian-config --api module_omv remove` |
-| Status | `armbian-config --api module_omv status` |
-| Help | `armbian-config --api module_omv help` |
+| 安装 | `armbian-config --api module_omv install` |
+| 移除 OpenMediaVault | `armbian-config --api module_omv remove` |
+| 查看状态 | `armbian-config --api module_omv status` |
+| 查看帮助 | `armbian-config --api module_omv help` |
 
 ---
 
-_Part of Armbian's [Media servers, organizers and editors](/software/media/) software._
+_本应用归入 Armbian [媒体服务器、整理与编辑工具](/software/media/) 分类。_
