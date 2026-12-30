@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **86** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **95** 篇。
+共 **181** 篇，未开始 **77** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **104** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -156,8 +156,8 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`docker.md`](docs/software/docker.md) | Docker | Docker | 未开始 | — | — | `7078ced` | — |
-| [`portainer.md`](docs/software/portainer.md) | Portainer | Portainer | 未开始 | — | — | `7078ced` | — |
+| [`docker.md`](docs/software/docker.md) | Docker | Docker | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对安装入口、架构、清除操作和命令；未安装或清除容器数据。 |
+| [`portainer.md`](docs/software/portainer.md) | Portainer | Portainer | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 9000 端口和操作表；上游 remove 标签注明包含数据目录，未执行验证。 |
 
 ### 数据库
 
@@ -173,8 +173,8 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`code-server.md`](docs/software/code-server.md) | Code-server | Code-server | 未开始 | — | — | `7078ced` | — |
-| [`git-cli.md`](docs/software/git-cli.md) | Git CLI | Git CLI | 未开始 | — | — | `7078ced` | — |
+| [`code-server.md`](docs/software/code-server.md) | Code-server | Code-server | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对目录及变量；上游地址使用 HTTP，正文称默认 HTTPS，已保留并标明正文来源；未实际部署。 |
+| [`git-cli.md`](docs/software/git-cli.md) | Git CLI | Git CLI | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对安装入口与命令；未实际执行命令。 |
 
 ### DNS 广告拦截
 
@@ -228,14 +228,14 @@
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [`apt-cacher-ng.md`](docs/software/apt-cacher-ng.md) | apt-cacher-ng | apt-cacher-ng | 未开始 | — | — | `7078ced` | — |
-| [`cockpit.md`](docs/software/cockpit.md) | Cockpit | Cockpit | 未开始 | — | — | `7078ced` | — |
+| [`cockpit.md`](docs/software/cockpit.md) | Cockpit | Cockpit | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 9890 端口、系统凭据和虚拟机清除说明；未实际部署。 |
 | [`git-cdn.md`](docs/software/git-cdn.md) | git_cdn | git_cdn | 未开始 | — | — | `7078ced` | — |
 | [`homepage.md`](docs/software/homepage.md) | Homepage | Homepage | 未开始 | — | — | `7078ced` | — |
-| [`netbox.md`](docs/software/netbox.md) | NetBox | NetBox | 未开始 | — | — | `7078ced` | — |
+| [`netbox.md`](docs/software/netbox.md) | NetBox | NetBox | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 8222 端口、依赖软件、目录及命令；保留上游功能说明，未实际部署。 |
 | [`proxmox-ve.md`](docs/software/proxmox-ve.md) | Proxmox VE | Proxmox VE | 未开始 | — | — | `7078ced` | — |
 | [`registry-cache.md`](docs/software/registry-cache.md) | registry-cache | registry-cache | 未开始 | — | — | `7078ced` | — |
-| [`samba.md`](docs/software/samba.md) | Samba | Samba | 未开始 | — | — | `7078ced` | — |
-| [`webmin.md`](docs/software/webmin.md) | Webmin | Webmin | 未开始 | — | — | `7078ced` | — |
+| [`samba.md`](docs/software/samba.md) | Samba | Samba | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 Linux、Unix、Windows 共享说明及安装命令；未搭建文件共享。 |
+| [`webmin.md`](docs/software/webmin.md) | Webmin | Webmin | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对系统登录凭据及安装命令；未实际部署。 |
 
 ### 影音媒体
 
@@ -271,7 +271,7 @@
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [`avahi-daemon.md`](docs/software/avahi-daemon.md) | avahi-daemon | avahi-daemon | 未开始 | — | — | `7078ced` | — |
-| [`iperf3.md`](docs/software/iperf3.md) | iperf3 | iperf3 | 未开始 | — | — | `7078ced` | — |
+| [`iperf3.md`](docs/software/iperf3.md) | iperf3 | iperf3 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 上游示例地址、文档链接和命令表指向 NetBox，译页已标注。保留 IPR001 安装命令，未实际安装。 |
 | [`iptraf-ng.md`](docs/software/iptraf-ng.md) | iptraf-ng | iptraf-ng | 未开始 | — | — | `7078ced` | — |
 | [`nload.md`](docs/software/nload.md) | nload | nload | 未开始 | — | — | `7078ced` | — |
 

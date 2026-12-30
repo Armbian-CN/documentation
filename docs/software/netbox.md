@@ -1,7 +1,7 @@
 ---
 title: "NetBox"
-seo_title: "Install NetBox on Armbian"
-description: "Install and run NetBox on Armbian — NetBox infrastructure resource modeling install. Runs on ARM64 and x86 single-board computers."
+seo_title: "在 Armbian 上安装 NetBox"
+description: "在 Armbian 上安装和运行 NetBox。记录网络和数据中心的基础设施资源。适用于 ARM64 和 x86 单板计算机。"
 image: /images/NBOX01.png
 category: "Management"
 comments: true
@@ -14,61 +14,61 @@ comments: true
 <!--- section image STOP from tools/include/images/NBOX01.png --->
 
 
-:material-cpu-64-bit:{ title="Architecture" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="Documentation" } [Documentation](https://netbox.readthedocs.io/en/stable/) · :material-lan-connect:{ title="Access port" } `http://<your.IP>:8222`
+:material-cpu-64-bit:{ title="架构" } <span style="background-color:#e0e0e0; color:#333333; padding:3px 6px; border-radius:4px; font-size:90%;">x86-64</span> <span style="background-color:#d3f9d8; color:#1b5e20; padding:3px 6px; border-radius:4px; font-size:90%;">arm64</span> · <span style="background-color:#ffffff; color:#039BE5; padding:3px 6px; border-radius:4px; font-size:90%;">🐳 Docker</span> · :material-book-open-variant:{ title="文档" } [文档](https://netbox.readthedocs.io/en/stable/) · :material-lan-connect:{ title="访问端口" } `http://<your.IP>:8222`
 
 
 <!--- header START from tools/include/markdown/NBOX01-header.md --->
-**NetBox** is an open-source infrastructure resource modeling (IRM) tool used for managing and documenting networks and data center assets.
+**NetBox** 是一款开源的基础设施资源建模（IRM）工具，用于管理和记录网络与数据中心资产。
 
-Requirements (installed automatically)
+依赖项（自动安装）
 
 - [Redis](/software/redis/)
-- [Postgres SQL](/software/postgresql/)
+- [PostgreSQL](/software/postgresql/)
 
-Key Features
+主要功能
 
-- **IP Address Management (IPAM)**: Track IP networks, addresses, and VRFs.
-- **Data Center Infrastructure Management (DCIM)**: Model racks, devices, connections, and more.
-- **Secrets Management**: Securely store credentials and other sensitive data.
-- **Extensible API & Webhooks**: Integrate with external systems.
-- **Custom Fields & Scripts**: Tailor NetBox to fit your organization’s needs.
+- **IP 地址管理（IPAM）**。跟踪 IP 网络、地址和 VRF。
+- **数据中心基础设施管理（DCIM）**。为机架、设备和连接等资源建模。
+- **机密信息管理**。安全存储凭据和其他敏感数据。
+- **可扩展的 API 与 Webhook**。与外部系统集成。
+- **自定义字段和脚本**。按组织需要调整 NetBox。
 
-Originally developed by DigitalOcean, NetBox is widely adopted by network engineers and sysadmins to maintain source-of-truth data for automation.
+NetBox 最初由 DigitalOcean 开发，网络工程师和系统管理员广泛用它维护自动化所需的权威数据。
 
-[Official Website](https://netbox.dev/)
+[官方网站](https://netbox.dev/)
 
 <!--- header STOP from tools/include/markdown/NBOX01-header.md --->
 
 
-Install from **[armbian-config](/config/) → Software → Management → NetBox**
+安装入口为 **[armbian-config](/config/) → Software → Management → NetBox**
 
-The app has no separate image. [Install an Armbian OS image first](/software/#how-to-install-an-app), then the app. For help with the app, [read its documentation](https://netbox.readthedocs.io/en/stable/).
+请先[安装 Armbian 系统镜像](/software/#how-to-install-an-app)，再安装本应用。应用用法见[相关文档](https://netbox.readthedocs.io/en/stable/)。
 
-~~~ custombash title="CLI install"
+~~~ custombash title="通过命令行安装"
 armbian-config --cmd NBOX01
 ~~~
 
 
 <!--- footer START from tools/include/markdown/NBOX01-footer.md --->
-=== "Default credentials"
+=== "默认凭据"
 
-    - Username: `admin`
-    - Password: *(set during setup)*
-    - API token: *Generate in the UI or via Django shell*
+    - 用户名 `admin`
+    - 密码在安装配置过程中设置。
+    - API 令牌可在网页界面或 Django shell 中生成。
 
-=== "Directories"
+=== "目录"
 
-    - Configuration: `/armbian/netbox/config/`
-    - Scripts: `/armbian/netbox/scripts/`
-    - Reports: `/armbian/netbox/reports/`
+    - 配置 `/armbian/netbox/config/`
+    - 脚本 `/armbian/netbox/scripts/`
+    - 报告 `/armbian/netbox/reports/`
 
-=== "View logs"
+=== "查看日志"
 
     ```sh
     docker logs -f netbox
     ```
 
-=== "Manage the service"
+=== "管理服务"
 
     ```sh
     docker exec -it netbox bash
@@ -77,16 +77,16 @@ armbian-config --cmd NBOX01
 <!--- footer STOP from tools/include/markdown/NBOX01-footer.md --->
 
 
-**All `armbian-config` commands**
+**`armbian-config` 命令列表**
 
-| Action | Command |
+| 操作 | 命令 |
 | --- | --- |
-| Install | `armbian-config --api module_netbox install` |
-| NetBox remove | `armbian-config --api module_netbox remove` |
-| NetBox purge with data folder | `armbian-config --api module_netbox purge` |
-| Status | `armbian-config --api module_netbox status` |
-| Help | `armbian-config --api module_netbox help` |
+| 安装 | `armbian-config --api module_netbox install` |
+| 移除 NetBox | `armbian-config --api module_netbox remove` |
+| 彻底清除 NetBox 及数据目录 | `armbian-config --api module_netbox purge` |
+| 查看状态 | `armbian-config --api module_netbox status` |
+| 查看帮助 | `armbian-config --api module_netbox help` |
 
 ---
 
-_Part of Armbian's [Remote File & Management tools](/software/management/) software._
+_本应用归入 Armbian [远程文件与系统管理工具](/software/management/) 分类。_
