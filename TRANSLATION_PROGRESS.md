@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **12** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **169** 篇。
+共 **181** 篇，未开始 **9** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **172** 篇。
 
 > 本批五轮目标为新增 58 篇，完成后累计 135/181 篇。
 >
@@ -422,9 +422,9 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`Development-Code_Review_Procedures_and_Guidelines.md`](docs/Development-Code_Review_Procedures_and_Guidelines.md) | Development-Code_Review_Procedures_and_Guidelines | 开发代码审查流程与指南 | 未开始 | — | — | `7078ced` | — |
-| [`Quick_facts.md`](docs/Quick_facts.md) | Quick Facts | 快速了解 | 未开始 | — | — | `7078ced` | — |
-| [`README.md`](docs/README.md) | README | 文档说明 | 未开始 | — | — | `7078ced` | — |
+| [`Development-Code_Review_Procedures_and_Guidelines.md`](docs/Development-Code_Review_Procedures_and_Guidelines.md) | Development-Code_Review_Procedures_and_Guidelines | 开发代码审查流程与指南 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 逐段核对贡献权限、审查与合并要求；保留原 HTML 结构、锚点和链接；严格构建及预览通过。 |
+| [`Quick_facts.md`](docs/Quick_facts.md) | Quick Facts | 快速了解 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对项目定位、硬件范围和主要特点；沿用历史基线的数据与定位，预览通过。 |
+| [`README.md`](docs/README.md) | README | 文档说明 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已翻译目录占位说明；该源码文件按 mkdocs.yml 排除，未生成网页。 |
 
 ### `releases`
 

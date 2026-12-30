@@ -1,58 +1,58 @@
 ---
-seo_title: "Armbian Linux: quick facts, mission & benefits"
-description: "Quick facts about Armbian Linux: optimized Debian and Ubuntu images for 100+ ARM single-board computers, the project's mission, challenges and key benefits."
+seo_title: "快速了解 Armbian Linux：宗旨与特点"
+description: "了解 Armbian Linux 的宗旨、挑战和主要特点，以及为 100 多种 ARM 单板计算机优化的 Debian 和 Ubuntu 镜像。"
 ---
 
-# Quick Facts
+# 快速了解 { #quick-facts }
 
-## What is Armbian Linux?
+## 什么是 Armbian Linux { #what-is-armbian-linux }
 
-Armbian Linux provides optimized Debian and Ubuntu Linux images for ARM-based SBCs. There is an incredible ecosystem of small computing platforms that are powerful alternatives to the Raspberry Pi. Armbian's mission is to provide a uniform system offering that is trustworthy to run on any of the dozens of OS-neglected ARM single board computers.
+Armbian Linux 为基于 ARM 的单板计算机（SBC）提供经过优化的 Debian 和 Ubuntu Linux 镜像。许多性能出色的小型计算平台可以作为 Raspberry Pi 的替代选择。Armbian 的使命是提供统一、可信的系统，让数十款缺少操作系统支持的 ARM 单板计算机都能可靠运行。
 
-## Challenges
+## 面临的挑战 { #challenges }
 
-### Armbian is the opposite of Raspbian
+### 与 Raspbian 的开发规模不同 { #armbian-is-the-opposite-of-raspbian }
 
-Raspbian has dozens of contributors to focus on a single SBC platform. Armbian has a dozen contributors to focus on 100+ SBCs spread over 30 platforms.
+Raspbian 有数十名贡献者专注于一种单板计算机平台。Armbian 有十余名贡献者，要覆盖分布在 30 个平台上的 100 多种单板计算机。
 
-### Balancing Development and Support
+### 平衡开发与支持 { #balancing-development-and-support }
 
-Given the point above, resources are thin. Armbian developers have to focus on the core mission of maintaining the [Armbian Build Platform](https://github.com/armbian/build). We heavily rely on other members of the community to support each other.  Although Armbian does provide a lot of [user friendly features](https://github.com/armbian/config), the reality is that Armbian is for more advanced users. If you are really struggling with your SBC, you may want to consider first getting more comfortable with Raspbian Linux on the Raspberry Pi.  
+项目资源有限，Armbian 开发者必须专注于维护 [Armbian 构建平台](https://github.com/armbian/build)这项核心任务。许多支持依赖社区成员相互帮助。Armbian 提供多种[易用功能](https://github.com/armbian/config)，主要面向有一定经验的用户。如果使用单板计算机时遇到较大困难，可以先在 Raspberry Pi 上熟悉 Raspbian Linux。
 
-### More SBCs continuously coming to market
+### 新的单板计算机不断上市 { #more-sbcs-continuously-coming-to-market }
 
-SBC and TV Box manufacturers love to design and ship new products. Unfortunately they do not like to spend time on software and instead rely on community projects such as Armbian to fill in the gaps.
+单板计算机和电视盒子厂商不断设计并推出新产品。许多厂商对软件投入较少，依赖 Armbian 等社区项目弥补这一缺口。
 
-## Benefits
+## 主要特点 { #benefits }
 
-### Simple
+### 简单 { #simple }
 
-BASH or ZSH shell, standard Debian/Ubuntu utilities. Common and specific features can be with minimalistic menu-driven utility. Login is possible via serial, HDMI/VGA or SSH. 
+提供 Bash 或 Zsh，以及标准 Debian 或 Ubuntu 工具。常用和专用功能可以通过简洁的菜单工具使用。支持通过串口、HDMI 或 VGA，以及 SSH 登录。
 
-### Light
+### 轻量 { #light }
 
-No bloatware or spyware. Special utilities are completely optional. Suitable for newcomers and professionals. 
+无臃肿软件或间谍软件，各类专用工具均可选装。适合新手和专业用户。
 
-### Optimized
+### 体积优化 { #optimized }
 
-A distributed image is compacted to real data size and starts at around of 1G. Size is optimized for SD card usage. Bigger is better. Installing applications later severely reduces the life of your SD card. They were not designed for this type of usage.
+发布镜像会按实际数据量压缩，基础体积约为 1 GB，适合写入 SD 卡。容量充足的卡更合适。SD 卡的设计用途有限，后续安装和运行应用可能显著缩短卡的使用寿命。
 
-### Fast
+### 运行快速 { #fast }
 
-Boards are optimized on kernel and userspace level. DVFS optimization, memory log caching, browser profile memory caching, swap usage tuning, garbage commit delay. Our system runs almost read-only and is one of the the fastest Linux for many development boards in just about every case.
+Armbian 在内核和用户空间针对开发板进行了优化，包括调整 DVFS、在内存中缓存日志和浏览器配置、调优交换空间使用，以及延迟提交清理变更。系统运行时写入很少，在许多开发板的大多数使用场景中提供出色的 Linux 性能。
 
-### Secure
+### 安全 { #secure }
 
-Security level is on a stock Debian/Ubuntu level and can be hardened with the configuration utility. It provides a good starting point for industrial or home usage. The system is regularly inspected by professionals within the community. Each official stable build is thoroughly tested. Images are a direct base for all 3rd party builders.
+默认安全水平与原版 Debian 或 Ubuntu 相当，并可通过配置工具进一步加固，适合作为工业或家用环境的起点。社区专业人员会定期检查系统，每个官方稳定构建都会经过充分测试。这些镜像也可直接作为第三方构建的基础。
 
-### Supported
+### 维护与支持 { #supported }
 
-Providing long term updates, security fixes, documentation, user support.
+提供长期更新、安全修复、文档与用户支持。
 
-### Smart
+### 专业积累 { #smart }
 
-Deep understanding how boards work, how operating system work and how hardware should be designed to run better. Involved in board design. Experience in Linux since early 90'. Specialized in ARM development boards since 2013. 
+团队了解开发板与操作系统的工作原理，也了解如何改进硬件设计以提高运行效果，并参与开发板设计。团队自 20 世纪 90 年代初接触 Linux，自 2013 年起专注 ARM 开发板。
 
-### Open
+### 开放 { #open }
 
-Open source build script and kernel development, maintenance and distribution for more than [30 different ARM and ARM64 Linux kernels](https://www.armbian.com/kernel/). Powerful build and software development tools. Can run in fully parallel mode. Can run under Docker.
+提供开源构建脚本，并参与开发、维护和分发 [30 多种 ARM 和 ARM64 Linux 内核](https://www.armbian.com/kernel/)。构建与软件开发工具支持完全并行运行，也可在 Docker 中运行。
