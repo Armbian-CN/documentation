@@ -28,26 +28,25 @@ HUB_END = "# END software-hubs"
 HUB_IND = " " * 2   # not_in_nav is a block scalar indented 2 spaces
 
 # Curated labels, mapped to the category id used by the hub file name and the
-# app pages' `category:` field. The nav lists categories in alphabetical order
-# of the label, so list order here does not matter.
+# app pages' `category:` field. Keep the curated order after localizing labels.
 CATEGORIES = [
     ("Armbian", "Armbian"),
-    ("Backup", "Backup"),
-    ("Containers", "Containers"),
-    ("Database", "Database"),
-    ("Development tools", "DevTools"),
-    ("DNS blockers", "DNS"),
-    ("Downloaders", "Downloaders"),
-    ("Finance", "Finance"),
-    ("Gaming", "Gaming"),
-    ("Home automation", "HomeAutomation"),
-    ("Management", "Management"),
-    ("Media", "Media"),
-    ("Monitoring", "Monitoring"),
-    ("Netconfig", "Netconfig"),
-    ("Printing", "Printing"),
+    ("备份", "Backup"),
+    ("容器", "Containers"),
+    ("数据库", "Database"),
+    ("开发工具", "DevTools"),
+    ("DNS 广告拦截", "DNS"),
+    ("下载工具", "Downloaders"),
+    ("财务", "Finance"),
+    ("游戏", "Gaming"),
+    ("智能家居", "HomeAutomation"),
+    ("管理工具", "Management"),
+    ("影音媒体", "Media"),
+    ("监控", "Monitoring"),
+    ("网络工具", "Netconfig"),
+    ("打印", "Printing"),
     ("VPN", "VPN"),
-    ("Web hosting", "WebHosting"),
+    ("网站托管", "WebHosting"),
 ]
 
 
@@ -97,7 +96,7 @@ def build_block(by_cat):
               f"curated label — using {labels[cat]!r}; add one in tools/build-software-nav.py",
               file=sys.stderr)
     lines = []
-    for cat_id, label in sorted(labels.items(), key=lambda kv: kv[1].lower()):
+    for cat_id, label in labels.items():
         apps = by_cat.get(cat_id, [])
         if not apps:
             # Defunct/phantom category (no app pages generated) — skip it, so a

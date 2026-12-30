@@ -1,0 +1,455 @@
+# Armbian 中文翻译进度
+
+翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
+
+共 **181** 篇，未开始 **181** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **0** 篇。
+
+开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
+
+同步上游时，按各页对应的上游版本查看差异，并在备注里记录待补译的内容。页面移动时，更新链接并保留该页的进度记录。
+
+翻译术语、文风、同步和验收约定见[翻译指南](TRANSLATION_GUIDE.md)。
+
+页面按 MkDocs 网站导航的栏目和顺序排列。没有单独导航入口的页面集中列在末尾。
+
+**栏目目录**
+
+- [系统](#系统)
+  - [入门指南](#入门指南)
+  - [高级用法](#高级用法)
+- [版本发布](#版本发布)
+- [系统配置](#系统配置)
+  - [系统](#系统-1)
+- [软件应用](#软件应用)
+  - [Armbian](#armbian)
+  - [备份](#备份)
+  - [容器](#容器)
+  - [数据库](#数据库)
+  - [开发工具](#开发工具)
+  - [DNS 广告拦截](#dns-广告拦截)
+  - [下载工具](#下载工具)
+  - [财务](#财务)
+  - [游戏](#游戏)
+  - [智能家居](#智能家居)
+  - [管理工具](#管理工具)
+  - [影音媒体](#影音媒体)
+  - [监控](#监控)
+  - [网络工具](#网络工具)
+  - [打印](#打印)
+  - [VPN](#vpn)
+  - [网站托管](#网站托管)
+- [构建框架](#构建框架)
+  - [构建命令](#构建命令)
+  - [构建选项](#构建选项)
+  - [扩展](#扩展)
+- [项目状态](#项目状态)
+- [社区](#社区)
+- [参与贡献](#参与贡献)
+  - [贡献方式](#贡献方式)
+  - [开发板维护者](#开发板维护者)
+  - [成员访问](#成员访问)
+- [未单独列在网站导航中的页面](#未单独列在网站导航中的页面)
+  - [.](#)
+  - [releases](#releases)
+  - [software](#software)
+
+---
+
+## 系统
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/index.md) | Armbian OS | 简介 | 未开始 | — | — | `7078ced` | — |
+
+### 入门指南
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/getting-started/index.md) | Armbian Getting Started Guide | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`armbian-vs-debian-and-ubuntu.md`](docs/getting-started/armbian-vs-debian-and-ubuntu.md) | Armbian vs Debian & Ubuntu | Armbian 与 Debian、Ubuntu | 未开始 | — | — | `7078ced` | — |
+| [`choosing-an-image.md`](docs/getting-started/choosing-an-image.md) | Choosing an image | 选择镜像 | 未开始 | — | — | `7078ced` | — |
+| [`sd-cards.md`](docs/getting-started/sd-cards.md) | Choosing an SD card | 选择 SD 卡 | 未开始 | — | — | `7078ced` | — |
+| [`writing-the-image.md`](docs/getting-started/writing-the-image.md) | Writing the image to your media | 写入镜像 | 未开始 | — | — | `7078ced` | — |
+| [`first-boot-and-login.md`](docs/getting-started/first-boot-and-login.md) | First boot and login | 首次启动与登录 | 未开始 | — | — | `7078ced` | — |
+| [`first-steps.md`](docs/getting-started/first-steps.md) | First steps | 登录后的配置 | 未开始 | — | — | `7078ced` | — |
+| [`install-to-internal-storage.md`](docs/getting-started/install-to-internal-storage.md) | Installing to internal storage | 安装到内部存储 | 未开始 | — | — | `7078ced` | — |
+| [`updating.md`](docs/getting-started/updating.md) | Keeping the system up to date | 更新系统 | 未开始 | — | — | `7078ced` | — |
+| [`troubleshooting.md`](docs/getting-started/troubleshooting.md) | If something goes wrong | 遇到问题怎么办 | 未开始 | — | — | `7078ced` | — |
+
+### 高级用法
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`advanced-configuration.md`](docs/user-guide/advanced-configuration.md) | Advanced features and tasks | 高级配置 | 未开始 | — | — | `7078ced` | — |
+| [`networking.md`](docs/user-guide/networking.md) | CLI and desktop images | 网络配置 | 未开始 | — | — | `7078ced` | — |
+| [`autoconfig.md`](docs/user-guide/autoconfig.md) | Automatic first boot configuration | 首次启动配置 | 未开始 | — | — | `7078ced` | — |
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`troubleshooting.md`](docs/user-guide/troubleshooting.md) | Hardware troubleshooting guide | 故障排除与恢复 | 未开始 | — | — | `7078ced` | — |
+| [`faq.md`](docs/user-guide/faq.md) | Frequently asked questions | 常见问题 | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 版本发布
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/releases/index.md) | Armbian releases | 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`release-model.md`](docs/releases/release-model.md) | Release model | 发布模式 | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 系统配置
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/config/index.md) | Armbian Config | 概览 | 未开始 | — | — | `7078ced` | — |
+
+### 系统
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`kernel.md`](docs/config/kernel.md) | Hardware | 内核 | 未开始 | — | — | `7078ced` | — |
+| [`desktops.md`](docs/config/desktops.md) | Desktop | 桌面环境 | 未开始 | — | — | `7078ced` | — |
+| [`storage.md`](docs/config/storage.md) | Storage | 存储 | 未开始 | — | — | `7078ced` | — |
+| [`access.md`](docs/config/access.md) | SSH daemon | 访问 | 未开始 | — | — | `7078ced` | — |
+| [`user.md`](docs/config/user.md) | Shell and MOTD | 用户 | 未开始 | — | — | `7078ced` | — |
+| [`updates.md`](docs/config/updates.md) | OS Updates | 更新 | 未开始 | — | — | `7078ced` | — |
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`network.md`](docs/config/network.md) | Fixed and wireless network settings | 网络 | 未开始 | — | — | `7078ced` | — |
+| [`localisation.md`](docs/config/localisation.md) | Localisation | 区域与语言 | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 软件应用
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/software/index.md) | Armbian Software | 概览 | 未开始 | — | — | `7078ced` | — |
+
+### Armbian
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`cdn-router.md`](docs/software/cdn-router.md) | CDN router | CDN router | 未开始 | — | — | `7078ced` | — |
+| [`gh-runners.md`](docs/software/gh-runners.md) | GH runners | GH runners | 未开始 | — | — | `7078ced` | — |
+| [`rsyncd-server.md`](docs/software/rsyncd-server.md) | Rsyncd server | Rsyncd server | 未开始 | — | — | `7078ced` | — |
+
+### 备份
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`duplicati.md`](docs/software/duplicati.md) | Duplicati | Duplicati | 未开始 | — | — | `7078ced` | — |
+
+### 容器
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`docker.md`](docs/software/docker.md) | Docker | Docker | 未开始 | — | — | `7078ced` | — |
+| [`portainer.md`](docs/software/portainer.md) | Portainer | Portainer | 未开始 | — | — | `7078ced` | — |
+
+### 数据库
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`mariadb.md`](docs/software/mariadb.md) | Mariadb | Mariadb | 未开始 | — | — | `7078ced` | — |
+| [`mysql.md`](docs/software/mysql.md) | MySQL | MySQL | 未开始 | — | — | `7078ced` | — |
+| [`phpmyadmin.md`](docs/software/phpmyadmin.md) | phpMyAdmin | phpMyAdmin | 未开始 | — | — | `7078ced` | — |
+| [`postgresql.md`](docs/software/postgresql.md) | PostgreSQL | PostgreSQL | 未开始 | — | — | `7078ced` | — |
+| [`redis.md`](docs/software/redis.md) | Redis | Redis | 未开始 | — | — | `7078ced` | — |
+
+### 开发工具
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`code-server.md`](docs/software/code-server.md) | Code-server | Code-server | 未开始 | — | — | `7078ced` | — |
+| [`git-cli.md`](docs/software/git-cli.md) | Git CLI | Git CLI | 未开始 | — | — | `7078ced` | — |
+
+### DNS 广告拦截
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`adguardhome.md`](docs/software/adguardhome.md) | AdGuardHome | AdGuardHome | 未开始 | — | — | `7078ced` | — |
+| [`pi-hole.md`](docs/software/pi-hole.md) | Pi-hole | Pi-hole | 未开始 | — | — | `7078ced` | — |
+| [`unbound.md`](docs/software/unbound.md) | Unbound | Unbound | 未开始 | — | — | `7078ced` | — |
+
+### 下载工具
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`bazarr.md`](docs/software/bazarr.md) | Bazarr | Bazarr | 未开始 | — | — | `7078ced` | — |
+| [`deluge.md`](docs/software/deluge.md) | Deluge | Deluge | 未开始 | — | — | `7078ced` | — |
+| [`jellyseerr.md`](docs/software/jellyseerr.md) | Jellyseerr | Jellyseerr | 未开始 | — | — | `7078ced` | — |
+| [`lidarr.md`](docs/software/lidarr.md) | Lidarr | Lidarr | 未开始 | — | — | `7078ced` | — |
+| [`medusa.md`](docs/software/medusa.md) | Medusa | Medusa | 未开始 | — | — | `7078ced` | — |
+| [`prowlarr.md`](docs/software/prowlarr.md) | Prowlarr | Prowlarr | 未开始 | — | — | `7078ced` | — |
+| [`qbittorrent.md`](docs/software/qbittorrent.md) | qBittorrent | qBittorrent | 未开始 | — | — | `7078ced` | — |
+| [`radarr.md`](docs/software/radarr.md) | Radarr | Radarr | 未开始 | — | — | `7078ced` | — |
+| [`sabnzbd.md`](docs/software/sabnzbd.md) | SABnzbd | SABnzbd | 未开始 | — | — | `7078ced` | — |
+| [`sonarr.md`](docs/software/sonarr.md) | Sonarr | Sonarr | 未开始 | — | — | `7078ced` | — |
+| [`transmission.md`](docs/software/transmission.md) | Transmission | Transmission | 未开始 | — | — | `7078ced` | — |
+
+### 财务
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`actual-budget.md`](docs/software/actual-budget.md) | Actual Budget | Actual Budget | 未开始 | — | — | `7078ced` | — |
+| [`wallos.md`](docs/software/wallos.md) | Wallos | Wallos | 未开始 | — | — | `7078ced` | — |
+
+### 游戏
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`heroic-launcher.md`](docs/software/heroic-launcher.md) | Heroic Launcher | Heroic Launcher | 未开始 | — | — | `7078ced` | — |
+| [`steam.md`](docs/software/steam.md) | Steam | Steam | 未开始 | — | — | `7078ced` | — |
+
+### 智能家居
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`domoticz.md`](docs/software/domoticz.md) | Domoticz | Domoticz | 未开始 | — | — | `7078ced` | — |
+| [`evcc.md`](docs/software/evcc.md) | EVCC | EVCC | 未开始 | — | — | `7078ced` | — |
+| [`home-assistant.md`](docs/software/home-assistant.md) | Home Assistant | Home Assistant | 未开始 | — | — | `7078ced` | — |
+| [`openhab.md`](docs/software/openhab.md) | openHAB | openHAB | 未开始 | — | — | `7078ced` | — |
+
+### 管理工具
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`apt-cacher-ng.md`](docs/software/apt-cacher-ng.md) | apt-cacher-ng | apt-cacher-ng | 未开始 | — | — | `7078ced` | — |
+| [`cockpit.md`](docs/software/cockpit.md) | Cockpit | Cockpit | 未开始 | — | — | `7078ced` | — |
+| [`git-cdn.md`](docs/software/git-cdn.md) | git_cdn | git_cdn | 未开始 | — | — | `7078ced` | — |
+| [`homepage.md`](docs/software/homepage.md) | Homepage | Homepage | 未开始 | — | — | `7078ced` | — |
+| [`netbox.md`](docs/software/netbox.md) | NetBox | NetBox | 未开始 | — | — | `7078ced` | — |
+| [`proxmox-ve.md`](docs/software/proxmox-ve.md) | Proxmox VE | Proxmox VE | 未开始 | — | — | `7078ced` | — |
+| [`registry-cache.md`](docs/software/registry-cache.md) | registry-cache | registry-cache | 未开始 | — | — | `7078ced` | — |
+| [`samba.md`](docs/software/samba.md) | Samba | Samba | 未开始 | — | — | `7078ced` | — |
+| [`webmin.md`](docs/software/webmin.md) | Webmin | Webmin | 未开始 | — | — | `7078ced` | — |
+
+### 影音媒体
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`emby.md`](docs/software/emby.md) | Emby | Emby | 未开始 | — | — | `7078ced` | — |
+| [`filebrowser.md`](docs/software/filebrowser.md) | Filebrowser | Filebrowser | 未开始 | — | — | `7078ced` | — |
+| [`hastebin.md`](docs/software/hastebin.md) | Hastebin | Hastebin | 未开始 | — | — | `7078ced` | — |
+| [`immich.md`](docs/software/immich.md) | Immich | Immich | 未开始 | — | — | `7078ced` | — |
+| [`jellyfin.md`](docs/software/jellyfin.md) | Jellyfin | Jellyfin | 未开始 | — | — | `7078ced` | — |
+| [`navidrome.md`](docs/software/navidrome.md) | Navidrome | Navidrome | 未开始 | — | — | `7078ced` | — |
+| [`nextcloud.md`](docs/software/nextcloud.md) | Nextcloud | Nextcloud | 未开始 | — | — | `7078ced` | — |
+| [`obs-studio.md`](docs/software/obs-studio.md) | OBS Studio | OBS Studio | 未开始 | — | — | `7078ced` | — |
+| [`omv.md`](docs/software/omv.md) | OMV | OMV | 未开始 | — | — | `7078ced` | — |
+| [`owncloud.md`](docs/software/owncloud.md) | Owncloud | Owncloud | 未开始 | — | — | `7078ced` | — |
+| [`stirling.md`](docs/software/stirling.md) | Stirling | Stirling | 未开始 | — | — | `7078ced` | — |
+| [`syncthing.md`](docs/software/syncthing.md) | Syncthing | Syncthing | 未开始 | — | — | `7078ced` | — |
+
+### 监控
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`dozzle.md`](docs/software/dozzle.md) | Dozzle | Dozzle | 未开始 | — | — | `7078ced` | — |
+| [`grafana.md`](docs/software/grafana.md) | Grafana | Grafana | 未开始 | — | — | `7078ced` | — |
+| [`netalertx.md`](docs/software/netalertx.md) | NetAlertX | NetAlertX | 未开始 | — | — | `7078ced` | — |
+| [`netdata.md`](docs/software/netdata.md) | Netdata | Netdata | 未开始 | — | — | `7078ced` | — |
+| [`prometheus.md`](docs/software/prometheus.md) | Prometheus | Prometheus | 未开始 | — | — | `7078ced` | — |
+| [`solidping.md`](docs/software/solidping.md) | SolidPing | SolidPing | 未开始 | — | — | `7078ced` | — |
+| [`uptime-kuma.md`](docs/software/uptime-kuma.md) | Uptime Kuma | Uptime Kuma | 未开始 | — | — | `7078ced` | — |
+
+### 网络工具
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`avahi-daemon.md`](docs/software/avahi-daemon.md) | avahi-daemon | avahi-daemon | 未开始 | — | — | `7078ced` | — |
+| [`iperf3.md`](docs/software/iperf3.md) | iperf3 | iperf3 | 未开始 | — | — | `7078ced` | — |
+| [`iptraf-ng.md`](docs/software/iptraf-ng.md) | iptraf-ng | iptraf-ng | 未开始 | — | — | `7078ced` | — |
+| [`nload.md`](docs/software/nload.md) | nload | nload | 未开始 | — | — | `7078ced` | — |
+
+### 打印
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`octoprint.md`](docs/software/octoprint.md) | OctoPrint | OctoPrint | 未开始 | — | — | `7078ced` | — |
+
+### VPN
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`wireguard.md`](docs/software/wireguard.md) | WireGuard | WireGuard | 未开始 | — | — | `7078ced` | — |
+| [`zerotier.md`](docs/software/zerotier.md) | ZeroTier | ZeroTier | 未开始 | — | — | `7078ced` | — |
+
+### 网站托管
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`ghost.md`](docs/software/ghost.md) | Ghost | Ghost | 未开始 | — | — | `7078ced` | — |
+| [`hedgedoc.md`](docs/software/hedgedoc.md) | HedgeDoc | HedgeDoc | 未开始 | — | — | `7078ced` | — |
+| [`shlink.md`](docs/software/shlink.md) | Shlink | Shlink | 未开始 | — | — | `7078ced` | — |
+| [`swag.md`](docs/software/swag.md) | SWAG | SWAG | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 构建框架
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/build-framework/index.md) | Build framework overview | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`how-a-build-runs.md`](docs/build-framework/how-a-build-runs.md) | How a build runs | 构建流程 | 未开始 | — | — | `7078ced` | — |
+| [`getting-started.md`](docs/build-framework/getting-started.md) | Getting started | 入门指南 | 未开始 | — | — | `7078ced` | — |
+
+### 构建命令
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/build-framework/commands/index.md) | Build commands | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`basic.md`](docs/build-framework/commands/basic.md) | Basic commands | 基础 | 未开始 | — | — | `7078ced` | — |
+| [`advanced.md`](docs/build-framework/commands/advanced.md) | Advanced commands | 高级 | 未开始 | — | — | `7078ced` | — |
+
+### 构建选项
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/build-framework/switches/index.md) | Build switches | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`target.md`](docs/build-framework/switches/target.md) | Target | 构建目标 | 未开始 | — | — | `7078ced` | — |
+| [`image-type.md`](docs/build-framework/switches/image-type.md) | Image | 镜像类型 | 未开始 | — | — | `7078ced` | — |
+| [`image-contents.md`](docs/build-framework/switches/image-contents.md) | Contents | 镜像内容 | 未开始 | — | — | `7078ced` | — |
+| [`branding.md`](docs/build-framework/switches/branding.md) | Branding | 品牌定制 | 未开始 | — | — | `7078ced` | — |
+| [`kernel-uboot.md`](docs/build-framework/switches/kernel-uboot.md) | Kernel | 内核 | 未开始 | — | — | `7078ced` | — |
+| [`filesystem.md`](docs/build-framework/switches/filesystem.md) | Filesystem | 文件系统 | 未开始 | — | — | `7078ced` | — |
+| [`host-docker.md`](docs/build-framework/switches/host-docker.md) | Host | 构建主机 | 未开始 | — | — | `7078ced` | — |
+| [`proxies-mirrors.md`](docs/build-framework/switches/proxies-mirrors.md) | Mirrors | 镜像站 | 未开始 | — | — | `7078ced` | — |
+| [`apt-cache.md`](docs/build-framework/switches/apt-cache.md) | Apt | Apt | 未开始 | — | — | `7078ced` | — |
+| [`performance.md`](docs/build-framework/switches/performance.md) | Performance | 性能 | 未开始 | — | — | `7078ced` | — |
+| [`patching.md`](docs/build-framework/switches/patching.md) | Patching | 补丁 | 未开始 | — | — | `7078ced` | — |
+| [`diagnostics.md`](docs/build-framework/switches/diagnostics.md) | Diagnostics | 诊断 | 未开始 | — | — | `7078ced` | — |
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`user-configurations.md`](docs/build-framework/user-configurations.md) | User configurations | 用户配置 | 未开始 | — | — | `7078ced` | — |
+
+### 扩展
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/build-framework/extensions/index.md) | Extensions | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`hooks.md`](docs/build-framework/extensions/hooks.md) | Extension Hooks | 钩子 | 未开始 | — | — | `7078ced` | — |
+| [`list.md`](docs/build-framework/extensions/list.md) | Extensions Reference | 参考 | 未开始 | — | — | `7078ced` | — |
+| [`kernel-rust.md`](docs/build-framework/extensions/kernel-rust.md) | Extension: kernel-rust | kernel-rust | 未开始 | — | — | `7078ced` | — |
+| [`ccache-remote.md`](docs/build-framework/extensions/ccache-remote.md) | Extension: ccache-remote | ccache-remote | 未开始 | — | — | `7078ced` | — |
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`desktops.md`](docs/build-framework/desktops.md) | Desktops | 桌面环境 | 未开始 | — | — | `7078ced` | — |
+| [`board-configuration.md`](docs/build-framework/board-configuration.md) | Board configuration | 开发板配置 | 未开始 | — | — | `7078ced` | — |
+| [`bootscript-templating.md`](docs/build-framework/bootscript-templating.md) | Bootscript templating | 启动脚本模板 | 未开始 | — | — | `7078ced` | — |
+| [`adding-a-board.md`](docs/build-framework/adding-a-board.md) | Adding a new board or board family | 添加开发板 | 未开始 | — | — | `7078ced` | — |
+| [`testing-with-qemu.md`](docs/build-framework/testing-with-qemu.md) | Testing with QEMU | 使用 QEMU 测试 | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 项目状态
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/status/index.md) | Project status | 概览 | 未开始 | — | — | `7078ced` | — |
+| [`wifi-performance.md`](docs/status/wifi-performance.md) | Wi-Fi performance | Wi-Fi 性能 | 未开始 | — | — | `7078ced` | — |
+| [`board-tests.md`](docs/status/board-tests.md) | Tested boards | 已测试的开发板 | 未开始 | — | — | `7078ced` | — |
+| [`boards.md`](docs/status/boards.md) | Datacenter boards | 数据中心开发板 | 未开始 | — | — | `7078ced` | — |
+| [`mirrors.md`](docs/status/mirrors.md) | Mirrors | 镜像站 | 未开始 | — | — | `7078ced` | — |
+| [`download-images.md`](docs/status/download-images.md) | Download images | 镜像下载 | 未开始 | — | — | `7078ced` | — |
+| [`package-repository.md`](docs/status/package-repository.md) | Package repository | 软件包仓库 | 未开始 | — | — | `7078ced` | — |
+| [`build-machinery.md`](docs/status/build-machinery.md) | Build machinery | 构建基础设施 | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 社区
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`forums.md`](docs/community/forums.md) | forums | 论坛 | 未开始 | — | — | `7078ced` | — |
+| [`chat.md`](docs/community/chat.md) | Social media | 聊天与社交 | 未开始 | — | — | `7078ced` | — |
+| [`github.md`](docs/community/github.md) | Main project repositories | GitHub | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 参与贡献
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`index.md`](docs/contribute/index.md) | Get involved | 加入项目 | 未开始 | — | — | `7078ced` | — |
+
+### 贡献方式
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`armbian-config.md`](docs/contribute/armbian-config.md) | Adding software title to Armbian config | 添加 armbian-config 应用 | 未开始 | — | — | `7078ced` | — |
+| [`run-a-mirror.md`](docs/contribute/run-a-mirror.md) | Run a mirror | 运行镜像站 | 未开始 | — | — | `7078ced` | — |
+| [`run-a-build-server.md`](docs/contribute/run-a-build-server.md) | Run a build server | 运行构建服务器 | 未开始 | — | — | `7078ced` | — |
+
+### 开发板维护者
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`board-support-rules.md`](docs/contribute/board-support-rules.md) | Board Support Rules | 开发板支持规则 | 未开始 | — | — | `7078ced` | — |
+| [`board-maintainer.md`](docs/contribute/board-maintainer.md) | Become a board maintainer | 成为开发板维护者 | 未开始 | — | — | `7078ced` | — |
+
+### 成员访问
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`storage.md`](docs/contribute/storage.md) | Member storage | 成员存储 | 未开始 | — | — | `7078ced` | — |
+| [`datacenter.md`](docs/contribute/datacenter.md) | Datacenter access | 数据中心访问 | 未开始 | — | — | `7078ced` | — |
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`automation.md`](docs/contribute/automation.md) | Release automation | 发布自动化（CI） | 未开始 | — | — | `7078ced` | — |
+
+---
+
+## 未单独列在网站导航中的页面
+
+### `.`
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`Development-Code_Review_Procedures_and_Guidelines.md`](docs/Development-Code_Review_Procedures_and_Guidelines.md) | Development-Code_Review_Procedures_and_Guidelines | 开发代码审查流程与指南 | 未开始 | — | — | `7078ced` | — |
+| [`Quick_facts.md`](docs/Quick_facts.md) | Quick Facts | 快速了解 | 未开始 | — | — | `7078ced` | — |
+| [`README.md`](docs/README.md) | README | 文档说明 | 未开始 | — | — | `7078ced` | — |
+
+### `releases`
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`25.11.md`](docs/releases/25.11.md) | Armbian 25.11.1 | Armbian 25.11.1 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`25.2.md`](docs/releases/25.2.md) | Armbian 25.2.2 | Armbian 25.2.2 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`25.5.md`](docs/releases/25.5.md) | Armbian 25.5.1 | Armbian 25.5.1 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`25.8.md`](docs/releases/25.8.md) | Armbian 25.8.1 | Armbian 25.8.1 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`26.11.md`](docs/releases/26.11.md) | Armbian 26.11.3 | Armbian 26.11.3 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`26.2.md`](docs/releases/26.2.md) | Armbian 26.2.1 | Armbian 26.2.1 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`26.5.md`](docs/releases/26.5.md) | Armbian 26.5.1 | Armbian 26.5.1 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`26.8.md`](docs/releases/26.8.md) | Armbian 26.8.3 | Armbian 26.8.3 发布说明 | 未开始 | — | — | `7078ced` | — |
+| [`history.md`](docs/releases/history.md) | Armbian release history | Armbian 发布历史 | 未开始 | — | — | `7078ced` | — |
+
+### `software`
+
+| 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
+|---|---|---|---|---|---|---|---|
+| [`armbian.md`](docs/software/armbian.md) | Armbian infrastructure services | Armbian 基础设施服务 | 未开始 | — | — | `7078ced` | — |
+| [`backup.md`](docs/software/backup.md) | Backup solutions for your data | 备份工具 | 未开始 | — | — | `7078ced` | — |
+| [`containers.md`](docs/software/containers.md) | Docker containerization and KVM virtual machines | 容器与虚拟机 | 未开始 | — | — | `7078ced` | — |
+| [`database.md`](docs/software/database.md) | SQL database servers and web interface managers | 数据库 | 未开始 | — | — | `7078ced` | — |
+| [`dev-tools.md`](docs/software/dev-tools.md) | Applications and tools for development | 开发工具 | 未开始 | — | — | `7078ced` | — |
+| [`dns.md`](docs/software/dns.md) | Network-wide ad blockers servers | DNS 广告拦截 | 未开始 | — | — | `7078ced` | — |
+| [`downloaders.md`](docs/software/downloaders.md) | Download apps for movies, TV shows, music and subtitles | 下载工具 | 未开始 | — | — | `7078ced` | — |
+| [`finance.md`](docs/software/finance.md) | Manage your finances | 财务 | 未开始 | — | — | `7078ced` | — |
+| [`gaming.md`](docs/software/gaming.md) | Game clients and compatibility tools | 游戏 | 未开始 | — | — | `7078ced` | — |
+| [`home-automation.md`](docs/software/home-automation.md) | Home Automation for control home appliances | 智能家居 | 未开始 | — | — | `7078ced` | — |
+| [`management.md`](docs/software/management.md) | Remote File & Management tools | 管理工具 | 未开始 | — | — | `7078ced` | — |
+| [`media.md`](docs/software/media.md) | Media servers, organizers and editors | 影音媒体 | 未开始 | — | — | `7078ced` | — |
+| [`monitoring.md`](docs/software/monitoring.md) | Real-time monitoring, collecting metrics, up-time status | 监控 | 未开始 | — | — | `7078ced` | — |
+| [`netconfig.md`](docs/software/netconfig.md) | Console network tools for measuring load and bandwidth | 网络工具 | 未开始 | — | — | `7078ced` | — |
+| [`printing.md`](docs/software/printing.md) | Tools for printing and 3D printing | 打印 | 未开始 | — | — | `7078ced` | — |
+| [`vpn.md`](docs/software/vpn.md) | Virtual Private Network tools | 虚拟专用网络 | 未开始 | — | — | `7078ced` | — |
+| [`web-hosting.md`](docs/software/web-hosting.md) | Web server, LEMP, reverse proxy, Let's Encrypt SSL | 网站托管 | 未开始 | — | — | `7078ced` | — |
