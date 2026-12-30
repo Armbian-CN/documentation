@@ -1,26 +1,26 @@
 ---
-seo_title: "Add software to armbian-config: install modules"
-description: "Add a new software title to armbian-config: test the install manually, clone configng, design the JSON menu and write the install and uninstall module."
+seo_title: "向 armbian-config 添加软件：编写安装模块"
+description: "了解如何向 armbian-config 添加软件，包括手动测试安装、克隆 configng 仓库、设计 JSON 菜单，以及编写安装和卸载模块。"
 ---
 
-# Adding software title to Armbian config
+# 向 armbian-config 添加软件 { #adding-software-title-to-armbian-config }
 
-## Tinkering
+## 开发步骤 { #tinkering }
 
-### Manual install
+### 手动安装 { #manual-install }
 
-First try to install application manually. If it works on Debian or Ubuntu, proceed. In this example we will be using `test`.
+先尝试手动安装应用。确认它能在 Debian 或 Ubuntu 上运行后再继续。本例使用 `test`。
 
-### Clone repository
+### 克隆仓库 { #clone-repository }
 
 ~~~bash
 git clone https://github.com/armbian/configng
 ~~~
 
-### Design menu
+### 设计菜单 { #design-menu }
 
-Predict which commands you expect to have in the menu. For installing an application, we usually need two, `install` and `uninstall`. Armbian-config stores menu in JSON files, so you need to select appropriate file.
-This one we will place under `Software -> Management`.
+先确定菜单要提供哪些命令。安装应用通常需要 `install` 和 `uninstall` 两个命令。armbian-config 将菜单存放在 JSON 文件中，请选择对应的文件。
+本例将菜单项放在 `Software -> Management` 下。
 
 ``` yaml title="File location: tools/json/config.software.json"
 {
@@ -37,26 +37,26 @@ This one we will place under `Software -> Management`.
 }
 ```
 
-| Field name | Function | Notes |
+| 字段名称 | 用途 | 说明 |
 | :---------------------- | :-------------- | :----------- |
-| `id` |  `unique identifier` | Select higher number. If you will select existing, application will fail to run |
-| `description` |  `menu descriptor` | This will be displayed in the menu |
-| `short` |  `docs menu descriptor` | This will over-ride description in the rendering of documentation |
-| `module` |  `link json entry with module` | Used for documentation generation - read info from `module_options` |
-| `prompt` |  `confirmation text` | Some features needs confirmation before proceeding |
-| `command` |  `executes function` | What should be run after we select and agree (optional) |
-| `status` |  `Stable\|Disabled` | Control if function is shown to users in the menu |
-| `author` |  `GitHub handle` | Developer or maintainer of this functionality |
-| `condition` |  `controlling display` | Under what conditions we show this menu item |
+| `id` | 唯一标识符 | 选用较大的未使用编号。复用已有编号会导致应用无法运行 |
+| `description` | 菜单描述 | 在菜单中显示的文字 |
+| `short` | 文档菜单描述 | 生成文档时覆盖 `description` |
+| `module` | 将 JSON 条目关联到模块 | 用于生成文档，从 `module_options` 中读取信息 |
+| `prompt` | 确认提示 | 部分功能必须先确认才能继续 |
+| `command` | 执行函数 | 选择并确认后运行的命令（可选） |
+| `status` | `Stable\|Disabled` | 控制功能是否在菜单中向用户显示 |
+| `author` | GitHub 用户名 | 此功能的开发者或维护者 |
+| `condition` | 显示条件 | 控制在什么条件下显示此菜单项 |
 
 
 !!! note
 
-    Pay attention to JSON structure. JSON validator at pull request will break in case spaces or commas will be placed wrong.
+    注意 JSON 结构。空格或逗号位置有误时，拉取请求中的 JSON 校验可能失败。
 
-### Module code
+### 模块代码 { #module-code }
 
-Place module functions, each into its file, following by file naming convention, into one of the folders:
+每个模块函数单独存放在一个文件中，按文件命名约定放入相应目录。
 
 ``` bash title="Folder location: tools/modules"
 docs
@@ -116,68 +116,68 @@ function module_template() {
 
 !!! note
 
-    Pay attention to [coding style structure](https://github.com/armbian/configng/blob/main/.editorconfig). If you use modern IDE, this will be done automatically. 
+    请遵循[代码风格配置](https://github.com/armbian/configng/blob/main/.editorconfig)。现代 IDE 通常可以自动应用该配置。
 
-### Manual testing
+### 手动测试 { #manual-testing }
 
-Whenever you are making changes to the JSON or modules structure, make sure to join the JSON segments into the main JSON file. Run the following command:
+每次修改 JSON 或模块结构后，都要将 JSON 片段合并到主 JSON 文件。运行以下命令。
 
 ~~~ python
 tools/config-assemble.sh -p
 ~~~
 
-Python is required to run this tool.
+此工具需要 Python。
 
 ~~~ bash
 sudo bin/armbian-config --cmd
 ~~~
 
-### Unit tests
+### 单元测试 { #unit-tests }
 
-This part is optional but highly recommended for at least install functionality. Our CI infrastructure will test this feature at pull request, on general code changes (push to main branch) and daily. It will test feature on latest Debian and Ubuntu images.
-Unit tests have simple design:
+单元测试可选，但强烈建议至少覆盖安装功能。CI 会在提交拉取请求、向主分支推送更改时以及每天定时测试此功能，使用最新的 Debian 和 Ubuntu 镜像。
+单元测试的结构如下。
 
-Name of the config file is function id (unique identifier) `CON004.conf`
+以功能 ID（唯一标识符）命名配置文件，例如 `CON004.conf`。
 
 ``` bash title="File location: tests/CON004.conf"
 ENABLED=true
 RELEASE="bookworm:jammy:noble"
 CONDITION="test=\$(docker container ls -a |  grep portainer )"
 ```
-Make sure to add a test condition that makes sense. It has to return 0 when test succeeds and 1 if fails.
+请添加能验证功能是否正常的测试条件。测试成功时返回 0，失败时返回 1。
 
-| Variable | Function | Description |
+| 变量 | 用途 | 说明 |
 | :---------------------- | :-------------- | :-------------- |
-| ENABLED | false / true | If test is live or not |
-| PREINSTALL | cmd to run | specific test dependencies |
-| CONDITION | main test verification | must return 0 for test success |
-| RELEASE  | bookworm:jammy:noble" | run on specific or leave empty to run on all |
+| ENABLED | false / true | 是否启用测试 |
+| PREINSTALL | 要执行的命令 | 用于准备此测试的依赖 |
+| CONDITION | 主要验证条件 | 测试成功时必须返回 0 |
+| RELEASE  | bookworm:jammy:noble" | 指定运行测试的发行版，留空则在所有发行版上运行 |
 
-### Pull request
+### 提交拉取请求 { #pull-request }
 
-When your solution works locally and you prepare unit tests its time to submit a pull request. Fix your code and unit tests until all pull request checks becomes green.
+在本地验证方案可用并准备好单元测试后，提交拉取请求。调整代码和单元测试，直至拉取请求的各项检查通过。
 
-Examples:
+示例
 
 - <https://github.com/armbian/configng/pull/210>
 - <https://github.com/armbian/configng/pull/230>
 - <https://github.com/armbian/configng/pull/240>
 
-## Documentation
+## 文档 { #documentation }
 
-Documentation is generated automatically after your pull request is merged. But as automated documentation might not be satisfactory, you can add cover image, header and footer. You can use markdown elements with enhancements from https://squidfunk.github.io/mkdocs-material/
+拉取请求合并后会自动生成文档。若需要补充，可添加封面图、页首和页尾内容。可使用 Markdown 及 Material for MkDocs 提供的扩展，见 https://squidfunk.github.io/mkdocs-material/
 
-### Cover image
+### 封面图 { #cover-image }
 
-Once code works perfectly, look for cover image. It can be .png or .webp. Place image to the `tools/include/images/CON004.webp`
+确认代码运行正常后，准备 .png 或 .webp 格式的封面图。例如，将图片放到 `tools/include/images/CON004.webp`。
 
-### Header
+### 页首 { #header }
 
 ``` text title="Header: tools/include/markdown/CON004-header.md"
 Portainer simplifies your Docker container management via Portainer web interface. It enables faster deploy of the applications and it gives real time visibility.
 ```
 
-### Footer
+### 页尾 { #footer }
 
 ``` text title="Footer: tools/include/markdown/CON004-footer.md"
 

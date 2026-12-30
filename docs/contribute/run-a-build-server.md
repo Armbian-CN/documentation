@@ -1,48 +1,48 @@
 ---
-seo_title: "Donate an Armbian build server: CI runner hardware"
-description: "Armbian is looking for build servers to host CI runners — 16 cores and 64 GB RAM or better, ideally 32 cores and 128 GB. How to offer one and what it will be used for."
+seo_title: "为 Armbian 提供构建服务器：CI 运行器硬件"
+description: "Armbian 正在寻找可托管 CI 运行器的构建服务器，至少需要 16 核和 64 GB 内存，理想配置为 32 核和 128 GB 内存。了解提供设备的方式和设备用途。"
 ---
-# Run a build server
+# 运行构建服务器 { #run-a-build-server }
 
-![An Armbian build server](../images/build-server.png)
+![Armbian 构建服务器](../images/build-server.png)
 
-Every Armbian image, kernel and u-boot package is compiled on the project's build fleet.
-You can see [what it looks like today](../status/build-machinery.md) — servers, threads, memory and how many runners each one hosts.
+Armbian 的每个镜像、内核和 U-Boot 软件包都由项目的构建服务器集群编译。
+你可以[查看集群现状](../status/build-machinery.md)，包括服务器、线程数、内存和每台机器托管的运行器数量。
 
-Most of that fleet is **Armbian's own hardware and rented capacity, paid for out of project funds**, with a part contributed by companies and individuals who host a machine for us.
+集群大部分由 **Armbian 自有硬件和租用的算力组成，由项目经费支付**。另有一部分机器由企业和个人提供托管。
 
-**It is not enough.**
-Demand grows with every board Armbian supports, and the project does not have the resources to match what the community needs.
-The build queue is what decides how quickly a fix reaches users, and it is longer than it should be.
+**现有容量仍然不足。**
+Armbian 每多支持一款开发板，构建需求就会增加，而项目现有资源难以满足社区需求。
+构建队列影响修复送达用户的速度，目前排队时间偏长。
 
-So we are asking for help.
-Every server someone hosts for us is capacity the project does not have to buy or rent, and queue time nobody has to wait through.
+因此，我们正在寻求帮助。
+每多一台由社区托管的服务器，项目就能减少采购或租用算力的成本，并缩短构建等待时间。
 
-## What we are looking for
+## 硬件要求 { #what-we-are-looking-for }
 
-| | Minimum | Ideal |
+| | 最低配置 | 理想配置 |
 |:--|:--|:--|
-| CPU | 16 cores | **32 cores** |
-| Memory | 64 GB | **128 GB** |
-| Storage | 512 GB | **1 TB** |
-| Upload | 50 Mbit/s | **1 Gbit/s** |
+| CPU | 16 核 | **32 核** |
+| 内存 | 64 GB | **128 GB** |
+| 存储 | 512 GB | **1 TB** |
+| 上传带宽 | 50 Mbit/s | **1 Gbit/s** |
 
-Both `x86-64` and `arm64` are useful — a good part of the fleet is already ARM.
+`x86-64` 和 `arm64` 都能使用。集群已有相当一部分设备采用 ARM 架构。
 
-A server of this size hosts **several runners at once**, and that is what the storage is for: each runner keeps its own sources, build cache and output.
-Speed matters as much as capacity — kernel builds are I/O heavy, so NVMe rather than spinning disk.
+这类服务器可**同时托管多个运行器**，每个运行器都需使用存储空间保存各自的源码、构建缓存和输出。
+存储速度与容量同样重要。内核构建的 I/O 负载较高，请使用 NVMe 固态盘。
 
-Upload is the bandwidth that counts, not download.
-Every finished kernel, package and image is pushed off the machine to the artifact cache, and a slow uplink keeps a runner busy long after the build itself is done.
+带宽主要看上传速度。
+每个构建完成的内核、软件包和镜像都要传到构建产物缓存。上行速度较慢会使运行器在构建结束后仍被长时间占用。
 
-## What it will be used for
+## 服务器用途 { #what-it-will-be-used-for }
 
-The server joins the fleet as one or more **self-hosted GitHub runners** and picks up jobs from the build pipeline — compiling kernels, u-boot and rootfs, and assembling images.
-Nothing else runs on it.
+服务器将作为一个或多个**自托管 GitHub 运行器**加入集群，处理流水线任务，包括编译内核和 U-Boot、构建根文件系统以及组装镜像。
+服务器仅用于这些任务。
 
-## How to offer one
+## 如何提供服务器 { #how-to-offer-one }
 
-Install the **latest Ubuntu LTS** on the machine — that is what the rest of the fleet runs — and authorise our key for `root`:
+在机器上安装**最新的 Ubuntu LTS**，与集群其余机器保持一致，然后为 `root` 授权项目的密钥。
 
 ```bash
 mkdir -p /root/.ssh
@@ -51,9 +51,9 @@ chmod 700 /root/.ssh
 chmod 600 /root/.ssh/authorized_keys
 ```
 
-Then reach out through the [contact form](https://www.armbian.com/contact/) with the address, the specs and the location.
-We will take it from there.
+通过[联系表单](https://www.armbian.com/contact/)告知我们机器地址、配置和所在位置。
+后续工作由我们负责。
 
-Hosting is credited on the [build machinery page](../status/build-machinery.md) alongside the rest of the fleet.
+托管贡献将与集群中的其他服务器一起列在[构建基础设施页面](../status/build-machinery.md)上。
 
-Thanks for helping keep Armbian building.
+感谢你帮助 Armbian 持续构建。

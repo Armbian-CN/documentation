@@ -1,47 +1,38 @@
 ---
-seo_title: "Armbian member storage: share images over SFTP"
-description: "Public file storage for Armbian GitHub organization members: upload test images, packages and custom builds over SFTP and share them with a plain download link."
+seo_title: "Armbian 成员存储空间：通过 SFTP 共享镜像"
+description: "为 Armbian GitHub 组织成员提供的公共存储空间。通过 SFTP 上传测试镜像、软件包和自定义构建，并用下载链接分享。"
 ---
 
-# Member storage
+# 成员存储空间 { #member-storage }
 
-Members of the [Armbian organization](https://github.com/armbian) on GitHub get
-public storage space at [storage.armbian.com](https://storage.armbian.com/). It
-is made for easy sharing — test images, packages, customized builds — without
-resorting to sketchy cloud or download services. SFTP is all it needs.
+GitHub 上 [Armbian 组织](https://github.com/armbian)的成员可使用 [storage.armbian.com](https://storage.armbian.com/) 提供的公共存储空间。它便于分享测试镜像、软件包和自定义构建，只需使用 SFTP，无需借助来源不可靠的云存储或下载服务。
 
-## Requirements
+## 使用要求 { #requirements }
 
-- You are a member of the [Armbian organization](https://github.com/armbian) on
-  GitHub. Not a member yet? See
-  [Roles and what they unlock](index.md#roles-and-what-they-unlock).
-- You have an [SSH key added to your GitHub account](https://github.com/settings/keys).
-  DSA keys are not accepted.
-- You have a tool that speaks
-  [SFTP](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol), such as
-  `sftp`, `scp` or a graphical client.
+- 你已加入 GitHub 上的 [Armbian 组织](https://github.com/armbian)。加入方式见[角色与相应权限](index.md#roles-and-what-they-unlock)。
+- 你已[在 GitHub 账号中添加 SSH 密钥](https://github.com/settings/keys)。
+  不接受 DSA 密钥。
+- 你有支持 [SFTP](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) 的工具，例如 `sftp`、`scp` 或图形客户端。
 
-## How to connect
+## 连接方式 { #how-to-connect }
 
-| Setting | Value |
+| 设置 | 值 |
 | :------ | :---- |
-| Host | `storage.armbian.com` |
-| Port | `23` |
-| Protocol | SFTP |
-| User | your GitHub username (**case sensitive**) |
+| 主机 | `storage.armbian.com` |
+| 端口 | `23` |
+| 协议 | SFTP |
+| 用户 | 你的 GitHub 用户名（**区分大小写**） |
 
-Authentication uses the SSH keys from your GitHub account, so connect with the
-matching private key:
+认证使用 GitHub 账号中的 SSH 密钥。连接时请使用与之匹配的私钥。
 
 ```bash
 sftp -i <path-to-private-key> -P 23 <GitHubUser>@storage.armbian.com
 ```
 
-!!! warning "Use port 23, not 22"
-    Repeatedly failing to connect to port 22 will likely trigger fail2ban and
-    lock you out.
+!!! warning "使用 23 端口"
+    多次尝试连接 22 端口可能触发 fail2ban，导致连接被封锁。
 
-A real session looks like this:
+下面是一个实际连接会话。
 
 ```console
 $ sftp -i keys/evilolaf_github.key -P 23 EvilOlaf@storage.armbian.com
@@ -53,7 +44,7 @@ sftp> dir
 sftp>
 ```
 
-To avoid typing the options every time, add a host entry to `~/.ssh/config`:
+在 `~/.ssh/config` 中添加主机条目，可以省去每次连接时输入选项的步骤。
 
 ```text
 Host armbian-storage
@@ -63,29 +54,23 @@ Host armbian-storage
     IdentityFile <path-to-private-key>
 ```
 
-After that, `sftp armbian-storage` is enough.
+此后只需执行 `sftp armbian-storage`。
 
-## Sharing files
+## 共享文件 { #sharing-files }
 
-Uploads go into the directory named after your GitHub username. Everything in
-it is publicly browsable and downloadable at:
+上传的文件存放在以你的 GitHub 用户名命名的目录中。任何人都可以通过以下地址浏览和下载其中的内容。
 
 ```text
 https://storage.armbian.com/<GitHubUser>/
 ```
 
-For example, the session above serves its files from
-<https://storage.armbian.com/EvilOlaf/>. Hand out that link, or the link to a
-single file, and you are done.
+例如，上述会话中的文件可从 <https://storage.armbian.com/EvilOlaf/> 下载。可以分享整个目录的链接，也可以分享单个文件的链接。
 
-!!! warning "Everything you upload is public"
-    There is no private space. Do not upload secrets, keys, credentials or
-    anything else you would not post in the open.
+!!! warning "上传的所有内容都公开可见"
+    存储空间全部公开。请勿上传机密信息、密钥、凭据或其他不适合公开的内容。
 
-## Good to know
+## 其他说明 { #good-to-know }
 
-- The total quota across all users is currently 5T.
-- Account creation can take up to 24 hours after you acquire organization
-  membership.
-- If your organization membership is revoked, your account is locked
-  automatically.
+- 所有用户共享的当前总配额为 5T。
+- 加入组织后，创建存储账户最多可能需要 24 小时。
+- 组织成员身份被撤销后，存储账户会自动锁定。

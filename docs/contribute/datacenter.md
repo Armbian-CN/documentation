@@ -1,175 +1,111 @@
 ---
-seo_title: "Armbian Datacenter access for board maintainers"
-description: "Access the Armbian Datacenter hardware lab: request board-maintainers GitHub team membership and connect over VPN to debug and test boards on real hardware."
+seo_title: "Armbian 开发板维护者的数据中心访问权限"
+description: "了解如何访问 Armbian 数据中心的硬件实验室，申请加入 GitHub 上的 board-maintainers 团队，并通过 VPN 在实体开发板上调试和测试。"
 ---
 
-# Datacenter access
+# 数据中心访问权限 { #datacenter-access }
 
 <div class="gallery-row" markdown>
-![How the Armbian Datacenter tests boards: discovery and NetBox inventory, GitHub Actions orchestration, switched power, and published results](../images/datacenter-architecture.png){ data-gallery="datacenter" loading=lazy }
-![Single-board computers powered and networked in the Armbian Datacenter rack](../images/datacenter-rack-1.jpg){ data-gallery="datacenter" loading=lazy }
-![Side view of the lab rack: boards, SD-card switchers and USB serial consoles](../images/datacenter-rack-2.jpg){ data-gallery="datacenter" loading=lazy }
-![Switching and server tier: managed switch, PDUs and build servers](../images/datacenter-rack-3.jpg){ data-gallery="datacenter" loading=lazy }
-![Full rack front: build server, HDMI KVM switch, boards and switches](../images/datacenter-rack-4.jpg){ data-gallery="datacenter" loading=lazy }
-![Rack side view: boards, SD-card flashers and a USB hub above the switch](../images/datacenter-rack-5.jpg){ data-gallery="datacenter" loading=lazy }
-![Boards shelf with the SD-card flasher bank and USB power hub](../images/datacenter-rack-6.jpg){ data-gallery="datacenter" loading=lazy }
-![Top-down view of the control wiring: relay boards and a Meanwell PSU](../images/datacenter-rack-7.jpg){ data-gallery="datacenter" loading=lazy }
-![Close-up of labelled boards: Khadas VIM, ROCK 5T and BPI M2 Pro](../images/datacenter-rack-8.jpg){ data-gallery="datacenter" loading=lazy }
-![Bank of USB serial-console adapters on a powered hub](../images/datacenter-rack-9.jpg){ data-gallery="datacenter" loading=lazy }
-![NetBox console-server port map: each USB serial adapter to its board and TCP port](../images/datacenter-netbox-consoles.png){ data-gallery="datacenter" loading=lazy }
-![NetBox device interfaces: a board's wired, Wi-Fi and switch-port connections](../images/datacenter-netbox-interfaces.png){ data-gallery="datacenter" loading=lazy }
-![The infra repository: per-tool scripts for switches, power, consoles and runners](../images/datacenter-infra-repo.png){ data-gallery="datacenter" loading=lazy }
+![Armbian 数据中心的开发板测试流程，包括设备发现与 NetBox 清单、GitHub Actions 编排、电源控制和结果发布](../images/datacenter-architecture.png){ data-gallery="datacenter" loading=lazy }
+![Armbian 数据中心机架中已接通电源和网络的单板计算机](../images/datacenter-rack-1.jpg){ data-gallery="datacenter" loading=lazy }
+![实验室机架侧面，可见开发板、SD 卡切换器和 USB 串行控制台](../images/datacenter-rack-2.jpg){ data-gallery="datacenter" loading=lazy }
+![交换机与服务器层，可见网管交换机、PDU 和构建服务器](../images/datacenter-rack-3.jpg){ data-gallery="datacenter" loading=lazy }
+![机架正面全景，可见构建服务器、HDMI KVM 切换器、开发板和交换机](../images/datacenter-rack-4.jpg){ data-gallery="datacenter" loading=lazy }
+![机架侧面，可见开发板、SD 卡烧录器和交换机上方的 USB 集线器](../images/datacenter-rack-5.jpg){ data-gallery="datacenter" loading=lazy }
+![放置开发板的托架、成组的 SD 卡烧录器和 USB 供电集线器](../images/datacenter-rack-6.jpg){ data-gallery="datacenter" loading=lazy }
+![俯视控制线路，可见继电器板和 Meanwell 电源](../images/datacenter-rack-7.jpg){ data-gallery="datacenter" loading=lazy }
+![带标签的开发板特写，包括 Khadas VIM、ROCK 5T 和 BPI M2 Pro](../images/datacenter-rack-8.jpg){ data-gallery="datacenter" loading=lazy }
+![接入有源集线器的一组 USB 串行控制台适配器](../images/datacenter-rack-9.jpg){ data-gallery="datacenter" loading=lazy }
+![NetBox 的控制台服务器端口映射，列出各 USB 串口适配器对应的开发板和 TCP 端口](../images/datacenter-netbox-consoles.png){ data-gallery="datacenter" loading=lazy }
+![NetBox 的设备接口记录，列出开发板的有线、Wi-Fi 和交换机端口连接](../images/datacenter-netbox-interfaces.png){ data-gallery="datacenter" loading=lazy }
+![infra 仓库中操作交换机、电源、控制台和运行器的脚本](../images/datacenter-infra-repo.png){ data-gallery="datacenter" loading=lazy }
 </div>
 
-Armbian runs a hardware lab — *the Datacenter* — a rack of real boards on real
-networks that our CI flashes, powers, boots, tests and measures automatically.
-Board maintainers can reach these boards remotely to debug problems, reproduce
-issues and validate images on actual hardware.
+Armbian 运营一个称为**数据中心**的硬件实验室。机架中的实体开发板接入网络，CI 会自动写入镜像、控制电源、启动设备、执行测试并记录测量结果。维护者可以远程访问开发板，在实际硬件上调试、复现问题和验证镜像。
 
-## What the lab can do
+## 实验室能力 { #what-the-lab-can-do }
 
-Boards are not simply plugged in and pinged. Each bench is wired for as much
-remote control as the hardware allows, and the automated runs use all of it.
+每个测试台都按硬件能力接线，尽量实现远程控制。自动化测试会利用这些能力执行各项操作。
 
-- **Remote flashing.** Partially automated today. Boards whose SoC can be put
-  into its vendor USB recovery mode — Rockchip, MediaTek and Qualcomm — can be
-  re-imaged over the network with nobody touching the rack, and a few benches
-  do the same with an SD-card switcher, of which we have only a handful. Both
-  paths are experimental and cover a minority of the fleet; see the note at the
-  end of this page. Most runs therefore test the upgrade path on whatever the
-  board already has installed.
-- **NFS boot.** A board can be switched to mount its root filesystem over NFS
-  from the lab's server, running a centrally prepared filesystem instead of the
-  contents of its own SD card. Its kernel and initrd still come from the local
-  boot medium. Boards boot locally unless deliberately switched over; the
-  [Datacenter boards](/status/boards/) table records which is which.
-- **Switched power.** Per-board power control through relay PDUs, APC PDUs and
-  PoE switches. A power cycle is graceful by default: the OS is asked to shut
-  down and confirmed down before the outlet is cut. That is what makes
-  unattended re-imaging safe on hardware nobody is standing next to.
-- **Power measurement.** On boards powered over PoE, consumption is sampled
-  throughout the run, so the result carries idle and peak wattage alongside
-  everything else.
-- **Serial console server.** Many boards have their UART wired to a console
-  server and reachable over the network; the lab has a 48-port console server, so
-  coverage is broad but not complete. Runs record the entire boot — U-Boot,
-  kernel, and any panic — which is the only view left when a board never reaches
-  the network at all. Maintainers can attach to the same console interactively.
-- **Network throughput.** Benches are cabled to a switch matching the board's
-  NIC — a 2.5 GbE port goes to a 2.5 GbE switch rather than to a spare gigabit
-  one — and boards with several interfaces normally have all of them connected,
-  so a measurement is not just describing whatever port the board happened to
-  land on. Throughput itself is measured with iperf3 against a lab-local
-  server, in both directions, on *every* interface rather than just the one the
-  board is managed through. The server runs four iperf3 daemons — one test each
-  — so four boards can be measured at once instead of queueing for a single
-  slot. Four is what the server's 10 GbE uplink carries: 4 × 2.5 GbE fills it
-  exactly, so the measurements stay honest rather than competing for bandwidth.
-- **Wireless and Bluetooth.** Wi-Fi association and throughput, and Bluetooth
-  controller checks, on boards carrying the radios.
-- **Benchmarks and thermals.** CPU, memory and storage throughput, verification
-  that CPU frequency scaling actually reaches the advertised maximum, and
-  thermal-zone readings under load.
+- **远程写入镜像**。目前仅部分自动化。SoC 能进入厂商 USB 恢复模式的开发板（如 Rockchip、MediaTek 和 Qualcomm）可通过网络重新写入镜像，无需现场操作。少数测试台也能用 SD 卡切换器完成此操作。这两种方式仍在试验中，仅覆盖少部分设备，详见本文末尾的提示。因此大部分测试仍从开发板上的现有系统开始，验证升级流程。
+- **NFS 启动**。可以切换为通过 NFS 从实验室服务器挂载根文件系统，使用统一准备的文件系统。内核和 initrd 仍来自本地启动介质。默认从本地启动，只有明确切换后才使用 NFS。[数据中心开发板](/status/boards/)表格记录了各开发板的启动方式。
+- **电源控制**。通过继电器 PDU、APC PDU 和 PoE 交换机分别控制各开发板。默认先请求操作系统关机，确认系统已停止后再切断电源，以便安全地在无人值守的情况下重新写入镜像。
+- **功耗测量**。通过 PoE 供电的开发板会在整个测试过程中采样功耗，报告包含空闲和峰值功耗。
+- **串行控制台服务器**。许多开发板的 UART 接到了可通过网络访问的控制台服务器。实验室有一台 48 端口设备，覆盖多数开发板。测试会记录整个启动过程，包括 U-Boot、内核及可能出现的内核恐慌。开发板无法连网时，只能通过串口查看这些信息。维护者也可交互连接同一个控制台。
+- **网络吞吐量**。测试台使用与开发板网卡速率匹配的交换机，例如将 2.5 GbE 端口接到 2.5 GbE 交换机。多接口开发板通常会连接全部接口，避免结果只反映偶然接到的单个端口。实验室使用 iperf3 在**每个**接口上与本地服务器做双向测试。服务器运行四个 iperf3 守护进程，每个负责一项测试，可同时测量四块板。四条 2.5 GbE 链路正好对应服务器的 10 GbE 上行容量，避免各项测量争抢带宽。
+- **无线网络和蓝牙**。对配有相关无线硬件的开发板，测试 Wi-Fi 关联及吞吐量，并检查蓝牙控制器。
+- **基准性能与温度**。测量 CPU、内存和存储吞吐性能，确认 CPU 调频能达到标称最高频率，并记录负载下各温控区域的读数。
 
-What a given board supports depends on how its bench is wired, so the coverage
-differs from board to board. Results are published automatically:
-[Datacenter boards](/status/boards/) for the inventory,
-[Tested boards](/status/board-tests/) for per-board outcomes, and
-[Wi-Fi performance](/status/wifi-performance/) for wireless throughput.
+具体覆盖范围取决于各开发板测试台的接线。测试结果会自动发布。[数据中心开发板](/status/boards/)列出设备清单，[受测开发板](/status/board-tests/)列出每块板的结果，[Wi-Fi 性能](/status/wifi-performance/)列出无线吞吐量。
 
-Access is over a VPN and is available to members of the
-[**board-maintainers**](https://github.com/orgs/armbian/teams/board-maintainers)
-GitHub team. Everything below (VPN login and board access) only works once you
-are on that team.
+[**board-maintainers**](https://github.com/orgs/armbian/teams/board-maintainers) GitHub 团队成员可以通过 VPN 访问实验室。加入团队后才可按下文登录 VPN 并访问开发板。
 
-## Requesting access
+## 申请访问权限 { #requesting-access }
 
-The `board-maintainers` team is a *visible* team, so organization members can
-request to join it themselves:
+`board-maintainers` 是可见团队，组织成员可自行申请加入。
 
-- **If you are already an Armbian GitHub organization member** — open the
-  [board-maintainers team page](https://github.com/orgs/armbian/teams/board-maintainers)
-  and click **Request to join**. A team maintainer reviews and approves it.
-- **If you are not an organization member yet** — see
-  [how to become one](index.md#organization-member). Once you are an org
-  member, request to join the team as above.
+- **如果你已经是 Armbian GitHub 组织成员**，打开 [board-maintainers 团队页面](https://github.com/orgs/armbian/teams/board-maintainers)，点击 **Request to join**。团队维护者会审核并批准申请。
+- **如果你还不是组织成员**，请参阅[如何加入组织](index.md#organization-member)。加入后再按上述方式申请加入团队。
 
-Organization membership also gives you [Member storage](storage.md) — public
-SFTP space for sharing test images and packages.
+组织成员还可使用[成员存储空间](storage.md)，通过公共 SFTP 空间共享测试镜像和软件包。
 
-## Connect via VPN (Netbird)
+## 通过 VPN（Netbird）连接 { #connect-via-vpn-netbird }
 
-The Datacenter network is reached through [Netbird](https://netbird.io), a
-WireGuard-based mesh VPN. Authentication is via **GitHub**: you sign in with your
-GitHub account and are let in if you belong to the `board-maintainers` team.
+使用 [Netbird](https://netbird.io) 接入数据中心网络。这是一款基于 WireGuard 的网状 VPN，通过 **GitHub** 认证。使用 GitHub 账号登录后，系统会确认你属于 `board-maintainers` 团队，再允许接入。
 
-### 1. Install the Netbird client
+### 1. 安装 Netbird 客户端 { #1-install-the-netbird-client }
 
-On Linux:
+在 Linux 上运行以下命令。
 
 ```bash
 curl -fsSL https://pkgs.netbird.io/install.sh | sh
 ```
 
-On macOS and Windows, install the client from
-[netbird.io/downloads](https://netbird.io/downloads) (or via `brew`, `winget`,
-etc.).
+在 macOS 和 Windows 上，可从 [netbird.io/downloads](https://netbird.io/downloads) 安装客户端，也可使用 `brew`、`winget` 等工具。
 
-### 2. Connect to Armbian's Netbird
+### 2. 连接 Armbian 的 Netbird { #2-connect-to-armbians-netbird }
 
 ```bash
 netbird up --management-url https://netbird.armbian.com
 ```
 
-This opens your browser to authenticate:
+此操作会打开浏览器进行认证。
 
-1. On the Netbird sign-in screen, choose **Continue with Authentik**.
+1. 在 Netbird 登录页面选择 **Continue with Authentik**。
 
-    ![Netbird sign-in — Continue with Authentik](../images/authentic-2.png){ width=50% }
+    ![Netbird 登录页面的 Continue with Authentik 按钮](../images/authentic-2.png){ width=50% }
 
-2. On the *Armbian Auth* screen, click the **GitHub** icon (the button below
-    *Log in* — not the email/username field) and authorize the request.
+2. 在 *Armbian Auth* 页面，点击 *Log in* 下方的 **GitHub** 图标，并授权该请求。
 
-    ![Armbian Auth — sign in with GitHub](../images/authentic-1.png){ width=50% }
+    ![Armbian Auth 页面通过 GitHub 登录](../images/authentic-1.png){ width=50% }
 
-Once GitHub confirms you are a `board-maintainers` member you are connected to
-the Datacenter mesh. The management URL is remembered, so next time you can just
-run `netbird up`.
+GitHub 确认你是 `board-maintainers` 成员后，即可接入数据中心的网状网络。管理服务的 URL 会记住，下次只需运行 `netbird up`。
 
-Check the connection and your assigned VPN address:
+检查连接状态及分配的 VPN 地址。
 
 ```bash
 netbird status
 ```
 
-To disconnect, run `netbird down`.
+断开连接时，运行 `netbird down`。
 
-## Access boards
+## 访问开发板 { #access-boards }
 
-Once connected you are on the Datacenter network and can reach the boards
-directly by their IP address.
+接入数据中心网络后，可直接通过 IP 地址访问开发板。
 
-Find the board you need — its model and IP address — in the [Boards](#boards)
-list below, then SSH in as **root**:
+在下方的[开发板](#boards)清单中查找所需型号和 IP 地址，然后以 **root** 用户通过 SSH 登录。
 
 ```bash
 ssh root@<board-ip>        # e.g. ssh root@10.0.50.42
 ```
 
-No password is needed — every board installs the SSH public keys from your
-GitHub account (`https://github.com/<your-username>.keys`) into root's
-authorized keys, so make sure the matching private key is on the machine you
-connect from.
+登录无需输入密码。每块开发板会将你的 GitHub 账号 SSH 公钥（`https://github.com/<your-username>.keys`）加入 root 的授权密钥列表。请确认发起连接的机器持有对应私钥。
 
-If a board is unreachable it may be powered off or mid-test. For anything you
-cannot resolve (missing access, a wedged board), reach out on the
-[Armbian Discord](https://discord.com/invite/armbian) channels.
+无法访问开发板时，它可能已关机或正在测试。若访问权限缺失、开发板无响应等问题无法自行解决，请在 [Armbian Discord](https://discord.com/invite/armbian) 频道联系团队。
 
-!!! warning "Reflashing is under testing"
-    Automated board reflashing is still experimental. If you reflash a board and
-    accidentally brick it or leave it unresponsive, please report it on the
-    [Armbian Discord](https://discord.com/invite/armbian) so it can be recovered.
+!!! warning "重新写入镜像功能仍在测试"
+    自动重新写入镜像仍是实验功能。如果重写镜像后开发板无法启动或无响应，请在 [Armbian Discord](https://discord.com/invite/armbian) 报告，以便团队恢复设备。
 
-## Boards
+## 开发板 { #boards }
 
-The datacenter's board inventory — which boards are operational or broken — now lives on the [**Datacenter boards**](/status/boards/) status page.
+[**数据中心开发板**](/status/boards/)状态页列出数据中心的开发板，以及其中运行正常和发生故障的设备。

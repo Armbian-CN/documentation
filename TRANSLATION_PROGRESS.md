@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **116** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **65** 篇。
+共 **181** 篇，未开始 **104** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **77** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -368,9 +368,9 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`forums.md`](docs/community/forums.md) | forums | 论坛 | 未开始 | — | — | `7078ced` | — |
-| [`chat.md`](docs/community/chat.md) | Social media | 聊天与社交 | 未开始 | — | — | `7078ced` | — |
-| [`github.md`](docs/community/github.md) | Main project repositories | GitHub | 未开始 | — | — | `7078ced` | — |
+| [`forums.md`](docs/community/forums.md) | forums | 论坛 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对论坛入口和截图，汉化页面元信息及图片说明；预览通过。 |
+| [`chat.md`](docs/community/chat.md) | Social media | 聊天与社交 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照 IRC 端口、NickServ 注册、频道转发和常见问题；未实际加入频道。 |
+| [`github.md`](docs/community/github.md) | Main project repositories | GitHub | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对各项目仓库、每日及每周构建入口和应用清单；预览通过。 |
 
 ---
 
@@ -378,33 +378,33 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/contribute/index.md) | Get involved | 加入项目 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/contribute/index.md) | Get involved | 加入项目 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分叉、拉取请求流程、角色与权限；保留旧锚点，未实际申请权限。 |
 
 ### 贡献方式
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`armbian-config.md`](docs/contribute/armbian-config.md) | Adding software title to Armbian config | 添加 armbian-config 应用 | 未开始 | — | — | `7078ced` | — |
-| [`run-a-mirror.md`](docs/contribute/run-a-mirror.md) | Run a mirror | 运行镜像站 | 未开始 | — | — | `7078ced` | — |
-| [`run-a-build-server.md`](docs/contribute/run-a-build-server.md) | Run a build server | 运行构建服务器 | 未开始 | — | — | `7078ced` | — |
+| [`armbian-config.md`](docs/contribute/armbian-config.md) | Adding software title to Armbian config | 添加 armbian-config 应用 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对菜单字段、模块路径与单元测试退出状态；原表 RELEASE 示例末尾多一个引号，代码块内用成对引号，此处沿用原表；未执行示例。 |
+| [`run-a-mirror.md`](docs/contribute/run-a-mirror.md) | Run a mirror | 运行镜像站 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对同步模块、容量与 cron 间隔；未实际同步镜像。 |
+| [`run-a-build-server.md`](docs/contribute/run-a-build-server.md) | Run a build server | 运行构建服务器 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对硬件要求、带宽与 SSH 授权示例；未配置实际服务器。 |
 
 ### 开发板维护者
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`board-support-rules.md`](docs/contribute/board-support-rules.md) | Board Support Rules | 开发板支持规则 | 未开始 | — | — | `7078ced` | — |
-| [`board-maintainer.md`](docs/contribute/board-maintainer.md) | Become a board maintainer | 成为开发板维护者 | 未开始 | — | — | `7078ced` | — |
+| [`board-support-rules.md`](docs/contribute/board-support-rules.md) | Board Support Rules | 开发板支持规则 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对支持资格和降级条件；上游本页写社区维护镜像每日构建，发布模式和发布自动化写每周，保留各页原意。 |
+| [`board-maintainer.md`](docs/contribute/board-maintainer.md) | Become a board maintainer | 成为开发板维护者 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对申请资格、签署候选版本及问题优先级；未实际申请或执行硬件测试。 |
 
 ### 成员访问
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`storage.md`](docs/contribute/storage.md) | Member storage | 成员存储 | 未开始 | — | — | `7078ced` | — |
-| [`datacenter.md`](docs/contribute/datacenter.md) | Datacenter access | 数据中心访问 | 未开始 | — | — | `7078ced` | — |
+| [`storage.md`](docs/contribute/storage.md) | Member storage | 成员存储 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 SFTP 端口、SSH 认证和公开范围；未连接上游存储。 |
+| [`datacenter.md`](docs/contribute/datacenter.md) | Datacenter access | 数据中心访问 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对 VPN 认证顺序、SSH 密钥与板型清单链接；未连接上游实验室或重写镜像。 |
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`automation.md`](docs/contribute/automation.md) | Release automation | 发布自动化（CI） | 未开始 | — | — | `7078ced` | — |
+| [`automation.md`](docs/contribute/automation.md) | Release automation | 发布自动化（CI） | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对清单来源、调度 UTC 时间、角色权限和发布选项；未运行上游 CI 或发布工作流。 |
 
 ---
 

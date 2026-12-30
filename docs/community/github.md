@@ -1,47 +1,47 @@
 ---
-seo_title: "Armbian GitHub repositories: build, config & OS"
-description: "Main Armbian GitHub repositories: the build framework, the armbian-config configuration utility and the Armbian OS assembly line for rolling and point releases."
+seo_title: "Armbian GitHub 仓库：构建、配置与操作系统"
+description: "了解 Armbian 的主要 GitHub 仓库，包括构建框架、armbian-config 配置工具，以及生成滚动版本和定期版本的 Armbian OS 流水线。"
 ---
 
-# Main project repositories
+# 项目主要仓库 { #main-project-repositories }
 
 ## Armbian Build
 
 <https://github.com/armbian/build>
 
-Framework can build generic Armbian or custom Linux image.
+使用构建框架可以构建通用的 Armbian 镜像或自定义 Linux 镜像。
 
 ## Armbian Config
 
 <https://github.com/armbian/configng>
 
-Utility for configuring:
+此工具可用于以下操作。
 
-- hardware, 
-- adjusting services,
-- installing applications.
+- 配置硬件。
+- 调整服务。
+- 安装应用。
 
 ## Armbian OS
 <https://github.com/armbian/os>
 
-Armbian OS assembly line:
+Armbian OS 构建流水线提供以下版本。
 
-- [daily rolling releases](https://github.com/armbian/os/releases) for supported build targets
-- [point releases](https://www.armbian.com/download/?device_support=Standard%20support) for supported build targets
+- 为受支持的构建目标提供[每日滚动版本](https://github.com/armbian/os/releases)。
+- 为受支持的构建目标提供[定期版本](https://www.armbian.com/download/?device_support=Standard%20support)。
 
 ## Armbian Community
 <https://github.com/armbian/community>
 
-Armbian OS community assembly line:
+Armbian OS 社区构建流水线提供以下版本。
 
-- [weekly rolling releases](https://github.com/armbian/community/releases) for build targets without a dedicated maintainer.
+- 为缺少专门维护者的构建目标提供[每周滚动版本](https://github.com/armbian/community/releases)。
 
 ## Armbian Distribution
 <https://github.com/armbian/distribution>
 
-Armbian OS with pre-installed applications:
+预装以下应用的 Armbian OS。
 
 - [HomeAssistant](https://www.home-assistant.io/),
 - [OpenHab](https://www.openhab.org/),
-- [Kali Linux](https://www.kali.org/), 
+- [Kali Linux](https://www.kali.org/),
 - [OpenMediaVault](https://www.openmediavault.org/)

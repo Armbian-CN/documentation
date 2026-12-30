@@ -1,79 +1,79 @@
 ---
-seo_title: "Become an Armbian board maintainer"
-description: "Become an Armbian board maintainer: application steps, requirements and release responsibilities for testing and signing off single-board computer images."
+seo_title: "成为 Armbian 开发板维护者"
+description: "了解成为 Armbian 开发板维护者的申请步骤、条件，以及测试和确认单板计算机镜像可发布的职责。"
 ---
 
-# Become a board maintainer
+# 成为开发板维护者 { #become-a-board-maintainer }
 
-## How to become a maintainer?
+## 如何成为维护者 { #how-to-become-a-maintainer }
 
-If you are interested in being a maintainer please review [Board Support Rules](/contribute/board-support-rules/). Then request to join the [board-maintainers team](https://github.com/orgs/armbian/teams/board-maintainers) and wait for acceptance. See [Requesting access](datacenter.md#requesting-access) for the steps, including the organization membership you need first. Once accepted you will be added to our infrastructure. For this reason we need [additional information](https://www.armbian.com/update-data/) to complete your registration process.
+如果你想担任维护者，请先阅读[开发板支持规则](/contribute/board-support-rules/)。然后申请加入 [board-maintainers 团队](https://github.com/orgs/armbian/teams/board-maintainers)并等待批准。有关步骤和所需组织成员身份，见[申请访问权限](datacenter.md#requesting-access)。申请获批后，你会被加入项目基础设施。项目需要你提供[补充信息](https://www.armbian.com/update-data/)以完成注册。
 
-!!! question "Requirements?"
+!!! question "申请条件"
 
-    - You must have access to the hardware you applied to maintain
-    - You must have a Github ID which should be listed in the documentation
-    - You must have a forums account
-    - You must keep track of the [GitHub issues](https://github.com/armbian) filed for your board
-    - You must make sure [Armbian management](https://www.armbian.com/update-data/) has been informed of all of the above IDs for our documentation
-    - You should know Armbian basics like how to get an Armbian image run on your hardware and do basic debugging, ideally via serial console
-    - Knowledge in development, writing code and so on is optional but welcome
+    - 能使用你申请维护的硬件。
+    - 拥有 GitHub ID，并将其列入文档。
+    - 拥有论坛账号。
+    - 跟踪针对所维护开发板提交的 [GitHub 议题](https://github.com/armbian)。
+    - 确保已向 [Armbian 管理团队](https://www.armbian.com/update-data/)提供上述账号信息，以便纳入文档。
+    - 了解 Armbian 基础知识，例如如何在硬件上运行 Armbian 镜像，以及如何进行基本调试，最好能使用串行控制台。
+    - 欢迎具备开发和编程经验，这些技能是可选的。
 
-## What you get
+## 可用资源 { #what-you-get }
 
-- [**Datacenter access**](datacenter.md) — reach real boards in the Armbian hardware lab over VPN to debug problems, reproduce issues and validate images.
-- [**Member storage**](storage.md) — public SFTP space for sharing test images, packages and customized builds. It comes with Armbian GitHub organization membership.
+- [**数据中心访问权限**](datacenter.md)。可通过 VPN 访问 Armbian 硬件实验室的实体开发板，调试和复现问题，并验证镜像。
+- [**成员存储空间**](storage.md)。用于共享测试镜像、软件包和自定义构建的公共 SFTP 空间。加入 GitHub 上的 Armbian 组织即可使用。
 
-## Expectations
+## 维护职责 { #expectations }
 
-Maintainers must not necessarily be persons with development experience. They act as a intersection between end-users and the development team and serve the developers in best-effort manner. They are encouraged to answer basic/simple user questions (if possible, also best effort) without having to bother the development team. They are allowed to record bugs but are not allowed to escalate bugs. Team leaders do.
+开发经验是可选的。维护者是最终用户与开发团队之间的联络人，应尽力协助开发者。建议在能力范围内直接回答简单的用户问题，减轻开发团队的负担。维护者可以记录缺陷，升级处理由团队负责人负责。
 
-Take note that it is still up to development team's discretion what gets attention since Armbian has to plan carefully how to spend its very limited resources.
+Armbian 的资源有限，开发团队会决定优先处理哪些问题。
 
-- You must participate in release process. Ideally you attend meetings related to releases. On that occasion you are given the chance to point out critical issues with your board.
-- You must sign-off that device has been tested, is stable, and ready for release during release process. This basically means you test images that are getting prepared for release.
+- 必须参与发布流程，建议参加发布会议，并在会上指出开发板的关键问题。
+- 必须测试待发布的镜像，并在发布过程中确认设备已经过测试、运行稳定且可以发布。
 
-!!! question "What are we looking for?"
+!!! question "测试内容"
 
-    - does the board boot to both CLI and Desktop?
-    - is the desktop usable?
-    - does USB work? (at all or partially)
-    - other things such as wireless, audio
+    - 开发板能否启动到命令行和桌面环境？
+    - 桌面环境能否正常使用？
+    - USB 功能是否全部或部分可用？
+    - 无线网络、音频等其他功能是否正常？
 
-If something does not work, this is fine and normal. The important part is that it is documented and we get notified about the issues. Known problems should be filed as a GitHub issue and linked from the board download page. While not required, you should have a build environment set up so you can build images from the latest sources and test them right away. Your feedback, either positive or negative, is very welcome. You are free to add comments to every commit and pull request.
+部分功能出现问题很常见。重要的是记录问题并通知团队。请将已知问题登记为 GitHub 议题，并从开发板下载页面链接过去。建议准备构建环境，以便用最新源码构建镜像并立即测试。欢迎提供正面或负面反馈，也可以对任何提交和拉取请求发表评论。
 
-Ideally you have multiple microSD cards laying around to test regular updates on current releases and nightly without having to re-flash the same card every time to switch between branches.
+最好准备多张 microSD 卡，以便分别测试当前版本的常规更新和夜间构建，切换分支时可以直接换卡，省去重复写入。
 
-Alternatively you can use auto-built images - they are placed at the very end of each board download page under "Rolling releases".
+也可使用自动构建的镜像。它们位于每款开发板下载页面的最下方，在「滚动发布」一栏。
 
-- You must provide "best effort" support in the forum. Do not let that wording intimidate you. This is not a complicated task. Regarding forums this can include things like answering obvious questions (for example by pointing to our documentation, ideally directly to the solution page), let the questioner know that additional information is needed for further debugging (e.g. request "armbianmonitor -u" output) or for upgrade issues, ask if they can recreate the issue with a fresh untouched image from: <https://www.armbian.com/boards>
+- 必须在论坛尽力提供支持。可以回答直接的问题，例如链接到文档中的具体解决方案。需要进一步调试时，请用户提供额外信息，例如 `armbianmonitor -u` 的输出。遇到升级问题，可以请用户尝试在 <https://www.armbian.com/boards> 下载未经修改的全新镜像，确认能否重现。
 
-- You must provide "best effort" support on GitHub — review the issues submitted for your board by Armbian's contributors.
+- 必须在 GitHub 上尽力提供支持，查看 Armbian 贡献者针对该开发板提交的议题。
 
-## During a release
+## 发布期间 { #during-a-release }
 
-Release meetings happen about four times a year, roughly a month before each release (end of February, May, August, November), see the [release model](/releases/release-model/). Attending is optional, but you **must** sign off that your board has been tested and is ready for each release candidate.
+发布会议约每年召开四次，通常在每次发布前约一个月举行。版本在 2 月、5 月、8 月和 11 月底发布，详见[发布模式](/releases/release-model/)。会议可自愿参加，但你**必须**确认你的开发板已通过每个候选版本的测试，可以发布。
 
-## Issue priority
+## 问题优先级 { #issue-priority }
 
-A rough guide when triaging issues filed for your board:
+在初步处理针对开发板提交的问题时，可参考以下分类。
 
-**Low priority** — usually picked up by the community over time:
+**低优先级**。通常会由社区逐步处理。
 
-- Wi-Fi (missing modules, AP mode, …)
+- Wi-Fi（模块缺失、AP 模式等）
 - Bluetooth
 - GPIO, I²C
-- hardware accelerators (crypto, VPU / video)
-- device-tree overlays
+- 硬件加速器（加密运算、VPU 或视频）
+- 设备树覆盖
 
-**High priority** — worth flagging to the team promptly:
+**高优先级**。应尽快告知团队。
 
-- the image does not boot
-- the image or its packages are corrupt
-- SD card or eMMC is not working as expected
+- 镜像无法启动
+- 镜像或软件包损坏
+- SD 卡或 eMMC 工作异常
 
-Collect as much detail as you can (logs, `armbianmonitor -u`, the exact image) before filing, and ask the reporter for anything still missing.
+提交前，请尽量收集日志、`armbianmonitor -u` 的输出、具体使用的镜像等信息，并向报告者补问缺少的细节。
 
-## Losing support status
+## 失去支持资格 { #losing-support-status }
 
-A missed major release results in immediate forfeit of **Armbian Standard support** and demotion to **Community maintained**, unless the Armbian team grants an exemption. See the [Board Support Rules](board-support-rules.md) for the full policy.
+如果错过一次主要版本发布，开发板会立即失去 **Armbian 标准支持**资格，降为**社区维护**，Armbian 团队批准豁免的情况除外。完整政策见[开发板支持规则](board-support-rules.md)。
