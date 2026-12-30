@@ -1,56 +1,56 @@
 ---
-seo_title: "Armbian release model & schedule"
-description: "How Armbian releases: daily and weekly rolling builds, quarterly point releases (Feb/May/Aug/Nov), the release branch and source-freeze process, and version numbering."
+seo_title: "Armbian 发布模式与时间安排"
+description: "了解 Armbian 的每日和每周滚动构建、季度版本发布（2 月、5 月、8 月、11 月）、发布分支和源码冻结流程，以及版本编号规则。"
 ---
 
-# Release model
+# 发布模式 { #release-model }
 
-## Rolling releases
+## 滚动发布 { #rolling-releases }
 
-Armbian provides automated **daily** rolling releases for a [selected set of images](https://github.armbian.com/release-targets/targets-release-nightly.yaml) — the platinum-tier boards plus a manual selection, not every supported target. In addition, **community builds** are produced **weekly** for all [community-maintained boards](https://github.armbian.com/release-targets/targets-release-community-maintained.yaml).
+Armbian **每天**自动为[选定的镜像](https://github.armbian.com/release-targets/targets-release-nightly.yaml)提供滚动发布，覆盖白金级开发板和部分手动选定的目标。此外，所有[社区维护的开发板](https://github.armbian.com/release-targets/targets-release-community-maintained.yaml)都有**每周**生成的**社区构建**。
 
-Images are available on the respective board download pages: <https://www.armbian.com/download>. Armbian also populates its own package repository, so updates are available as an upgrade for existing installations.
+可从各开发板的下载页面获取镜像，入口为 <https://www.armbian.com/download>。Armbian 也会更新自己的软件包仓库，已安装的系统可从仓库升级。
 
-## Point releases
+## 定期版本发布 { #point-releases }
 
-Armbian runs "train"-based point releases: whatever is ready to board the train, does so; whatever is not has to wait for the next one. This makes for predictable, easy-to-plan release cycles, and puts the responsibility on developers to have their features ready on time.
+Armbian 采用「发布列车」模式。准备就绪的改动随本次版本发布，其余改动延至下一次。这使发布周期可以预期和规划，开发者负责按时准备好自己的功能。
 
-Armbian releases quarterly, at the end of **February, May, August, and November** (the offset is because little happens over half of December).
+Armbian 每季度发布一次，时间为 **2 月、5 月、8 月和 11 月**底。这样安排是因为 12 月有半个月的开发活动较少。
 
-## Release cycle
+## 发布周期 { #release-cycle }
 
-Development happens continuously on `main`, which is kept "stable" and "deployable" at all times — the project does not accept "dumps" of code at the end, so **commit early and often**.
+开发持续在 `main` 上进行，始终保持分支稳定、可部署。项目要求开发者**尽早且经常提交**，以免临近发布时集中提交大量代码。
 
-The **release month** itself is spent **stabilizing the software stack**: feature integration winds down and the focus shifts to bug fixes and testing on real hardware across the supported boards. Once the stack is stable, the sources are frozen into a **release branch** and the release images are built and published.
+**发布当月**主要用于**稳定软件栈**。新功能的集成逐渐收尾，工作重点转向修复缺陷，以及在受支持开发板的实际硬件上测试。软件栈稳定后，将源码冻结到**发布分支**，随后构建并发布镜像。
 
-Planning and coordination are not tied to a fixed schedule — they happen **ad hoc**: on [GitHub](https://github.com/armbian/build/issues) (issues, pull requests, release milestones), in the [forum](https://forum.armbian.com/), and in community meetings on [Discord](https://discord.com/invite/armbian), as work lands.
+规划与协调根据工作进展**按需**进行。可以在 [GitHub](https://github.com/armbian/build/issues) 上通过议题、拉取请求、发布里程碑进行沟通，也可以在[论坛](https://forum.armbian.com/)或 [Discord](https://discord.com/invite/armbian) 社区会议上讨论。
 
-## Release branching, versioning and tags
+## 发布分支、版本编号与标签 { #release-branching-versioning-and-tags }
 
-Branches follow this convention:
+分支遵循以下约定。
 
-- **Main branch (`main`)** — primary development. Always "stable" and "deployable"; all tests pass here.
-- **Release branch (e.g. `v26.8`)** — one branch per release, with frozen external sources.
+- **主分支（`main`）**。用于主要开发工作，始终保持稳定、可部署，所有测试都应通过。
+- **发布分支（例如 `v26.8`）**。每个发布版本对应一个分支，外部源码均固定在指定版本。
 
-Each release uses the version format:
+每次发布的版本格式如下。
 
 **`<major>.<minor>.<revision>`**
 
-`<major>.<minor>` is the release **year and month** (e.g. `26.8` for August 2026); `<revision>` is incremented for a fix. Releases are identified by this version number — the animal codename scheme used through `26.2` has been retired. See [releases](/releases/) for the full history.
+`<major>.<minor>` 表示发布的**年份和月份**，例如 `26.8` 表示 2026 年 8 月。`<revision>` 在发布修复时递增。各版本以此编号标识，沿用至 `26.2` 的动物代号已停用。完整的发布历史见[发布说明](/releases/)。
 
-## Cutting a release
+## 执行发布 { #cutting-a-release }
 
-Once the software stack is stable, the release is cut from `main`:
+软件栈稳定后，从 `main` 开始执行发布流程。
 
-1. Create the **release branch** and freeze its external sources:
+1. 创建**发布分支**，冻结该分支引用的外部源码。
 
     ```bash
     ./compile.sh targets
     cp output/info/git_sources.json config/sources/
     ```
 
-    then commit the pinned sources to the build framework.
-2. Tag a **GitHub release** from the release branch. Release notes are generated from the merged pull requests (see [releases](/releases/)); add any extra highlights.
-3. Build and publish the release images, point the Armbian build system at the new release, and update the documentation.
+    然后将已固定版本的源码引用提交到构建框架。
+2. 从发布分支打标签并创建 **GitHub Release**。发布说明根据已合并的拉取请求生成，参见[发布说明](/releases/)，如有其他重点可一并补充。
+3. 构建并发布镜像，将 Armbian 构建系统指向新版本，并更新文档。
 
-A release branch is never merged back to `main`; after release it is maintained only for severe bugs and security vulnerabilities, and only until the next release.
+发布分支永远不会合并回 `main`。每次发布后，该分支只维护严重缺陷和安全漏洞，直至下一版本发布。

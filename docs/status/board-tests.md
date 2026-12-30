@@ -1,53 +1,53 @@
 ---
-title: Tested boards
-seo_title: "Armbian tested boards: automated fleet test results"
-description: "Automated per-board test results from the Armbian autotests fleet — upgrade, reboot, performance, DVFS and network checks across single-board computers."
+title: 受测开发板
+seo_title: "Armbian 受测开发板自动化测试结果"
+description: "查看 Armbian 自动化测试设备集群中各单板计算机的升级、重启、性能、DVFS 和网络测试结果。"
 ---
-# Tested boards
+# 受测开发板 { #tested-boards }
 
-Every board in the Armbian test datacenter runs an automated pipeline — a nightly **upgrade**, a **reboot**, hardware **performance** and **DVFS** checks and a **network** throughput test — before being restored to the stable release. Boards are grouped **failures first**, each with its per-module results, timings and power shown inline; use the table of contents on the right to jump straight to a board. The set is the **current status**: the most recent test of every board.
+Armbian 测试数据中心的每块开发板都会执行自动化流程，依次进行夜间**升级**、**重启**、硬件**性能**与 **DVFS** 检查和**网络**吞吐量测试，然后恢复至稳定版本。**失败的开发板列在前面**，各板型下方显示各模块的结果、耗时和功耗。可以通过右侧目录跳转到相应开发板。此处显示的是每块开发板最近一次的测试结果。
 
-The list is refreshed automatically by the Armbian autotests fleet: a scheduled job reads the fleet's rolling test results and opens a pull request to update this page — the same mechanism used for the [datacenter boards](/status/boards/) and [Wi-Fi performance](/status/wifi-performance/) pages.
+此列表由 Armbian 自动化测试设备集群自动刷新。定时任务会读取滚动测试结果并创建拉取请求更新本页。[数据中心开发板](/status/boards/)和 [Wi-Fi 性能](/status/wifi-performance/)页面也采用同样的机制。
 
-Legend: ✅ pass · ❌ fail · ⏭️ skipped · ➖ not run.
+图例：✅ 通过 · ❌ 失败 · ⏭️ 已跳过 · ➖ 未运行。
 
 <!-- FLEET-START -->
 
-**85** boards — **68** passed, **17** failed. Most recent test of every board; failures first.
+共 **85** 块开发板，**68** 块通过，**17** 块失败。每块板显示最近一次结果，失败项优先。
 
-## ❌ Failed (17)
+## ❌ 失败（17） { #failed-17 }
 
 ### ❌ Banana Pi R4 01
 
-`bananapir4` · **inplace** · image `26.11.0-trunk.174` · 1 ✅ · 1 ❌ · 6 ⏭️
+`bananapir4` · **inplace** · 镜像 `26.11.0-trunk.174` · 1 ✅ · 1 ❌ · 6 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 52 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ❌ | 213 s | power-cycle |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
 
 ### ❌ Cubie A5E 01
 
-`radxa-cubie-a5e` · **inplace** · image `26.11.0-trunk.161` · 1 ✅ · 1 ❌ · 6 ⏭️
+`radxa-cubie-a5e` · **inplace** · 镜像 `26.11.0-trunk.161` · 1 ✅ · 1 ❌ · 6 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 65 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ❌ | 216 s | power-cycle |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
 
-**Power** — min 0.6 W · avg 4.2 W · peak 5.8 W · 235 samples
+**功耗** · 最低 0.6 W · 平均 4.2 W · 峰值 5.8 W · 235 个样本
 
 ```mermaid
 xychart-beta
@@ -59,47 +59,47 @@ xychart-beta
 
 ### ❌ DragonStation 01
 
-`radxa-dragonstation` · **inplace** · image `27.02.0-trunk` · 1 ✅ · 1 ❌ · 6 ⏭️
+`radxa-dragonstation` · **inplace** · 镜像 `27.02.0-trunk` · 1 ✅ · 1 ❌ · 6 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 34 s | nightly · 27.02.0-trunk → 27.02.0-trunk |
 | reboot | ❌ | 201 s | warm |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
 
 ### ❌ Edge2 01
 
-`khadas-edge2` · **inplace** · image `26.11.0-trunk.174` · 0 ✅ · 1 ❌ · 15 ⏭️
+`khadas-edge2` · **inplace** · 镜像 `26.11.0-trunk.174` · 0 ✅ · 1 ❌ · 15 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 15 s | — |
 | reboot | ❌ | 126 s | power-cycle · up 95 s |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
 ### ❌ NanoPi M5 01
 
-`nanopi-m5` · **inplace** · image `26.11.0-trunk.110` · 18 ✅ · 2 ❌ · 2 ⏭️
+`nanopi-m5` · **inplace** · 镜像 `26.11.0-trunk.110` · 18 ✅ · 2 ❌ · 2 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 42 s | nightly · 26.11.0-trunk.128 → 26.11.0-trunk.128 |
 | reboot | ✅ | 48 s | power-cycle · up 23 s |
@@ -118,17 +118,17 @@ xychart-beta
 | kernel-switch | ✅ | 108 s | branch=edge · family=rockchip64 · installed=26.11.0-trunk.128 · boot_image=/boot/vmlinuz-7.3.3-edge-rockchip64 · kernel_before=6.18.62-current-rockchip64 |
 | reboot | ✅ | 85 s | power-cycle · 2/2 boots · up 26 s |
 | hw-performance | ✅ | 156 s | AES 1324 · mem 8800 · disk W None / R None MB/s · None °C · None MHz |
-| dvfs | ➖ | 13 s | no cpufreq |
-| network-iperf | ⏭️ | 32 s | no iperf3 on board |
+| dvfs | ➖ | 13 s | 无 cpufreq |
+| network-iperf | ⏭️ | 32 s | 开发板没有 iperf3 |
 | store-versions | ❌ | 15 s | — |
 | kernel-switch | ❌ | 33 s | branch=vendor · phase=install · dpkg_state=absent |
 | reboot | ✅ | 64 s | power-cycle · up 24 s |
 
 ### ❌ Nanopi M6 V2 01
 
-`friendlyelec-rk3588` · **inplace** · image `26.11.0-trunk.174` · 9 ✅ · 1 ❌ · 12 ⏭️
+`friendlyelec-rk3588` · **inplace** · 镜像 `26.11.0-trunk.174` · 9 ✅ · 1 ❌ · 12 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 34 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 134 s | power-cycle · up 106 s |
@@ -140,20 +140,20 @@ xychart-beta
 | store-versions | ✅ | 4 s | 26.11.0-trunk.174 · 6.1.172-vendor-rk35xx |
 | kernel-switch | ✅ | 123 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=6.1.172-vendor-rk35xx |
 | reboot | ❌ | 328 s | power-cycle · 1/2 boots · up 100 s |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
-**Power** — min 2.2 W · avg 3.5 W · peak 12.1 W · 862 samples
+**功耗** · 最低 2.2 W · 平均 3.5 W · 峰值 12.1 W · 862 个样本
 
 ```mermaid
 xychart-beta
@@ -165,9 +165,9 @@ xychart-beta
 
 ### ❌ NanoPi R76S 01
 
-`nanopi-r76s` · **inplace** · image `26.11.9` · 8 ✅ · 1 ❌ · 7 ⏭️
+`nanopi-r76s` · **inplace** · 镜像 `26.11.9` · 8 ✅ · 1 ❌ · 7 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 17 s | — |
 | reboot | ✅ | 71 s | power-cycle · up 35 s |
@@ -179,14 +179,14 @@ xychart-beta
 | store-versions | ✅ | 4 s | 26.11.9 · 6.1.172-vendor-rk35xx |
 | kernel-switch | ✅ | 129 s | branch=edge · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-7.3.9-edge-rockchip64 · kernel_before=6.1.172-vendor-rk35xx |
 | reboot | ❌ | 639 s | power-cycle · 0/2 boots |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
-**Power** — min 0.6 W · avg 3.8 W · peak 8.5 W · 827 samples
+**功耗** · 最低 0.6 W · 平均 3.8 W · 峰值 8.5 W · 827 个样本
 
 ```mermaid
 xychart-beta
@@ -198,32 +198,32 @@ xychart-beta
 
 ### ❌ Odroid XU4 01
 
-`odroidxu4` · **inplace** · image `26.11.0-trunk.99` · 0 ✅ · 1 ❌ · 15 ⏭️
+`odroidxu4` · **inplace** · 镜像 `26.11.0-trunk.99` · 0 ✅ · 1 ❌ · 15 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 1 s | — |
 | reboot | ❌ | 263 s | power-cycle |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
 ### ❌ Orange Pi One+ 01
 
-`orangepioneplus` · **inplace** · image `26.11.0-trunk.174` · 15 ✅ · 1 ❌ · 0 ⏭️
+`orangepioneplus` · **inplace** · 镜像 `26.11.0-trunk.174` · 15 ✅ · 1 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 62 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 36 s | warm · up 20 s |
@@ -244,32 +244,32 @@ xychart-beta
 
 ### ❌ Orange Pi Prime 01
 
-`orangepiprime` · **inplace** · image `26.11.0-trunk` · 8 ✅ · 1 ❌ · 7 ⏭️
+`orangepiprime` · **inplace** · 镜像 `26.11.0-trunk` · 8 ✅ · 1 ❌ · 7 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 373 s | nightly · 26.11.0-trunk → 26.11.0-trunk.128 |
 | reboot | ✅ | 72 s | power-cycle · up 35 s |
 | kernel-switch | ✅ | 63 s | branch=current · family=sunxi64 · installed=26.11.0-trunk.128 · boot_image=/boot/vmlinuz-6.18.62-current-sunxi64 · kernel_before=6.18.62-current-sunxi64 |
 | reboot | ✅ | 111 s | power-cycle · 2/2 boots · up 33 s |
 | hw-performance | ✅ | 39 s | AES 375 · mem 2100 · disk W 1 / R 23 MB/s · 40.8 °C · None MHz |
-| dvfs | ➖ | 3 s | no cpufreq |
+| dvfs | ➖ | 3 s | 无 cpufreq |
 | network-iperf | ✅ | 73 s | end0 ↑890/↓743 (1GE) · wlan0 ↑25/↓23 (Wi-Fi 4) Mbps |
 | store-versions | ✅ | 6 s | 26.11.0-trunk.128 · 6.18.62-current-sunxi64 |
 | kernel-switch | ✅ | 174 s | branch=edge · family=sunxi64 · installed=26.11.0-trunk.128 · boot_image=/boot/vmlinuz-7.3.3-edge-sunxi64 · kernel_before=6.18.62-current-sunxi64 |
 | reboot | ❌ | 646 s | power-cycle · 0/2 boots |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
 ### ❌ Orange Pi Zero2 01
 
-`orangepizero2` · **inplace** · image `26.11.0-trunk.141` · 15 ✅ · 1 ❌ · 0 ⏭️
+`orangepizero2` · **inplace** · 镜像 `26.11.0-trunk.141` · 15 ✅ · 1 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ❌ | 94 s | nightly · ? → ? |
 | reboot | ✅ | 63 s | power-cycle · up 24 s |
@@ -288,7 +288,7 @@ xychart-beta
 | kernel-switch | ✅ | 167 s | branch=current · family=sunxi64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-sunxi64 · kernel_before=7.3.9-edge-sunxi64 |
 | reboot | ✅ | 60 s | power-cycle · up 25 s |
 
-**Power** — min 1.7 W · avg 3.5 W · peak 4.8 W · 1068 samples
+**功耗** · 最低 1.7 W · 平均 3.5 W · 峰值 4.8 W · 1068 个样本
 
 ```mermaid
 xychart-beta
@@ -300,9 +300,9 @@ xychart-beta
 
 ### ❌ Orange Pi+ 2E 01
 
-`orangepiplus2e` · **inplace** · image `26.11.0-trunk.174` · 8 ✅ · 2 ❌ · 6 ⏭️
+`orangepiplus2e` · **inplace** · 镜像 `26.11.0-trunk.174` · 8 ✅ · 2 ❌ · 6 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 93 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 171 s | power-cycle · up 135 s |
@@ -314,37 +314,37 @@ xychart-beta
 | store-versions | ✅ | 6 s | 26.11.0-trunk.174 · 6.18.68-current-sunxi |
 | kernel-switch | ✅ | 191 s | branch=edge · family=sunxi · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-7.3.9-edge-sunxi · kernel_before=6.18.68-current-sunxi |
 | reboot | ❌ | 317 s | power-cycle · 2/2 boots · up 114 s |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
 ### ❌ Rockpi 4B 01
 
-`rockpi-4b` · **inplace** · image `26.11.0-trunk.110` · 0 ✅ · 1 ❌ · 15 ⏭️
+`rockpi-4b` · **inplace** · 镜像 `26.11.0-trunk.110` · 0 ✅ · 1 ❌ · 15 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 70 s | — |
 | reboot | ❌ | 226 s | power-cycle |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
-**Power** — min 2.7 W · avg 3.5 W · peak 8.2 W · 200 samples
+**功耗** · 最低 2.7 W · 平均 3.5 W · 峰值 8.2 W · 200 个样本
 
 ```mermaid
 xychart-beta
@@ -356,9 +356,9 @@ xychart-beta
 
 ### ❌ Tinker Board 2 01
 
-`tinkerboard-2` · **inplace** · image `26.11.0-trunk.174` · 9 ✅ · 4 ❌ · 3 ⏭️
+`tinkerboard-2` · **inplace** · 镜像 `26.11.0-trunk.174` · 9 ✅ · 4 ❌ · 3 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 49 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 73 s | power-cycle · up 36 s |
@@ -366,18 +366,18 @@ xychart-beta
 | reboot | ✅ | 112 s | power-cycle · 2/2 boots · up 34 s |
 | hw-performance | ✅ | 29 s | AES 680 · mem 4500 · disk W 20 / R 22 MB/s · 43.3 °C · 1416 MHz |
 | dvfs | ✅ | 109 s | ondemand · 408–1416 MHz (peak 1416) |
-| network-iperf | ⏭️ | 20 s | no iperf3 on board |
+| network-iperf | ⏭️ | 20 s | 开发板没有 iperf3 |
 | store-versions | ❌ | 13 s | — |
 | kernel-switch | ❌ | 27 s | branch=edge · phase=install · dpkg_state=absent |
 | reboot | ✅ | 342 s | power-cycle · 1/2 boots · up 32 s |
 | hw-performance | ✅ | 29 s | AES 680 · mem 4500 · disk W 20 / R 22 MB/s · 45 °C · 1416 MHz |
 | dvfs | ➖ | 110 s | ondemand · 408–1416 MHz · no freq read under load |
-| network-iperf | ⏭️ | 20 s | no iperf3 on board |
+| network-iperf | ⏭️ | 20 s | 开发板没有 iperf3 |
 | store-versions | ❌ | 12 s | — |
 | kernel-switch | ❌ | 26 s | branch=current · phase=install · dpkg_state=absent |
 | reboot | ✅ | 77 s | power-cycle · up 33 s |
 
-**Power** — min 0.7 W · avg 5.2 W · peak 7.7 W · 855 samples
+**功耗** · 最低 0.7 W · 平均 5.2 W · 峰值 7.7 W · 855 个样本
 
 ```mermaid
 xychart-beta
@@ -389,20 +389,20 @@ xychart-beta
 
 ### ❌ VIM1S 01
 
-`khadas-vim1s` · **inplace** · image `26.11.0-trunk.174` · 0 ✅ · 1 ❌ · 7 ⏭️
+`khadas-vim1s` · **inplace** · 镜像 `26.11.0-trunk.174` · 0 ✅ · 1 ❌ · 7 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 72 s | — |
 | reboot | ❌ | 160 s | power-cycle · up 110 s |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
 
-**Power** — min 1.1 W · avg 2.1 W · peak 2.9 W · 178 samples
+**功耗** · 最低 1.1 W · 平均 2.1 W · 峰值 2.9 W · 178 个样本
 
 ```mermaid
 xychart-beta
@@ -414,63 +414,63 @@ xychart-beta
 
 ### ❌ VIM3 01
 
-`khadas-vim3` · **inplace** · image `26.11.0-trunk.161` · 3 ✅ · 1 ❌ · 12 ⏭️
+`khadas-vim3` · **inplace** · 镜像 `26.11.0-trunk.161` · 3 ✅ · 1 ❌ · 12 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 34 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 30 s | warm · up 16 s |
 | kernel-switch | ✅ | 74 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
 | reboot | ❌ | 198 s | warm · 0/2 boots |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
 ### ❌ ZERO 3 01
 
-`radxa-zero3` · **inplace** · image `26.5.1` · 2 ✅ · 1 ❌ · 19 ⏭️
+`radxa-zero3` · **inplace** · 镜像 `26.5.1` · 2 ✅ · 1 ❌ · 19 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 35 s | — |
 | reboot | ✅ | 62 s | warm · up 45 s |
 | kernel-switch | ✅ | 502 s | branch=vendor · family=rk35xx · installed=26.8.3 · boot_image=/boot/vmlinuz-6.1.115-vendor-rk35xx · kernel_before=6.18.44-current-rockchip64 |
 | reboot | ❌ | 218 s | warm · 0/2 boots |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
-| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| hw-perf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | dvfs | ⏭️ | — | — |
-| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| net-iperf | ⏭️ | — | 重启或断电重启后开发板未恢复运行 |
 | store-versions | ⏭️ | — | — |
-| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| kernel-switch | ⏭️ | — | 已跳过：重启或断电重启后开发板未恢复运行 |
 | reboot | ⏭️ | — | reboot |
 
-## ✅ Passed (68)
+## ✅ 通过（68） { #passed-68 }
 
 ### ✅ A64 OLinuXino 01
 
-`lime-a64` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`lime-a64` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 102 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 63 s | power-cycle · up 30 s |
@@ -491,9 +491,9 @@ xychart-beta
 
 ### ✅ Banana Pi CM4IO 01
 
-`bananapicm4io` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`bananapicm4io` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 34 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 58 s | power-cycle · up 25 s |
@@ -512,7 +512,7 @@ xychart-beta
 | kernel-switch | ✅ | 135 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
 | reboot | ✅ | 60 s | power-cycle · up 25 s |
 
-**Power** — min 1.9 W · avg 4.9 W · peak 11.2 W · 860 samples
+**功耗** · 最低 1.9 W · 平均 4.9 W · 峰值 11.2 W · 860 个样本
 
 ```mermaid
 xychart-beta
@@ -524,9 +524,9 @@ xychart-beta
 
 ### ✅ Banana Pi M2 Ultra 01
 
-`bananapim2ultra` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`bananapim2ultra` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 96 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 43 s | warm · up 25 s |
@@ -547,9 +547,9 @@ xychart-beta
 
 ### ✅ Banana Pi M2Pro 01
 
-`bananapim2pro` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`bananapim2pro` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 50 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 140 s | power-cycle · up 104 s |
@@ -568,7 +568,7 @@ xychart-beta
 | kernel-switch | ✅ | 96 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
 | reboot | ✅ | 139 s | power-cycle · up 102 s |
 
-**Power** — min 1.4 W · avg 3.0 W · peak 5.2 W · 959 samples
+**功耗** · 最低 1.4 W · 平均 3.0 W · 峰值 5.2 W · 959 个样本
 
 ```mermaid
 xychart-beta
@@ -580,9 +580,9 @@ xychart-beta
 
 ### ✅ Banana Pi M5 01
 
-`bananapim5` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`bananapim5` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 70 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 173 s | warm · up 157 s |
@@ -603,9 +603,9 @@ xychart-beta
 
 ### ✅ Banana Pi M7 01
 
-`bananapim7` · **inplace** · image `26.11.0-trunk.174` · 22 ✅ · 0 ❌ · 0 ⏭️
+`bananapim7` · **inplace** · 镜像 `26.11.0-trunk.174` · 22 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 30 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 47 s | power-cycle · up 15 s |
@@ -630,7 +630,7 @@ xychart-beta
 | kernel-switch | ✅ | 42 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 44 s | power-cycle · up 16 s |
 
-**Power** — min 0.6 W · avg 7.2 W · peak 14.9 W · 794 samples
+**功耗** · 最低 0.6 W · 平均 7.2 W · 峰值 14.9 W · 794 个样本
 
 ```mermaid
 xychart-beta
@@ -642,9 +642,9 @@ xychart-beta
 
 ### ✅ Banana Pi R2 01
 
-`bananapir2` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`bananapir2` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 86 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 71 s | power-cycle · up 35 s |
@@ -663,7 +663,7 @@ xychart-beta
 | kernel-switch | ✅ | 136 s | branch=current · family=mt7623 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-mt7623 · kernel_before=7.2.15-edge-mt7623 |
 | reboot | ✅ | 70 s | power-cycle · up 34 s |
 
-**Power** — min 2.8 W · avg 5.2 W · peak 6.6 W · 855 samples
+**功耗** · 最低 2.8 W · 平均 5.2 W · 峰值 6.6 W · 855 个样本
 
 ```mermaid
 xychart-beta
@@ -675,20 +675,20 @@ xychart-beta
 
 ### ✅ Banana Pi R3 Mini 01
 
-`bananapir3mini` · **inplace** · image `26.11.0-trunk.174` · 7 ✅ · 0 ❌ · 1 ⏭️
+`bananapir3mini` · **inplace** · 镜像 `26.11.0-trunk.174` · 7 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 53 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 69 s | power-cycle · up 37 s |
 | kernel-switch | ✅ | 34 s | branch=current · family=filogic · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-filogic · kernel_before=6.18.68-current-filogic |
 | reboot | ✅ | 107 s | power-cycle · 2/2 boots · up 33 s |
 | hw-performance | ✅ | 15 s | AES 933 · mem 3200 · disk W 689 / R 665 MB/s · 62.4 °C · None MHz |
-| dvfs | ➖ | 2 s | no cpufreq |
+| dvfs | ➖ | 2 s | 无 cpufreq |
 | network-iperf | ✅ | 476 s | eth0 ↑2352/↓2354 (2.5GE) · eth1 ↑2353/↓2271 (2.5GE) · wlan0 ↑44/↓38 (Wi-Fi 6) · wlan1 ↑278/↓99 (Wi-Fi 6) Mbps |
 | store-versions | ✅ | 4 s | 26.11.0-trunk.174 · 6.18.68-current-filogic |
 
-**Power** — min 0.9 W · avg 8.7 W · peak 12.9 W · 452 samples
+**功耗** · 最低 0.9 W · 平均 8.7 W · 峰值 12.9 W · 452 个样本
 
 ```mermaid
 xychart-beta
@@ -700,9 +700,9 @@ xychart-beta
 
 ### ✅ BananaPi BPI-F3 01
 
-`musepipro` · **inplace** · image `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
+`musepipro` · **inplace** · 镜像 `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 66 s | nightly · 26.11.9 → 26.11.9 |
 | reboot | ✅ | 61 s | power-cycle · up 23 s |
@@ -721,7 +721,7 @@ xychart-beta
 | kernel-switch | ✅ | 115 s | branch=current · family=spacemit · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-spacemit · kernel_before=7.4.0-rc7-edge-spacemit |
 | reboot | ✅ | 56 s | power-cycle · up 22 s |
 
-**Power** — min 2.9 W · avg 5.8 W · peak 10.9 W · 922 samples
+**功耗** · 最低 2.9 W · 平均 5.8 W · 峰值 10.9 W · 922 个样本
 
 ```mermaid
 xychart-beta
@@ -733,9 +733,9 @@ xychart-beta
 
 ### ✅ BananaPi BPI-M4-Zero 01
 
-`bananapim4zero` · **inplace** · image `26.11.0-trunk.174` · 4 ✅ · 0 ❌ · 2 ⏭️
+`bananapim4zero` · **inplace** · 镜像 `26.11.0-trunk.174` · 4 ✅ · 0 ❌ · 2 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | — | — |
 | reboot | ⏭️ | — | reboot |
@@ -746,9 +746,9 @@ xychart-beta
 
 ### ✅ BananaPi M4 01
 
-`bananapim4` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`bananapim4` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 69 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 59 s | power-cycle · up 25 s |
@@ -767,7 +767,7 @@ xychart-beta
 | kernel-switch | ✅ | 323 s | branch=current · family=realtek-rtd129x · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-realtek-rtd129x · kernel_before=7.3.9-edge-realtek-rtd129x |
 | reboot | ✅ | 58 s | power-cycle · up 25 s |
 
-**Power** — min 1.5 W · avg 4.0 W · peak 5.8 W · 1337 samples
+**功耗** · 最低 1.5 W · 平均 4.0 W · 峰值 5.8 W · 1337 个样本
 
 ```mermaid
 xychart-beta
@@ -779,9 +779,9 @@ xychart-beta
 
 ### ✅ BananaPi W2 01
 
-`bananapiw2` · **inplace** · image `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
+`bananapiw2` · **inplace** · 镜像 `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 58 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 59 s | power-cycle · up 21 s |
@@ -792,7 +792,7 @@ xychart-beta
 | network-iperf | ✅ | 450 s | eth0 ↑941/↓941 (1GE) · eth1 ↑940/↓942 (1GE) Mbps |
 | store-versions | ✅ | 5 s | 26.11.0-trunk.174 · 6.18.68-current-realtek-rtd129x |
 
-**Power** — min 1.3 W · avg 3.4 W · peak 5.7 W · 597 samples
+**功耗** · 最低 1.3 W · 平均 3.4 W · 峰值 5.7 W · 597 个样本
 
 ```mermaid
 xychart-beta
@@ -804,9 +804,9 @@ xychart-beta
 
 ### ✅ Cix-ACPI 01
 
-`uefi-arm64` · **inplace** · image `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
+`uefi-arm64` · **inplace** · 镜像 `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 25 s | nightly · 26.11.9 → 26.11.9 |
 | reboot | ✅ | 42 s | warm · up 19 s |
@@ -827,9 +827,9 @@ xychart-beta
 
 ### ✅ Cubieboard 1 01
 
-`cubieboard` · **inplace** · image `26.11.0-trunk.174` · 15 ✅ · 0 ❌ · 1 ⏭️
+`cubieboard` · **inplace** · 镜像 `26.11.0-trunk.174` · 15 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 34 s | — |
 | reboot | ✅ | 89 s | power-cycle · up 52 s |
@@ -850,9 +850,9 @@ xychart-beta
 
 ### ✅ Cubieboard 4 01
 
-`cubieboard4` · **inplace** · image `26.11.9` · 4 ✅ · 0 ❌ · 2 ⏭️
+`cubieboard4` · **inplace** · 镜像 `26.11.9` · 4 ✅ · 0 ❌ · 2 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | — | — |
 | reboot | ⏭️ | — | reboot |
@@ -863,9 +863,9 @@ xychart-beta
 
 ### ✅ Cubietruck 01
 
-`cubietruck` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`cubietruck` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 129 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 63 s | warm · up 42 s |
@@ -886,9 +886,9 @@ xychart-beta
 
 ### ✅ Cubox i2eX/i4 01
 
-`cubox-i` · **inplace** · image `26.11.0-trunk.73` · 16 ✅ · 0 ❌ · 0 ⏭️
+`cubox-i` · **inplace** · 镜像 `26.11.0-trunk.73` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 634 s | nightly · 26.11.0-trunk.73 → 26.11.0-trunk.74 |
 | reboot | ✅ | 88 s | power-cycle · up 48 s |
@@ -907,7 +907,7 @@ xychart-beta
 | kernel-switch | ✅ | 280 s | branch=current · family=imx6 · installed=26.11.0-trunk.74 · boot_image=/boot/vmlinuz-6.18.55-current-imx6 · kernel_before=7.1.13-edge-imx6 |
 | reboot | ✅ | 87 s | power-cycle · up 46 s |
 
-**Power** — min 1.8 W · avg 3.0 W · peak 6.1 W · 1937 samples
+**功耗** · 最低 1.8 W · 平均 3.0 W · 峰值 6.1 W · 1937 个样本
 
 ```mermaid
 xychart-beta
@@ -919,9 +919,9 @@ xychart-beta
 
 ### ✅ Dragon Q6A 01
 
-`radxa-dragon-q6a` · **inplace** · image `26.11.0-trunk.122` · 8 ✅ · 0 ❌ · 0 ⏭️
+`radxa-dragon-q6a` · **inplace** · 镜像 `26.11.0-trunk.122` · 8 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 26 s | nightly · 26.11.0-trunk.122 → 26.11.0-trunk.122 |
 | reboot | ✅ | 142 s | power-cycle · up 107 s |
@@ -932,7 +932,7 @@ xychart-beta
 | network-iperf | ✅ | 306 s | enp1s0 ↑941/↓941 (1GE) Mbps |
 | store-versions | ✅ | 4 s | 26.11.0-trunk.122 · 7.0.11-vendor-qcs6490 |
 
-**Power** — min 1.1 W · avg 2.0 W · peak 6.9 W · 625 samples
+**功耗** · 最低 1.1 W · 平均 2.0 W · 峰值 6.9 W · 625 个样本
 
 ```mermaid
 xychart-beta
@@ -944,9 +944,9 @@ xychart-beta
 
 ### ✅ Dragon Q8B 01
 
-`radxa-dragon-q8b` · **inplace** · image `26.11.6` · 7 ✅ · 0 ❌ · 1 ⏭️
+`radxa-dragon-q8b` · **inplace** · 镜像 `26.11.6` · 7 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 7 s | — |
 | reboot | ✅ | 140 s | power-cycle · up 98 s |
@@ -957,7 +957,7 @@ xychart-beta
 | network-iperf | ✅ | 73 s | eth0 ↑2352/↓297 (2.5GE) · eth1 ↑2353/↓2081 (2.5GE) · wlP6p1s0 ↑149/↓125 (Wi-Fi 7) Mbps |
 | store-versions | ✅ | 4 s | 26.11.6 · 7.3.10-edge-sc8280xp |
 
-**Power** — min 0.8 W · avg 8.2 W · peak 23.7 W · 382 samples
+**功耗** · 最低 0.8 W · 平均 8.2 W · 峰值 23.7 W · 382 个样本
 
 ```mermaid
 xychart-beta
@@ -969,9 +969,9 @@ xychart-beta
 
 ### ✅ Espressobin 01
 
-`espressobin` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`espressobin` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 111 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 76 s | power-cycle · up 42 s |
@@ -992,22 +992,22 @@ xychart-beta
 
 ### ✅ Helios4 01
 
-`helios4` · **inplace** · image `26.11.0-trunk.174` · 14 ✅ · 0 ❌ · 2 ⏭️
+`helios4` · **inplace** · 镜像 `26.11.0-trunk.174` · 14 ✅ · 0 ❌ · 2 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 53 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 118 s | warm · up 102 s |
 | kernel-switch | ✅ | 33 s | branch=current · family=mvebu · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-mvebu · kernel_before=6.18.68-current-mvebu |
 | reboot | ✅ | 230 s | warm · 2/2 boots · up 102 s |
 | hw-performance | ✅ | 26 s | AES 43 · mem 3700 · disk W 20 / R 23 MB/s · 62.7 °C · None MHz |
-| dvfs | ➖ | 3 s | no cpufreq |
+| dvfs | ➖ | 3 s | 无 cpufreq |
 | network-iperf | ✅ | 237 s | end1 ↑941/↓941 (1GE) Mbps |
 | store-versions | ✅ | 5 s | 26.11.0-trunk.174 · 6.18.68-current-mvebu |
 | kernel-switch | ✅ | 101 s | branch=edge · family=mvebu · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-7.3.9-edge-mvebu · kernel_before=6.18.68-current-mvebu |
 | reboot | ✅ | 230 s | warm · 2/2 boots · up 101 s |
 | hw-performance | ✅ | 26 s | AES 43 · mem 3700 · disk W 21 / R 23 MB/s · 63.2 °C · None MHz |
-| dvfs | ➖ | 2 s | no cpufreq |
+| dvfs | ➖ | 2 s | 无 cpufreq |
 | network-iperf | ✅ | 61 s | end1 ↑940/↓941 (1GE) Mbps |
 | store-versions | ✅ | 4 s | 26.11.0-trunk.174 · 7.3.9-edge-mvebu |
 | kernel-switch | ✅ | 94 s | branch=current · family=mvebu · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-mvebu · kernel_before=7.3.9-edge-mvebu |
@@ -1015,9 +1015,9 @@ xychart-beta
 
 ### ✅ K3 Pico-ITX 01
 
-`k3picoitx` · **inplace** · image `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
+`k3picoitx` · **inplace** · 镜像 `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 34 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 48 s | power-cycle · up 23 s |
@@ -1030,9 +1030,9 @@ xychart-beta
 
 ### ✅ MusePi Pro 01
 
-`musepipro` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`musepipro` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 84 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 59 s | power-cycle · up 24 s |
@@ -1051,7 +1051,7 @@ xychart-beta
 | kernel-switch | ✅ | 337 s | branch=current · family=spacemit · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-spacemit · kernel_before=7.4.0-rc7-edge-spacemit |
 | reboot | ✅ | 63 s | power-cycle · up 26 s |
 
-**Power** — min 0.8 W · avg 4.0 W · peak 9.0 W · 1293 samples
+**功耗** · 最低 0.8 W · 平均 4.0 W · 峰值 9.0 W · 1293 个样本
 
 ```mermaid
 xychart-beta
@@ -1063,9 +1063,9 @@ xychart-beta
 
 ### ✅ NanoPC T6 Plus 01
 
-`friendlyelec-rk3588` · **inplace** · image `26.11.0-trunk.174` · 22 ✅ · 0 ❌ · 0 ⏭️
+`friendlyelec-rk3588` · **inplace** · 镜像 `26.11.0-trunk.174` · 22 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 31 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 50 s | power-cycle · up 22 s |
@@ -1090,7 +1090,7 @@ xychart-beta
 | kernel-switch | ✅ | 46 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 51 s | power-cycle · up 22 s |
 
-**Power** — min 2.7 W · avg 5.3 W · peak 11.1 W · 793 samples
+**功耗** · 最低 2.7 W · 平均 5.3 W · 峰值 11.1 W · 793 个样本
 
 ```mermaid
 xychart-beta
@@ -1102,20 +1102,20 @@ xychart-beta
 
 ### ✅ NanoPi Fire3 01
 
-`nanopifire3` · **inplace** · image `26.11.0-trunk.174` · 7 ✅ · 0 ❌ · 1 ⏭️
+`nanopifire3` · **inplace** · 镜像 `26.11.0-trunk.174` · 7 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 154 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 87 s | power-cycle · up 46 s |
 | kernel-switch | ✅ | 67 s | branch=edge · family=s5p6818 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-7.3.9-edge-s5p6818 · kernel_before=7.3.9-edge-s5p6818 |
 | reboot | ✅ | 129 s | power-cycle · 2/2 boots · up 41 s |
 | hw-performance | ✅ | 33 s | AES 374 · mem 2000 · disk W 20 / R 22 MB/s · 69 °C · None MHz |
-| dvfs | ➖ | 3 s | no cpufreq |
+| dvfs | ➖ | 3 s | 无 cpufreq |
 | network-iperf | ✅ | 99 s | eth0 ↑94/↓94 (10/100ME) Mbps |
 | store-versions | ✅ | 6 s | 26.11.0-trunk.174 · 7.3.9-edge-s5p6818 |
 
-**Power** — min 2.0 W · avg 2.9 W · peak 3.9 W · 470 samples
+**功耗** · 最低 2.0 W · 平均 2.9 W · 峰值 3.9 W · 470 个样本
 
 ```mermaid
 xychart-beta
@@ -1127,9 +1127,9 @@ xychart-beta
 
 ### ✅ NanoPi K2 01
 
-`nanopik2-s905` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`nanopik2-s905` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 61 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 44 s | warm · up 28 s |
@@ -1150,9 +1150,9 @@ xychart-beta
 
 ### ✅ NanoPi M4 03
 
-`nanopim4` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`nanopim4` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 51 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 58 s | power-cycle · up 19 s |
@@ -1171,7 +1171,7 @@ xychart-beta
 | kernel-switch | ✅ | 142 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 51 s | power-cycle · up 19 s |
 
-**Power** — min 1.7 W · avg 4.4 W · peak 8.9 W · 922 samples
+**功耗** · 最低 1.7 W · 平均 4.4 W · 峰值 8.9 W · 922 个样本
 
 ```mermaid
 xychart-beta
@@ -1183,9 +1183,9 @@ xychart-beta
 
 ### ✅ NanoPi M4V2 01
 
-`nanopim4v2` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`nanopim4v2` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 42 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 51 s | power-cycle · up 19 s |
@@ -1204,7 +1204,7 @@ xychart-beta
 | kernel-switch | ✅ | 76 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 52 s | power-cycle · up 19 s |
 
-**Power** — min 0.8 W · avg 6.0 W · peak 12.2 W · 1063 samples
+**功耗** · 最低 0.8 W · 平均 6.0 W · 峰值 12.2 W · 1063 个样本
 
 ```mermaid
 xychart-beta
@@ -1216,9 +1216,9 @@ xychart-beta
 
 ### ✅ Nanopi M6 01
 
-`friendlyelec-rk3588` · **inplace** · image `26.11.0-trunk.146` · 22 ✅ · 0 ❌ · 0 ⏭️
+`friendlyelec-rk3588` · **inplace** · 镜像 `26.11.0-trunk.146` · 22 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 37 s | nightly · 26.11.0-trunk.159 → 26.11.0-trunk.159 |
 | reboot | ✅ | 56 s | power-cycle · up 19 s |
@@ -1243,7 +1243,7 @@ xychart-beta
 | kernel-switch | ✅ | 72 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.159 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.7-edge-rockchip64 |
 | reboot | ✅ | 58 s | power-cycle · up 22 s |
 
-**Power** — min 0.9 W · avg 2.9 W · peak 9.1 W · 1052 samples
+**功耗** · 最低 0.9 W · 平均 2.9 W · 峰值 9.1 W · 1052 个样本
 
 ```mermaid
 xychart-beta
@@ -1255,9 +1255,9 @@ xychart-beta
 
 ### ✅ NanoPi Neo 2 Black 01
 
-`nanopineo2black` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`nanopineo2black` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 81 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 61 s | power-cycle · up 22 s |
@@ -1276,7 +1276,7 @@ xychart-beta
 | kernel-switch | ✅ | 150 s | branch=current · family=sunxi64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-sunxi64 · kernel_before=7.3.9-edge-sunxi64 |
 | reboot | ✅ | 56 s | power-cycle · up 20 s |
 
-**Power** — min 1.7 W · avg 3.2 W · peak 4.5 W · 806 samples
+**功耗** · 最低 1.7 W · 平均 3.2 W · 峰值 4.5 W · 806 个样本
 
 ```mermaid
 xychart-beta
@@ -1288,9 +1288,9 @@ xychart-beta
 
 ### ✅ NanoPi Neo 3 01
 
-`nanopineo3` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`nanopineo3` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 89 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 66 s | power-cycle · up 29 s |
@@ -1309,7 +1309,7 @@ xychart-beta
 | kernel-switch | ✅ | 176 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 63 s | power-cycle · up 27 s |
 
-**Power** — min 1.7 W · avg 4.5 W · peak 5.7 W · 1079 samples
+**功耗** · 最低 1.7 W · 平均 4.5 W · 峰值 5.7 W · 1079 个样本
 
 ```mermaid
 xychart-beta
@@ -1321,9 +1321,9 @@ xychart-beta
 
 ### ✅ NanoPi R3S LTS 01
 
-`nanopi-r3s-lts` · **inplace** · image `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
+`nanopi-r3s-lts` · **inplace** · 镜像 `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 54 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 50 s | power-cycle · up 16 s |
@@ -1336,9 +1336,9 @@ xychart-beta
 
 ### ✅ NanoPi R6S 01
 
-`nanopi-r6s` · **inplace** · image `26.11.0-trunk.83` · 22 ✅ · 0 ❌ · 0 ⏭️
+`nanopi-r6s` · **inplace** · 镜像 `26.11.0-trunk.83` · 22 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 30 s | nightly · 26.11.0-trunk.83 → 26.11.0-trunk.83 |
 | reboot | ✅ | 43 s | power-cycle · up 15 s |
@@ -1363,7 +1363,7 @@ xychart-beta
 | kernel-switch | ✅ | 45 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 49 s | power-cycle · up 16 s |
 
-**Power** — min 2.0 W · avg 3.8 W · peak 11.1 W · 844 samples
+**功耗** · 最低 2.0 W · 平均 3.8 W · 峰值 11.1 W · 844 个样本
 
 ```mermaid
 xychart-beta
@@ -1375,9 +1375,9 @@ xychart-beta
 
 ### ✅ Odroid C2 01
 
-`odroidc2` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`odroidc2` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 55 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 32 s | warm · up 16 s |
@@ -1398,9 +1398,9 @@ xychart-beta
 
 ### ✅ Odroid C4 01
 
-`odroidc4` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`odroidc4` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 45 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 51 s | power-cycle · up 16 s |
@@ -1421,9 +1421,9 @@ xychart-beta
 
 ### ✅ Odroid M1 01
 
-`odroidm1` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`odroidm1` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 48 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 59 s | power-cycle · up 23 s |
@@ -1442,7 +1442,7 @@ xychart-beta
 | kernel-switch | ✅ | 88 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 61 s | power-cycle · up 23 s |
 
-**Power** — min 2.0 W · avg 5.5 W · peak 11.5 W · 661 samples
+**功耗** · 最低 2.0 W · 平均 5.5 W · 峰值 11.5 W · 661 个样本
 
 ```mermaid
 xychart-beta
@@ -1454,9 +1454,9 @@ xychart-beta
 
 ### ✅ Odroid N2 01
 
-`odroidn2` · **inplace** · image `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
+`odroidn2` · **inplace** · 镜像 `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 93 s | nightly · 26.11.9 → 26.11.9 |
 | reboot | ✅ | 74 s | power-cycle · up 38 s |
@@ -1475,7 +1475,7 @@ xychart-beta
 | kernel-switch | ✅ | 96 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
 | reboot | ✅ | 65 s | power-cycle · up 30 s |
 
-**Power** — min 0.9 W · avg 3.6 W · peak 8.4 W · 711 samples
+**功耗** · 最低 0.9 W · 平均 3.6 W · 峰值 8.4 W · 711 个样本
 
 ```mermaid
 xychart-beta
@@ -1487,9 +1487,9 @@ xychart-beta
 
 ### ✅ Orange Pi 3 01
 
-`orangepi3` · **inplace** · image `26.11.0-trunk.58` · 15 ✅ · 0 ❌ · 1 ⏭️
+`orangepi3` · **inplace** · 镜像 `26.11.0-trunk.58` · 15 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 21 s | — |
 | reboot | ✅ | 67 s | power-cycle · up 33 s |
@@ -1510,9 +1510,9 @@ xychart-beta
 
 ### ✅ Orange Pi 4 02
 
-`orangepi4` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`orangepi4` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 40 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 57 s | power-cycle · up 19 s |
@@ -1531,7 +1531,7 @@ xychart-beta
 | kernel-switch | ✅ | 85 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 48 s | power-cycle · up 18 s |
 
-**Power** — min 0.8 W · avg 6.6 W · peak 13.4 W · 626 samples
+**功耗** · 最低 0.8 W · 平均 6.6 W · 峰值 13.4 W · 626 个样本
 
 ```mermaid
 xychart-beta
@@ -1543,9 +1543,9 @@ xychart-beta
 
 ### ✅ Orange Pi 4 LTS 01
 
-`orangepi4-lts` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`orangepi4-lts` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 40 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 57 s | power-cycle · up 20 s |
@@ -1564,7 +1564,7 @@ xychart-beta
 | kernel-switch | ✅ | 99 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 60 s | power-cycle · up 22 s |
 
-**Power** — min 0.7 W · avg 5.5 W · peak 13.4 W · 706 samples
+**功耗** · 最低 0.7 W · 平均 5.5 W · 峰值 13.4 W · 706 个样本
 
 ```mermaid
 xychart-beta
@@ -1576,9 +1576,9 @@ xychart-beta
 
 ### ✅ Orange Pi 5 01
 
-`orangepi5` · **inplace** · image `26.11.0-trunk.83` · 21 ✅ · 0 ❌ · 1 ⏭️
+`orangepi5` · **inplace** · 镜像 `26.11.0-trunk.83` · 21 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 8 s | — |
 | reboot | ✅ | 58 s | power-cycle · up 22 s |
@@ -1603,7 +1603,7 @@ xychart-beta
 | kernel-switch | ✅ | 82 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.90 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.0-rc6-edge-rockchip64 |
 | reboot | ✅ | 52 s | power-cycle · up 23 s |
 
-**Power** — min 1.5 W · avg 2.8 W · peak 8.6 W · 800 samples
+**功耗** · 最低 1.5 W · 平均 2.8 W · 峰值 8.6 W · 800 个样本
 
 ```mermaid
 xychart-beta
@@ -1615,9 +1615,9 @@ xychart-beta
 
 ### ✅ Orange Pi 5+ 01
 
-`orangepi5-plus` · **inplace** · image `26.11.0-trunk.174` · 22 ✅ · 0 ❌ · 0 ⏭️
+`orangepi5-plus` · **inplace** · 镜像 `26.11.0-trunk.174` · 22 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 33 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 74 s | power-cycle · up 43 s |
@@ -1642,7 +1642,7 @@ xychart-beta
 | kernel-switch | ✅ | 75 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 59 s | power-cycle · up 28 s |
 
-**Power** — min 0.6 W · avg 7.5 W · peak 14.5 W · 724 samples
+**功耗** · 最低 0.6 W · 平均 7.5 W · 峰值 14.5 W · 724 个样本
 
 ```mermaid
 xychart-beta
@@ -1654,9 +1654,9 @@ xychart-beta
 
 ### ✅ Orange Pi Lite 2 01
 
-`orangepilite2` · **inplace** · image `26.11.0-trunk.108` · 16 ✅ · 0 ❌ · 0 ⏭️
+`orangepilite2` · **inplace** · 镜像 `26.11.0-trunk.108` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 306 s | nightly · 26.11.0-trunk.108 → 26.11.0-trunk.110 |
 | reboot | ✅ | 45 s | warm · up 27 s |
@@ -1677,9 +1677,9 @@ xychart-beta
 
 ### ✅ Orange Pi PC + 01
 
-`orangepipcplus` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`orangepipcplus` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 92 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 52 s | warm · up 35 s |
@@ -1700,9 +1700,9 @@ xychart-beta
 
 ### ✅ OrangePi 3 LTS 01
 
-`orangepi3-lts` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`orangepi3-lts` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 54 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 58 s | power-cycle · up 24 s |
@@ -1721,7 +1721,7 @@ xychart-beta
 | kernel-switch | ✅ | 93 s | branch=current · family=sunxi64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-sunxi64 · kernel_before=7.3.9-edge-sunxi64 |
 | reboot | ✅ | 57 s | power-cycle · up 24 s |
 
-**Power** — min 1.2 W · avg 3.4 W · peak 5.2 W · 698 samples
+**功耗** · 最低 1.2 W · 平均 3.4 W · 峰值 5.2 W · 698 个样本
 
 ```mermaid
 xychart-beta
@@ -1733,9 +1733,9 @@ xychart-beta
 
 ### ✅ Quadra 01
 
-`inovato-quadra` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`inovato-quadra` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 56 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 62 s | power-cycle · up 23 s |
@@ -1754,7 +1754,7 @@ xychart-beta
 | kernel-switch | ✅ | 119 s | branch=current · family=sunxi64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-sunxi64 · kernel_before=7.3.9-edge-sunxi64 |
 | reboot | ✅ | 58 s | power-cycle · up 24 s |
 
-**Power** — min 2.2 W · avg 3.8 W · peak 6.0 W · 884 samples
+**功耗** · 最低 2.2 W · 平均 3.8 W · 峰值 6.0 W · 884 个样本
 
 ```mermaid
 xychart-beta
@@ -1766,9 +1766,9 @@ xychart-beta
 
 ### ✅ R58HD 01
 
-`mekotronics-r58hd` · **inplace** · image `26.11.0-trunk.174` · 5 ✅ · 0 ❌ · 1 ⏭️
+`mekotronics-r58hd` · **inplace** · 镜像 `26.11.0-trunk.174` · 5 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 200 s | — |
 | reboot | ✅ | 63 s | power-cycle · up 22 s |
@@ -1777,7 +1777,7 @@ xychart-beta
 | network-iperf | ✅ | 1150 s | end0 ↑941/↓940 (1GE) · enP3p49s0 ↑941/↓938 (1GE) Mbps |
 | store-versions | ✅ | 123 s | 26.11.0-trunk.174 |
 
-**Power** — min 3.4 W · avg 4.7 W · peak 11.7 W · 1271 samples
+**功耗** · 最低 3.4 W · 平均 4.7 W · 峰值 11.7 W · 1271 个样本
 
 ```mermaid
 xychart-beta
@@ -1789,9 +1789,9 @@ xychart-beta
 
 ### ✅ R58S2 01
 
-`mekotronics-r58s2` · **inplace** · image `26.11.0-trunk.174` · 6 ✅ · 0 ❌ · 0 ⏭️
+`mekotronics-r58s2` · **inplace** · 镜像 `26.11.0-trunk.174` · 6 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 29 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 52 s | power-cycle · up 17 s |
@@ -1800,7 +1800,7 @@ xychart-beta
 | network-iperf | ✅ | 146 s | end1 ↑940/↓941 (1GE) · wlan0 ↑33/↓142 (Wi-Fi 5) Mbps |
 | store-versions | ✅ | 4 s | 26.11.0-trunk.174 · 6.1.172-vendor-rk35xx |
 
-**Power** — min 2.3 W · avg 3.4 W · peak 10.5 W · 203 samples
+**功耗** · 最低 2.3 W · 平均 3.4 W · 峰值 10.5 W · 203 个样本
 
 ```mermaid
 xychart-beta
@@ -1812,9 +1812,9 @@ xychart-beta
 
 ### ✅ Raspberry Pi 3B
 
-`rpi4b` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rpi4b` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 113 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 50 s | warm · up 30 s |
@@ -1835,9 +1835,9 @@ xychart-beta
 
 ### ✅ Raspberry Pi 5B
 
-`rpi4b` · **inplace** · image `26.11.4` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rpi4b` · **inplace** · 镜像 `26.11.4` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 21 s | nightly · 26.11.4 → 26.11.4 |
 | reboot | ✅ | 58 s | power-cycle · up 22 s |
@@ -1856,7 +1856,7 @@ xychart-beta
 | kernel-switch | ✅ | 56 s | branch=current · family=bcm2711 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-bcm2711 · kernel_before=7.3.9-edge-bcm2711 |
 | reboot | ✅ | 59 s | power-cycle · up 22 s |
 
-**Power** — min 2.1 W · avg 6.3 W · peak 12.1 W · 485 samples
+**功耗** · 最低 2.1 W · 平均 6.3 W · 峰值 12.1 W · 485 个样本
 
 ```mermaid
 xychart-beta
@@ -1868,9 +1868,9 @@ xychart-beta
 
 ### ✅ Raspberry Pi Zero 2W
 
-`rpi4b` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rpi4b` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 93 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 45 s | warm · up 25 s |
@@ -1891,9 +1891,9 @@ xychart-beta
 
 ### ✅ ROCK 2F 01
 
-`rock-2f` · **inplace** · image `26.11.0-trunk.174` · 7 ✅ · 0 ❌ · 1 ⏭️
+`rock-2f` · **inplace** · 镜像 `26.11.0-trunk.174` · 7 ✅ · 0 ❌ · 1 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ⏭️ | 17 s | — |
 | reboot | ✅ | 12 s | power-cycle |
@@ -1906,9 +1906,9 @@ xychart-beta
 
 ### ✅ Rock 5B 01
 
-`rock-5b` · **inplace** · image `26.11.0-trunk.174` · 21 ✅ · 1 ❌ · 0 ⏭️
+`rock-5b` · **inplace** · 镜像 `26.11.0-trunk.174` · 21 ✅ · 1 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 28 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 138 s | power-cycle · up 105 s |
@@ -1933,7 +1933,7 @@ xychart-beta
 | kernel-switch | ✅ | 77 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 134 s | power-cycle · up 104 s |
 
-**Power** — min 0.8 W · avg 4.7 W · peak 13.7 W · 1212 samples
+**功耗** · 最低 0.8 W · 平均 4.7 W · 峰值 13.7 W · 1212 个样本
 
 ```mermaid
 xychart-beta
@@ -1945,9 +1945,9 @@ xychart-beta
 
 ### ✅ Rock 5B 02
 
-`rock-5b` · **inplace** · image `26.11.0-trunk.174` · 19 ✅ · 3 ❌ · 0 ⏭️
+`rock-5b` · **inplace** · 镜像 `26.11.0-trunk.174` · 19 ✅ · 3 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 24 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 138 s | power-cycle · up 103 s |
@@ -1972,7 +1972,7 @@ xychart-beta
 | kernel-switch | ✅ | 81 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 132 s | power-cycle · up 103 s |
 
-**Power** — min 0.6 W · avg 5.2 W · peak 13.0 W · 1763 samples
+**功耗** · 最低 0.6 W · 平均 5.2 W · 峰值 13.0 W · 1763 个样本
 
 ```mermaid
 xychart-beta
@@ -1984,9 +1984,9 @@ xychart-beta
 
 ### ✅ Rock 5B+ 01
 
-`rock-5b-plus` · **inplace** · image `26.11.0-trunk.135` · 22 ✅ · 0 ❌ · 0 ⏭️
+`rock-5b-plus` · **inplace** · 镜像 `26.11.0-trunk.135` · 22 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 254 s | nightly · 26.11.0-trunk.135 → 26.11.0-trunk.159 |
 | reboot | ✅ | 46 s | power-cycle · up 12 s |
@@ -2011,7 +2011,7 @@ xychart-beta
 | kernel-switch | ✅ | 67 s | branch=vendor · family=rk35xx · installed=26.11.0-trunk.159 · boot_image=/boot/vmlinuz-6.1.172-vendor-rk35xx · kernel_before=7.3.7-edge-rockchip64 |
 | reboot | ✅ | 55 s | power-cycle · up 24 s |
 
-**Power** — min 0.9 W · avg 5.0 W · peak 13.8 W · 675 samples
+**功耗** · 最低 0.9 W · 平均 5.0 W · 峰值 13.8 W · 675 个样本
 
 ```mermaid
 xychart-beta
@@ -2023,9 +2023,9 @@ xychart-beta
 
 ### ✅ Rock 5T 01
 
-`rock-5t` · **inplace** · image `26.11.4` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rock-5t` · **inplace** · 镜像 `26.11.4` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 855 s | nightly · 26.11.4 → 26.11.4 |
 | reboot | ✅ | 69 s | power-cycle · up 35 s |
@@ -2044,7 +2044,7 @@ xychart-beta
 | kernel-switch | ✅ | 304 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 156 s | power-cycle · up 115 s |
 
-**Power** — min 1.9 W · avg 7.7 W · peak 14.5 W · 1341 samples
+**功耗** · 最低 1.9 W · 平均 7.7 W · 峰值 14.5 W · 1341 个样本
 
 ```mermaid
 xychart-beta
@@ -2056,9 +2056,9 @@ xychart-beta
 
 ### ✅ Rockpi 4C 01
 
-`rockpi-4c` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rockpi-4c` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 39 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 85 s | power-cycle · up 47 s |
@@ -2077,7 +2077,7 @@ xychart-beta
 | kernel-switch | ✅ | 85 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 79 s | power-cycle · up 48 s |
 
-**Power** — min 1.5 W · avg 6.4 W · peak 12.5 W · 738 samples
+**功耗** · 最低 1.5 W · 平均 6.4 W · 峰值 12.5 W · 738 个样本
 
 ```mermaid
 xychart-beta
@@ -2089,9 +2089,9 @@ xychart-beta
 
 ### ✅ Rockpi E 01
 
-`rockpi-e` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rockpi-e` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 60 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 53 s | power-cycle · up 25 s |
@@ -2112,9 +2112,9 @@ xychart-beta
 
 ### ✅ Rockpi S 01
 
-`rockpi-s` · **inplace** · image `26.11.0-trunk.174` · 15 ✅ · 1 ❌ · 0 ⏭️
+`rockpi-s` · **inplace** · 镜像 `26.11.0-trunk.174` · 15 ✅ · 1 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 118 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 68 s | power-cycle · up 31 s |
@@ -2133,7 +2133,7 @@ xychart-beta
 | kernel-switch | ✅ | 249 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 71 s | power-cycle · up 32 s |
 
-**Power** — min 1.0 W · avg 1.5 W · peak 3.5 W · 1164 samples
+**功耗** · 最低 1.0 W · 平均 1.5 W · 峰值 3.5 W · 1164 个样本
 
 ```mermaid
 xychart-beta
@@ -2145,9 +2145,9 @@ xychart-beta
 
 ### ✅ RockPro 64 01
 
-`rockpro64` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`rockpro64` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 40 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 65 s | power-cycle · up 28 s |
@@ -2166,7 +2166,7 @@ xychart-beta
 | kernel-switch | ✅ | 103 s | branch=current · family=rockchip64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip64 · kernel_before=7.3.9-edge-rockchip64 |
 | reboot | ✅ | 111 s | power-cycle · up 74 s |
 
-**Power** — min 1.2 W · avg 4.7 W · peak 9.9 W · 739 samples
+**功耗** · 最低 1.2 W · 平均 4.7 W · 峰值 9.9 W · 739 个样本
 
 ```mermaid
 xychart-beta
@@ -2178,9 +2178,9 @@ xychart-beta
 
 ### ✅ Tinker Board 01
 
-`tinkerboard` · **inplace** · image `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
+`tinkerboard` · **inplace** · 镜像 `26.11.9` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 39 s | nightly · 26.11.9 → 26.11.9 |
 | reboot | ✅ | 68 s | power-cycle · up 31 s |
@@ -2199,7 +2199,7 @@ xychart-beta
 | kernel-switch | ✅ | 67 s | branch=current · family=rockchip · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-rockchip · kernel_before=7.4.0-rc7-edge-rockchip |
 | reboot | ✅ | 60 s | power-cycle · up 30 s |
 
-**Power** — min 1.4 W · avg 3.7 W · peak 8.7 W · 611 samples
+**功耗** · 最低 1.4 W · 平均 3.7 W · 峰值 8.7 W · 611 个样本
 
 ```mermaid
 xychart-beta
@@ -2211,9 +2211,9 @@ xychart-beta
 
 ### ✅ Udoo 01
 
-`udoo` · **inplace** · image `26.11.0-trunk.72` · 16 ✅ · 0 ❌ · 0 ⏭️
+`udoo` · **inplace** · 镜像 `26.11.0-trunk.72` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 149 s | nightly · 26.11.0-trunk.72 → 26.11.0-trunk.72 |
 | reboot | ✅ | 76 s | power-cycle · up 34 s |
@@ -2232,7 +2232,7 @@ xychart-beta
 | kernel-switch | ✅ | 1062 s | branch=current · family=imx6 · installed=26.11.0-trunk.72 · boot_image=/boot/vmlinuz-6.18.55-current-imx6 · kernel_before=7.1.13-edge-imx6 |
 | reboot | ✅ | 90 s | power-cycle · up 35 s |
 
-**Power** — min 1.3 W · avg 5.5 W · peak 8.5 W · 2467 samples
+**功耗** · 最低 1.3 W · 平均 5.5 W · 峰值 8.5 W · 2467 个样本
 
 ```mermaid
 xychart-beta
@@ -2244,9 +2244,9 @@ xychart-beta
 
 ### ✅ UEFI x86 01
 
-`uefi-x86` · **inplace** · image `26.11.0-trunk.174` · 14 ✅ · 0 ❌ · 2 ⏭️
+`uefi-x86` · **inplace** · 镜像 `26.11.0-trunk.174` · 14 ✅ · 0 ❌ · 2 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 55 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 96 s | power-cycle · up 57 s |
@@ -2265,7 +2265,7 @@ xychart-beta
 | kernel-switch | ✅ | 200 s | branch=current · family=x86 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-x86 · kernel_before=7.3.9-edge-x86 |
 | reboot | ✅ | 96 s | power-cycle · up 58 s |
 
-**Power** — min 2.0 W · avg 4.0 W · peak 7.8 W · 937 samples
+**功耗** · 最低 2.0 W · 平均 4.0 W · 峰值 7.8 W · 937 个样本
 
 ```mermaid
 xychart-beta
@@ -2277,9 +2277,9 @@ xychart-beta
 
 ### ✅ UNO Q 01
 
-`arduino-uno-q` · **inplace** · image `26.11.9` · 8 ✅ · 0 ❌ · 0 ⏭️
+`arduino-uno-q` · **inplace** · 镜像 `26.11.9` · 8 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 69 s | nightly · 26.11.9 → 26.11.9 |
 | reboot | ✅ | 74 s | power-cycle · up 39 s |
@@ -2292,9 +2292,9 @@ xychart-beta
 
 ### ✅ VIM1 01
 
-`khadas-vim1` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`khadas-vim1` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 69 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 84 s | power-cycle · up 50 s |
@@ -2313,7 +2313,7 @@ xychart-beta
 | kernel-switch | ✅ | 158 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
 | reboot | ✅ | 75 s | power-cycle · up 36 s |
 
-**Power** — min 1.3 W · avg 2.2 W · peak 3.6 W · 968 samples
+**功耗** · 最低 1.3 W · 平均 2.2 W · 峰值 3.6 W · 968 个样本
 
 ```mermaid
 xychart-beta
@@ -2325,9 +2325,9 @@ xychart-beta
 
 ### ✅ VIM2 01
 
-`khadas-vim2` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`khadas-vim2` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 73 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 50 s | warm · up 24 s |
@@ -2348,9 +2348,9 @@ xychart-beta
 
 ### ✅ VIM4 01
 
-`khadas-vim4` · **inplace** · image `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
+`khadas-vim4` · **inplace** · 镜像 `26.11.0-trunk.174` · 8 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 39 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 60 s | power-cycle · up 23 s |
@@ -2361,7 +2361,7 @@ xychart-beta
 | network-iperf | ✅ | 269 s | eth0 ↑939/↓941 (1GE) · wlan0 ↑360/↓224 (Wi-Fi 5) Mbps |
 | store-versions | ✅ | 4 s | 26.11.0-trunk.174 · 7.3.9-edge-meson-s4t7 |
 
-**Power** — min 1.8 W · avg 4.4 W · peak 9.2 W · 409 samples
+**功耗** · 最低 1.8 W · 平均 4.4 W · 峰值 9.2 W · 409 个样本
 
 ```mermaid
 xychart-beta
@@ -2373,9 +2373,9 @@ xychart-beta
 
 ### ✅ ZeroPi 01
 
-`zeropi` · **inplace** · image `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
+`zeropi` · **inplace** · 镜像 `26.11.0-trunk.174` · 16 ✅ · 0 ❌ · 0 ⏭️
 
-| Module | Status | Time | Detail |
+| 模块 | 状态 | 耗时 | 详情 |
 |:--|:--:|--:|:--|
 | upgrade | ✅ | 92 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
 | reboot | ✅ | 61 s | power-cycle · up 25 s |
@@ -2394,7 +2394,7 @@ xychart-beta
 | kernel-switch | ✅ | 169 s | branch=current · family=sunxi · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-sunxi · kernel_before=7.3.9-edge-sunxi |
 | reboot | ✅ | 60 s | power-cycle · up 24 s |
 
-**Power** — min 1.2 W · avg 2.2 W · peak 3.4 W · 802 samples
+**功耗** · 最低 1.2 W · 平均 2.2 W · 峰值 3.4 W · 802 个样本
 
 ```mermaid
 xychart-beta

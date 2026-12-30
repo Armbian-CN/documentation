@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **126** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **55** 篇。
+共 **181** 篇，未开始 **116** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **65** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -95,8 +95,8 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/releases/index.md) | Armbian releases | 发布说明 | 未开始 | — | — | `7078ced` | — |
-| [`release-model.md`](docs/releases/release-model.md) | Release model | 发布模式 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/releases/index.md) | Armbian releases | 发布说明 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对版本、发布日期、摘要和历史发布说明链接；构建及预览通过。 |
+| [`release-model.md`](docs/releases/release-model.md) | Release model | 发布模式 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对滚动发布目标、季度安排、分支和发布步骤；保留原命令，未执行发布。 |
 
 ---
 
@@ -353,14 +353,14 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/status/index.md) | Project status | 概览 | 未开始 | — | — | `7078ced` | — |
-| [`wifi-performance.md`](docs/status/wifi-performance.md) | Wi-Fi performance | Wi-Fi 性能 | 未开始 | — | — | `7078ced` | — |
-| [`board-tests.md`](docs/status/board-tests.md) | Tested boards | 已测试的开发板 | 未开始 | — | — | `7078ced` | — |
-| [`boards.md`](docs/status/boards.md) | Datacenter boards | 数据中心开发板 | 未开始 | — | — | `7078ced` | — |
-| [`mirrors.md`](docs/status/mirrors.md) | Mirrors | 镜像站 | 未开始 | — | — | `7078ced` | — |
-| [`download-images.md`](docs/status/download-images.md) | Download images | 镜像下载 | 未开始 | — | — | `7078ced` | — |
-| [`package-repository.md`](docs/status/package-repository.md) | Package repository | 软件包仓库 | 未开始 | — | — | `7078ced` | — |
-| [`build-machinery.md`](docs/status/build-machinery.md) | Build machinery | 构建基础设施 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/status/index.md) | Project status | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 对照上游校对报告说明及卡片链接；构建及预览通过。 |
+| [`wifi-performance.md`](docs/status/wifi-performance.md) | Wi-Fi performance | Wi-Fi 性能 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对测试步骤、方向、单位与测量数据；未重跑吞吐量测试。 |
+| [`board-tests.md`](docs/status/board-tests.md) | Tested boards | 已测试的开发板 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对测试图例、板型、表格数值与功耗图数据；测试结果沿用上游快照，未重跑。 |
+| [`boards.md`](docs/status/boards.md) | Datacenter boards | 数据中心开发板 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对清单说明、状态数量、板型和表格行；沿用上游快照，未重新扫描。 |
+| [`mirrors.md`](docs/status/mirrors.md) | Mirrors | 镜像站 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对分发流程、各站点地址和服务标记；未实测镜像站性能。 |
+| [`download-images.md`](docs/status/download-images.md) | Download images | 镜像下载 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对镜像渠道、版本、异常分类及计数；沿用上游快照，未重新抓取。 |
+| [`package-repository.md`](docs/status/package-repository.md) | Package repository | 软件包仓库 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对发行套件、内核版本、表格及头文件包异常；沿用上游快照，未重新查询仓库。 |
+| [`build-machinery.md`](docs/status/build-machinery.md) | Build machinery | 构建基础设施 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 核对按需启动说明、服务器标识及容量；沿用上游快照，未验证在线状态。 |
 
 ---
 

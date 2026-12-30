@@ -1,23 +1,20 @@
 ---
-title: Package repository
-seo_title: "Armbian apt repository status: package & kernel versions"
-description: "Live status of apt.armbian.com — package and kernel versions per suite, which kernel families lag the current release, and where linux-headers are missing or mismatched."
+title: 软件包仓库
+seo_title: "Armbian apt 仓库状态：软件包与内核版本"
+description: "查看 apt.armbian.com 的状态，包括各发行套件的软件包和内核版本、落后的内核系列，以及 linux-headers 缺失或版本不匹配的情况。"
 ---
-# Package repository
+# 软件包仓库 { #package-repository }
 
-This page tracks what [`apt.armbian.com`](https://apt.armbian.com) is serving:
-the current Armbian version per suite, the kernel version each family ships,
-which families have **drifted** behind the release, and where a
-`linux-image` is missing its matching `linux-headers`.
+本页跟踪 [`apt.armbian.com`](https://apt.armbian.com) 提供的内容，包括各发行套件当前的 Armbian 版本、各内核系列发布的内核版本、落后于当前发布版本的内核系列，以及缺少对应 `linux-headers` 的 `linux-image`。
 
 <!-- apt-status:start -->
-## Armbian apt repository status
+## Armbian apt 仓库状态 { #armbian-apt-repository-status }
 
-_Generated 2026-12-30 13:24 UTC from [`https://apt.armbian.com`](https://apt.armbian.com) — component `main`, architecture `arm64`._
+_数据来自 [`https://apt.armbian.com`](https://apt.armbian.com)，生成时间为 2026-12-30 13:24 UTC，组件为 `main`，架构为 `arm64`。_
 
-### Suites
+### 发行套件 { #suites }
 
-| Suite | Codename | Updated | Packages | Latest Armbian version |
+| 发行套件 | 代号 | 更新时间 | 软件包数 | 最新 Armbian 版本 |
 |:------|:---------|:--------|--------:|----------------------:|
 | `bookworm` | bookworm | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
 | `trixie` | trixie | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
@@ -25,28 +22,28 @@ _Generated 2026-12-30 13:24 UTC from [`https://apt.armbian.com`](https://apt.arm
 | `jammy` | jammy | Sat, 26 Dec 2026 | 2631 | `26.11.6` |
 | `noble` | noble | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
 
-### Core package versions
+### 核心软件包版本 { #core-package-versions }
 
-Armbian's own base packages (component `main`) — identical across all suites.
+Armbian 自有的基础软件包位于 `main` 组件中，在各发行套件中的版本相同。
 
-| Package | Version |
+| 软件包 | 版本 |
 |:--------|--------:|
 | `armbian-firmware` | `26.11.6` |
 | `armbian-firmware-full` | `26.11.6` |
 | `armbian-zsh` | `26.8.1` |
 | `armbian-plymouth-theme` | `26.11.10` |
 
-> ⚠️ **Header mismatch:** 2 kernel families have `linux-headers` missing or at a different version than `linux-image` — see the Kernel families table below.
+> ⚠️ **内核头文件包不匹配**。有 2 个内核系列的 `linux-headers` 缺失，或其版本与 `linux-image` 不同。详见下方的内核系列表格。
 
-### Kernel families
+### 内核系列 { #kernel-families }
 
-Newest kernel published per family, with its Linux kernel version. The current release line is `26.11.10`; families below it were not rebuilt for it.
+下表列出各系列最新发布的内核及其 Linux 内核版本。当前发布版本为 `26.11.10`，低于此版本的系列未随该版本重新构建。
 
-**54 of 100 families behind `26.11.10`.** **2 with header mismatches.**
+**100 个内核系列中有 54 个落后于 `26.11.10`，其中有 2 个内核头文件包不匹配。**
 
-#### Current
+#### 版本最新 { #current }
 
-| Kernel package | Kernel | Armbian version | Headers |
+| 内核软件包 | 内核版本 | Armbian 版本 | 内核头文件包 |
 |:---------------|:-------|----------------:|:-------:|
 | `linux-image-current-agilex5` | `6.18.2` | `26.11.10` | ✅ |
 | `linux-image-cloud-arm64` | `6.18.70` | `26.11.10` | ✅ |
@@ -95,9 +92,9 @@ Newest kernel published per family, with its Linux kernel version. The current r
 | `linux-image-current-uefi-arm64-dt` | `6.18.70` | `26.11.10` | ✅ |
 | `linux-image-edge-uefi-arm64-dt` | `7.3.10` | `26.11.10` | ✅ |
 
-#### Behind `26.11.10`
+#### 落后于 `26.11.10` { #behind-261110 }
 
-| Kernel package | Kernel | Armbian version | Headers |
+| 内核软件包 | 内核版本 | Armbian 版本 | 内核头文件包 |
 |:---------------|:-------|----------------:|:-------:|
 | `linux-image-legacy-arm64` | `6.12.121` | `26.11.6` | ✅ |
 | `linux-image-sc8280xp-arm64` | `7.0.10` | `26.5.1` | ✅ |
@@ -154,8 +151,8 @@ Newest kernel published per family, with its Linux kernel version. The current r
 | `linux-image-current-wsl2-arm64` | `6.1.158` | `25.11.2` | ✅ |
 | `linux-image-edge-wsl2-arm64` | `6.6.116` | `25.11.2` | ✅ |
 
-### External packages
+### 外部软件包 { #external-packages }
 
-Third-party and source-built packages: see [external.armbian.com](https://external.armbian.com/).
+第三方软件包和从源码构建的软件包见 [external.armbian.com](https://external.armbian.com/)。
 
 <!-- apt-status:end -->

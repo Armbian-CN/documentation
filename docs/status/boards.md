@@ -1,25 +1,21 @@
 ---
-title: Datacenter boards
-seo_title: "Armbian datacenter boards: fleet inventory & status"
-description: "The boards in the Armbian test datacenter — which are operational or broken — reconciled automatically from the datacenter inventory."
+title: 数据中心开发板
+seo_title: "Armbian 数据中心开发板清单与状态"
+description: "查看 Armbian 测试数据中心内正常运行和发生故障的开发板。状态根据数据中心资产清单自动更新。"
 ---
-# Datacenter boards
+# 数据中心开发板 { #datacenter-boards }
 
-The boards in the Armbian [test datacenter](/contribute/datacenter/). This
-inventory is refreshed by the reconcile action (`Inventory: scan & reconcile`
-in the autotests repo): it scans the datacenter and opens a pull request to
-update the table — the same mechanism behind the
-[Wi-Fi performance](wifi-performance.md) results.
+本页列出 Armbian [测试数据中心](/contribute/datacenter/)的开发板。自动化测试仓库中的 `Inventory: scan & reconcile` 工作流会扫描数据中心，并创建拉取请求更新此表。[Wi-Fi 性能](wifi-performance.md)结果也采用同样的更新机制。
 
 <!-- BOARDS-START -->
 
-**83** boards — **78** operational, **5** broken.
+共 **83** 块开发板，其中 **78** 块运行正常、**5** 块发生故障。
 
-Reconcile made: 2026-12-29 15:51 UTC
+清单核对时间：2026-12-29 15:51 UTC
 
-**Operational**
+**运行正常**
 
-| Board | IP address | Boot | Link | Switch |
+| 开发板 | IP 地址 | 启动 | 网络链路 | 交换机 |
 |:--|:--|:--|--:|:--|
 | A64 OLinuXino 01 | 10.0.50.78 | local | 1 GbE | TP-Link SG3428X (13) |
 | Banana Pi CM4IO 01 | 10.0.50.64 | local | 1 GbE | Netgear S3300 (41) |
@@ -100,9 +96,9 @@ Reconcile made: 2026-12-29 15:51 UTC
 | ZERO 3 01 | 10.0.20.185 | local | Wi-Fi 6 | Zyxel NWA130BE |
 | ZeroPi 01 | 10.0.50.57 | local | 1 GbE | Aruba 2540 (36) |
 
-**Broken**
+**故障**
 
-| Board | IP address | Boot | Link | Switch |
+| 开发板 | IP 地址 | 启动 | 网络链路 | 交换机 |
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
 | Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
