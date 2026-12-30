@@ -1,58 +1,40 @@
 ---
-seo_title: "Armbian ccache-remote extension for faster builds"
-description: "Armbian ccache-remote extension: share a remote ccache across build hosts using Redis or HTTP WebDAV to speed up repeated kernel and U-Boot compilation."
+seo_title: "Armbian ccache-remote 扩展：共享编译缓存"
+description: "通过 Redis 或 HTTP WebDAV 在构建主机之间共享 ccache，加快内核和 U-Boot 的重复编译。"
 ---
 
-# Extension: ccache-remote
+# 扩展：ccache-remote { #extension-ccache-remote }
 
-[ccache](https://ccache.dev/) significantly speeds up repeated kernel and
-U-Boot builds by caching compiled objects. By default, each build host has
-its own local cache. This extension adds a **shared remote cache** so that
-multiple build machines (or a CI server and a developer workstation) can all
-benefit from objects already compiled by someone else.
+[ccache](https://ccache.dev/) 缓存编译对象，可加快内核和 U-Boot 的重复构建。默认每台主机各用一份本地缓存。此扩展提供共享远程缓存，可让多台构建机、CI 服务器和开发者工作站复用此前编译的对象。
 
-Typical scenarios:
+适用场景：
 
-- A home lab with several SBCs used as build hosts — first build populates
-  the cache, subsequent builds on other machines hit it.
-- A CI server and developer laptops sharing one cache server so that a
-  developer rarely needs to compile from scratch after CI has run.
-- A single machine where the local cache was lost (disk wiped) but the
-  remote cache is still warm.
+- 在家庭实验室里使用多块单板计算机构建。第一台机器写入缓存，其他机器之后可复用。
+- CI 服务器和开发者的笔记本共用一个缓存，开发者可复用 CI 编译的对象。
+- 主机磁盘被清空，本地缓存丢失，但远程缓存仍可用。
 
-The extension supports two backends:
+扩展支持两种后端：
 
-- **Redis** — lower latency, recommended for fast local networks. Cache lives
-  entirely in RAM on the server, so capacity is limited by available memory.
-- **HTTP/WebDAV** (nginx) — somewhat slower, but stores cache on disk. Can
-  be orders of magnitude larger than a RAM-backed Redis instance, making it
-  a better choice when cache size matters more than speed.
+- **Redis**：延迟较低，适用于高速局域网。缓存驻留在服务器内存中，容量受可用内存限制。
+- **HTTP/WebDAV**（nginx）：延迟略高，但缓存存放在磁盘，可以提供远大于内存的容量。适合容量优先的场景。
 
-### Auto-discovery vs. explicit configuration
+### 自动发现和手动配置 { #auto-discovery-vs-explicit-configuration }
 
-The simplest deployment uses **Avahi (DNS-SD)**. Once the cache server is
-set up and publishing its service, and Avahi is installed on all build hosts,
-enabling the extension is all that is needed — no URL configuration required.
+最简单的部署方式是 **Avahi（DNS-SD）**。服务器发布缓存服务，且各构建主机已安装 Avahi 后，只需启用扩展即可，无需填写 URL。
 
-If Avahi is not available or not desirable, the server URL must be provided
-explicitly via `CCACHE_REMOTE_STORAGE`, or for remote servers via
-`CCACHE_REMOTE_DOMAIN` (DNS SRV). See [Parameters](#parameters) below.
+如果不能或不准备使用 Avahi，请通过 `CCACHE_REMOTE_STORAGE` 指定服务器 URL。远程服务器也可用 `CCACHE_REMOTE_DOMAIN` 进行 DNS SRV 查询。参见[参数](#parameters)。
 
-The extension automatically enables the
-[`ccache`](../switches/performance.md#ccache) extension, sets
-`PRIVATE_CCACHE=yes` and handles all ccache configuration including Docker
-pass-through.
+此扩展会自动启用 [`ccache`](../switches/performance.md#ccache)，设置 `PRIVATE_CCACHE=yes` 并负责 ccache 配置，包括将设置传入 Docker 容器。
 
-## Quick start
+## 快速开始 { #quick-start }
 
-If a cache server is already running on the local network and advertising
-itself via DNS-SD (Avahi), no configuration is needed:
+如果局域网内的缓存服务器已经在运行，并通过 DNS-SD（Avahi）发布服务，可以直接启用扩展：
 
 ```bash
 ./compile.sh BOARD=<board> BRANCH=<branch> ENABLE_EXTENSIONS="ccache-remote"
 ```
 
-With an explicit Redis server:
+显式指定 Redis 服务器：
 
 ```bash
 ./compile.sh BOARD=<board> BRANCH=<branch> \
@@ -60,7 +42,7 @@ With an explicit Redis server:
   CCACHE_REMOTE_STORAGE="redis://192.168.1.65:6379"
 ```
 
-With an explicit HTTP/WebDAV server:
+显式指定 HTTP/WebDAV 服务器：
 
 ```bash
 ./compile.sh BOARD=<board> BRANCH=<branch> \
@@ -68,7 +50,7 @@ With an explicit HTTP/WebDAV server:
   CCACHE_REMOTE_STORAGE="http://192.168.1.65:8088/ccache/"
 ```
 
-To enable permanently from a userconfig file:
+通过用户配置文件持续启用：
 
 ```bash
 enable_extension "ccache-remote"
@@ -76,47 +58,45 @@ enable_extension "ccache-remote"
 # CCACHE_REMOTE_STORAGE="redis://192.168.1.65:6379"
 ```
 
-## Requirements
+## 要求 { #requirements }
 
-- **ccache**: version 4.4 or newer (for remote storage support).
-- **Redis backend**: Redis server accessible from the build host.
-- **HTTP backend**: nginx with WebDAV module (`nginx-extras`).
-- **Auto-discovery**: `avahi-browse` (package `avahi-utils`) on the build host.
+- **ccache**：版本 4.4 或更新，需支持远程存储。
+- **Redis 后端**：构建主机能够访问 Redis 服务器。
+- **HTTP 后端**：带 WebDAV 模块的 nginx（`nginx-extras`）。
+- **自动发现**：构建主机上有 `avahi-browse`（由 `avahi-utils` 提供）。
 
-## Parameters
+## 参数 { #parameters }
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 |---|---|---|
-| **`CCACHE_REMOTE_STORAGE`** | _(empty)_ | Remote storage URL. If not set, auto-discovery is attempted. |
-| **`CCACHE_REMOTE_DOMAIN`** | _(empty)_ | Domain for DNS SRV discovery (e.g. `example.com`). |
-| **`CCACHE_REMOTE_ONLY`** | `no` | Set to `yes` to disable local cache and use only remote storage (saves local disk space). |
-| **`CCACHE_REDIS_CONNECT_TIMEOUT`** | `500` | Redis connection timeout in milliseconds. |
-| **`CCACHE_READONLY`** | _(empty)_ | Set to any value to use cache read-only (don't write new entries). |
-| **`CCACHE_RECACHE`** | _(empty)_ | Recompile everything and update cache (bypass existing entries). |
-| **`CCACHE_RESHARE`** | _(empty)_ | Push existing local cache entries to remote storage. |
-| **`CCACHE_MAXSIZE`** | _(empty)_ | Maximum local cache size (e.g. `10G`). |
-| **`CCACHE_NAMESPACE`** | _(empty)_ | Namespace for cache isolation between projects or branches. |
-| **`CCACHE_DISABLE`** | _(empty)_ | Set to any value to disable ccache completely. |
+| **`CCACHE_REMOTE_STORAGE`** | 空 | 远程存储 URL，未设置时尝试自动发现。 |
+| **`CCACHE_REMOTE_DOMAIN`** | 空 | 用于 DNS SRV 发现的域名，例如 `example.com`。 |
+| **`CCACHE_REMOTE_ONLY`** | `no` | 设为 `yes` 时关闭本地缓存，仅使用远程存储，以节省磁盘空间。 |
+| **`CCACHE_REDIS_CONNECT_TIMEOUT`** | `500` | Redis 连接超时，单位为毫秒。 |
+| **`CCACHE_READONLY`** | 空 | 设为任意非空值时只读取缓存，不写入新条目。 |
+| **`CCACHE_RECACHE`** | 空 | 重新编译并更新缓存，不复用已有缓存条目。 |
+| **`CCACHE_RESHARE`** | 空 | 将已有的本地缓存条目推送到远程存储。 |
+| **`CCACHE_MAXSIZE`** | 空 | 本地缓存上限，例如 `10G`。 |
+| **`CCACHE_NAMESPACE`** | 空 | 用于隔离项目或分支缓存的命名空间。 |
+| **`CCACHE_DISABLE`** | 空 | 设为任意非空值时完全关闭 ccache。 |
 
-For the full list of supported variables see the `CCACHE_PASSTHROUGH_VARS`
-array in the extension source or the
-[ccache configuration reference](https://ccache.dev/manual/latest.html#config_remote_storage).
+支持变量的完整列表见扩展源码中的 `CCACHE_PASSTHROUGH_VARS` 数组，或 [ccache 远程存储配置参考](https://ccache.dev/manual/latest.html#config_remote_storage)。
 
-### CCACHE_REMOTE_STORAGE URL format
+### CCACHE_REMOTE_STORAGE 的 URL 格式 { #ccache_remote_storage-url-format }
 
 ```text
 Redis:  redis://[[USER:]PASSWORD@]HOST[:PORT][|attribute=value...]
 HTTP:   http://HOST[:PORT]/PATH/[|attribute=value...]
 ```
 
-Common attributes:
+常见属性：
 
-| Attribute | Default | Description |
+| 属性 | 默认值 | 说明 |
 |---|---|---|
-| `connect-timeout` | `100` ms | Connection timeout. Increase on slow networks. |
-| `operation-timeout` | `10000` ms | Per-operation timeout. |
+| `connect-timeout` | `100` ms | 连接超时。网速较慢时可调大。 |
+| `operation-timeout` | `10000` ms | 单次操作超时。 |
 
-Examples:
+示例：
 
 ```text
 redis://192.168.1.65:6379|connect-timeout=500
@@ -125,64 +105,54 @@ http://192.168.1.65:8088/ccache/
 ```
 
 !!! warning
-    Redis passwords must not contain `/`, `+`, `=`, or spaces — these break
-    URL parsing. Generate a safe password with:
+    Redis 密码直接放入 URL 时，不能包含 `/`、`+`、`=` 或空格，否则会影响解析。可用以下命令生成兼容的密码：
     ```bash
     openssl rand -hex 24
     ```
 
-## Server discovery
+## 发现缓存服务器 { #server-discovery }
 
-When `CCACHE_REMOTE_STORAGE` is not set, the extension tries to discover a
-cache server automatically in this order:
+如果没有设置 `CCACHE_REMOTE_STORAGE`，扩展按以下顺序尝试自动发现：
 
-1. **DNS-SD** (mDNS / Avahi): browse for `_ccache._tcp` on the local network.
-   Requires `avahi-browse` on the build host and the cache server publishing
-   a DNS-SD service. Redis is preferred over HTTP when both are found.
+1. **DNS-SD**（mDNS 或 Avahi）：在局域网中查找 `_ccache._tcp`。构建主机需要安装 `avahi-browse`，服务器需要发布 DNS-SD 服务。如果同时发现 Redis 与 HTTP，优先使用 Redis。
 
-2. **DNS SRV**: query `_ccache._tcp.DOMAIN` when `CCACHE_REMOTE_DOMAIN` is
-   set. Useful for remote or cloud-hosted build servers.
+2. **DNS SRV**：已设置 `CCACHE_REMOTE_DOMAIN` 时，查询 `_ccache._tcp.DOMAIN`。适合远程或云端构建服务器。
 
-3. **Legacy mDNS**: resolve the hostname `ccache.local` (falls back to Redis
-   on port 6379). Kept for backward compatibility.
+3. **旧版 mDNS**：为兼容旧设置，尝试解析 `ccache.local`，使用 6379 端口的 Redis。
 
-If none of these succeeds, the extension silently falls back to local cache only.
+以上方式均未找到服务器时，自动回退到本地缓存。
 
-## Cache sharing requirements
+## 多主机共享缓存的条件 { #cache-sharing-requirements }
 
-For the cache to be shared across multiple build hosts, **the Armbian source
-tree must be at the same path on all machines** (e.g. `/home/build/armbian`).
-ccache includes the working directory in the cache key, so different paths
-produce different keys and the cache will not be shared.
+要在多台机器间共享缓存，**Armbian 源码树在各主机上的路径必须一致**，例如 `/home/build/armbian`。ccache 会将工作目录计入缓存键，路径不同时不会命中同一条目。
 
-Docker builds are not affected — they always use a consistent internal path.
+Docker 构建使用统一的容器内部路径，不受此限制。
 
-## Server setup
+## 配置服务器 { #server-setup }
 
-### Redis (recommended)
+### Redis（推荐） { #redis-recommended }
 
-1. Install:
+1. 安装：
 
     ```bash
     apt install redis-server avahi-daemon avahi-utils
     ```
 
-2. Configure Redis — copy `misc/redis/redis-ccache.conf` from the extension
-   directory and include it in `/etc/redis/redis.conf`:
+2. 配置 Redis。从扩展目录复制 `misc/redis/redis-ccache.conf` 并在 `/etc/redis/redis.conf` 中引入：
 
     ```bash
     echo "include /etc/redis/redis-ccache.conf" >> /etc/redis/redis.conf
     systemctl restart redis-server
     ```
 
-3. Set a password (recommended for any non-isolated network):
+3. 设置密码。服务器位于非隔离网络时尤其需要：
 
     ```bash
     openssl rand -hex 24   # use output as password
     # set requirepass <password> in redis-ccache.conf
     ```
 
-4. Publish the DNS-SD service so clients discover it automatically:
+4. 发布 DNS-SD 服务，以便构建主机自动发现：
 
     ```bash
     # Static (always advertise):
@@ -195,13 +165,13 @@ Docker builds are not affected — they always use a consistent internal path.
 
 ### HTTP/WebDAV (nginx)
 
-1. Install:
+1. 安装：
 
     ```bash
     apt install nginx-extras avahi-daemon avahi-utils
     ```
 
-2. Enable the WebDAV site:
+2. 启用 WebDAV 站点：
 
     ```bash
     cp misc/nginx/ccache-webdav.conf /etc/nginx/sites-available/ccache-webdav
@@ -211,7 +181,7 @@ Docker builds are not affected — they always use a consistent internal path.
     systemctl reload nginx
     ```
 
-3. Verify:
+3. 验证：
 
     ```bash
     curl -X PUT -d "test" http://localhost:8088/ccache/test.txt
@@ -219,35 +189,33 @@ Docker builds are not affected — they always use a consistent internal path.
     ```
 
     !!! warning
-        The provided nginx configuration has no authentication. Use only on a
-        trusted private network.
+        示例 nginx 配置没有认证。只应在可信的专用网络上使用。
 
-4. Publish the DNS-SD service:
+4. 发布 DNS-SD 服务：
 
     ```bash
     cp misc/avahi/ccache-webdav.service /etc/avahi/services/
     ```
 
-### DNS SRV records (remote servers)
+### DNS SRV 记录（远程服务器） { #dns-srv-records-remote-servers }
 
-For build hosts that cannot reach the cache server via mDNS, set
-`CCACHE_REMOTE_DOMAIN` and create DNS records:
+构建主机无法通过 mDNS 访问缓存服务器时，请设置 `CCACHE_REMOTE_DOMAIN` 并创建下列 DNS 记录：
 
-Redis backend:
+Redis 后端：
 ```text
 _ccache._tcp.example.com.  SRV  0 0 6379 ccache.example.com.
 _ccache._tcp.example.com.  TXT  "type=redis"
 ```
 
-HTTP/WebDAV backend:
+HTTP/WebDAV 后端：
 ```text
 _ccache._tcp.example.com.  SRV  0 0 8088 ccache.example.com.
 _ccache._tcp.example.com.  TXT  "type=http" "path=/ccache/"
 ```
 
-### mDNS client requirements
+### mDNS 客户端要求 { #mdns-client-requirements }
 
-For `.local` hostname resolution to work on the build host:
+若要在构建主机上解析 `.local` 主机名，请运行：
 
 ```bash
 # Option A: systemd-resolved
@@ -257,8 +225,8 @@ apt install libnss-resolve
 apt install libnss-mdns
 ```
 
-## References
+## 参考资料 { #references }
 
-- [ccache remote storage documentation](https://ccache.dev/manual/latest.html#config_remote_storage)
-- [ccache Redis how-to](https://ccache.dev/howto/redis-storage.html)
-- [ccache HTTP how-to](https://ccache.dev/howto/http-storage.html)
+- [ccache 远程存储文档](https://ccache.dev/manual/latest.html#config_remote_storage)
+- [ccache Redis 配置指南](https://ccache.dev/howto/redis-storage.html)
+- [ccache HTTP 配置指南](https://ccache.dev/howto/http-storage.html)

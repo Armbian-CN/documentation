@@ -1,92 +1,54 @@
 ---
-seo_title: "Armbian bootscript templating"
-description: "How bootscript templating works in the Armbian build framework: .template files, envsubst rendering, and the BOOTSCRIPT_TEMPLATE__ variables a board config must set."
+seo_title: "Armbian 启动脚本模板"
+description: "了解 .template 文件如何通过 envsubst 生成 Armbian 启动脚本，以及板型配置中必须设置的 BOOTSCRIPT_TEMPLATE__ 变量。"
 ---
 
-# Bootscript templating
+# 启动脚本模板 { #bootscript-templating }
 
-A bootscript is the small script U-Boot runs to start the board: it loads the
-kernel, the device tree and the initial ramdisk, then boots the kernel. Many
-boards need almost the same bootscript, with only a few values changed, such as
-the load address, the serial console or the board vendor. Bootscript templating
-lets those boards share one generic bootscript instead of each keeping its own
-copy.
+启动脚本是 U-Boot 用于加载内核、设备树和初始内存盘，并启动内核的短脚本。许多开发板只需要调整加载地址、串口控制台或厂商等少量参数，即可共用同一个模板。
 
-## How it works
+## 工作原理 { #how-it-works }
 
-A bootscript template is a normal bootscript file whose name ends in
-`.template`, for example `boot-generic.cmd.template`. It holds placeholders
-where a board-specific value belongs. Each placeholder is a variable whose name
-starts with `BOOTSCRIPT_TEMPLATE__`, for example `$BOOTSCRIPT_TEMPLATE__LOAD_ADDR`.
+模板是文件名以 `.template` 结尾的启动脚本，例如 `boot-generic.cmd.template`。板型专用值用变量占位符表示。变量名均以 `BOOTSCRIPT_TEMPLATE__` 开头，例如 `$BOOTSCRIPT_TEMPLATE__LOAD_ADDR`。
 
-When the build runs, it renders the template with
-[`envsubst`](https://www.gnu.org/software/gettext/manual/html_node/envsubst-Invocation.html),
-a small tool that replaces each placeholder with the value of the matching
-variable from the build environment. The rendered result is written out as the
-plain bootscript, for example `boot.cmd`, on the boot partition and in the
-board-support package. If any placeholder is left unrendered, the build stops
-with an error, so a board config with a missing value fails loudly instead of
-producing a broken boot script. That check only catches placeholders that were
-never replaced: a variable set to an empty value, for example
-`BOOTSCRIPT_TEMPLATE__ALIGN_TO=''`, is replaced with nothing, so the check
-passes and the generated script has no alignment value for its address
-calculation. Give each of the five board inputs a nonempty value.
+构建过程中，[ `envsubst` ](https://www.gnu.org/software/gettext/manual/html_node/envsubst-Invocation.html) 会用构建环境中的对应值替换占位符。生成的普通启动脚本（如 `boot.cmd`）会写入启动分区和板级支持包。若仍有未替换的占位符，构建会报错停止。检查只能发现未被替换的占位符；若变量被设置为空（如 `BOOTSCRIPT_TEMPLATE__ALIGN_TO=''`），占位符会被替换为空字符串，检查仍会通过，但地址计算将缺少对齐值。因此必须为下文五个板型参数提供非空值。
 
-Two cases change which bootscript the image actually boots. If
-`SRC_EXTLINUX=yes`, the build writes an `extlinux.conf` instead and does not
-deploy the bootscript to the image or the board-support package, so changing
-`BOOTSCRIPT` has no effect there. If `ROOTFS_TYPE=nfs`, the build still
-renders the template, but then replaces `/boot/boot.cmd` on the image with the
-NFS bootscript, while the board-support package can still contain the rendered
-file.
+有两种配置会影响镜像最终使用的启动脚本。设置 `SRC_EXTLINUX=yes` 时，框架生成 `extlinux.conf`，不把启动脚本安装到镜像或板级支持包，`BOOTSCRIPT` 因此不生效。设置 `ROOTFS_TYPE=nfs` 时仍会渲染模板，但会用 NFS 启动脚本覆盖镜像上的 `/boot/boot.cmd`，板级支持包仍可能含有先前生成的脚本。
 
-A board selects a template through the `BOOTSCRIPT` variable in its board
-config, written as `source:destination`:
+在板型配置中，用 `BOOTSCRIPT` 选择模板，格式为 `source:destination`：
 
 ```bash
 BOOTSCRIPT='boot-generic.cmd.template:boot.cmd'
 ```
 
-The part before the colon is the template file under
-[`config/bootscripts/`](https://github.com/armbian/build/tree/main/config/bootscripts)
-in the build repository. The part after the colon is the file name written to
-the boot partition. A bootscript without the `.template` suffix is copied
-unchanged, exactly as before; only `.template` files are rendered.
+冒号前是构建仓库 [`config/bootscripts/`](https://github.com/armbian/build/tree/main/config/bootscripts) 下的模板文件名，冒号后是写入启动分区的文件名。只有以 `.template` 结尾的文件才会渲染，其余脚本保持原样复制。
 
-## Variables a board config must set
+## 板型配置必须设置的变量 { #variables-a-board-config-must-set }
 
-Every board that uses the generic bootscript template must set these variables
-in its board config. If one is missing, the build errors out.
+使用通用模板的开发板须在板型配置中定义以下变量。如果缺少某一项，构建会报错。
 
-| Variable | What it sets |
+| 变量 | 含义 |
 | --- | --- |
-| `BOOTSCRIPT_TEMPLATE__ALIGN_TO` | Address boundary used when the bootscript calculates load addresses, for example `0x00001000` (4 KiB). ARM64 boards usually align the kernel `Image` to a 2 MiB (`0x00200000`) boundary. |
-| `BOOTSCRIPT_TEMPLATE__BOARD_FAMILY` | The CPU family of the board, for example `sun8i`. It is written into the rendered bootscript as the family name. |
-| `BOOTSCRIPT_TEMPLATE__BOARD_VENDOR` | The vendor of the board, for example `allwinner`. It is used to resolve device tree and overlay file names. |
-| `BOOTSCRIPT_TEMPLATE__LOAD_ADDR` | The load address used to load scripts and device tree files, for example `0x45000000`. It differs per architecture. |
-| `BOOTSCRIPT_TEMPLATE__ROOTFS_TYPE` | The filesystem type of the root filesystem, for example `ext4` or `f2fs`. It can fall back to the build's `ROOTFS_TYPE`, as in `"${ROOTFS_TYPE:-ext4}"`. |
+| `BOOTSCRIPT_TEMPLATE__ALIGN_TO` | 启动脚本计算加载地址时的对齐边界，例如 `0x00001000`（4 KiB）。ARM64 板型通常把内核 `Image` 对齐到 2 MiB（`0x00200000`）边界。 |
+| `BOOTSCRIPT_TEMPLATE__BOARD_FAMILY` | 开发板的 CPU 系列，例如 `sun8i`，会作为系列名写入生成的启动脚本。 |
+| `BOOTSCRIPT_TEMPLATE__BOARD_VENDOR` | 厂商标识，例如 `allwinner`，用于查找设备树和覆盖层文件。 |
+| `BOOTSCRIPT_TEMPLATE__LOAD_ADDR` | 加载脚本和设备树文件时使用的地址，例如 `0x45000000`。具体值取决于架构。 |
+| `BOOTSCRIPT_TEMPLATE__ROOTFS_TYPE` | 根文件系统的类型，例如 `ext4` 或 `f2fs`。可使用构建中的 `ROOTFS_TYPE` 作为回退值，例如 `"${ROOTFS_TYPE:-ext4}"`。 |
 
-Two more variables exist, but a board config must leave them empty. The build
-fills them in itself from the console settings:
+另外两个变量应该在板型配置中留空，框架会根据控制台设置自动填入：
 
-| Variable | What it sets |
+| 变量 | 含义 |
 | --- | --- |
-| `BOOTSCRIPT_TEMPLATE__DISPLAY_CONSOLE` | Leave empty. The build fills it from `DISPLAYCON` and the kernel command line. |
-| `BOOTSCRIPT_TEMPLATE__SERIAL_CONSOLE` | Leave empty. The build fills it from `SERIALCON` and the kernel command line. |
+| `BOOTSCRIPT_TEMPLATE__DISPLAY_CONSOLE` | 留空。框架根据 `DISPLAYCON` 和内核命令行填入。 |
+| `BOOTSCRIPT_TEMPLATE__SERIAL_CONSOLE` | 留空。框架根据 `SERIALCON` 和内核命令行填入。 |
 
-Set the consoles with the normal variables instead, for example
-`SERIALCON="ttyS0:115200,ttyGS0"`. Several console devices can be listed,
-separated by commas. See the
-[Linux kernel serial console documentation](https://www.kernel.org/doc/html/latest/admin-guide/serial-console.html)
-for the allowed syntax.
+请用常规变量设置控制台，例如 `SERIALCON="ttyS0:115200,ttyGS0"`。多个设备用逗号分隔。支持的写法见 [Linux 内核串口控制台文档](https://www.kernel.org/doc/html/latest/admin-guide/serial-console.html)。
 
-One variable is set by the build itself and never by a board config:
-`BOOTSCRIPT_TEMPLATE__CREATE_DATE` holds the date and time the bootscript was
-rendered, and is written into the header of the generated file.
+`BOOTSCRIPT_TEMPLATE__CREATE_DATE` 只能由框架设置，不应写在板型配置中。它记录启动脚本渲染的日期和时间，并写入生成文件的开头。
 
-## Example board config
+## 板型配置示例 { #example-board-config }
 
-A board config that uses the generic bootscript template looks like this:
+以下板型配置使用通用启动脚本模板：
 
 ```bash
 DISPLAYCON=''
@@ -102,62 +64,45 @@ BOOTSCRIPT_TEMPLATE__ROOTFS_TYPE="${ROOTFS_TYPE:-ext4}"
 BOOTSCRIPT_TEMPLATE__SERIAL_CONSOLE='' # leave empty here, use SERIALCON instead
 ```
 
-Boards move to the generic bootscript one by one, so most boards still use
-their own plain bootscript today.
+板型会逐步切换到通用脚本，许多板型目前仍使用自己的独立脚本。
 
-## Watch out for family overrides
+## 注意板型系列配置的覆盖 { #watch-out-for-family-overrides }
 
-`BOOTSCRIPT` in a board config can be overridden by a board family file under
-`config/sources/families/` or `config/sources/families/includes/`. If a family file sets
-`BOOTSCRIPT`, the board's value is lost. A family file that wants to keep the
-board's choice should use a fallback instead of a plain assignment:
+`config/sources/families/` 或 `config/sources/families/includes/` 中的系列配置可以覆盖板型配置中的 `BOOTSCRIPT`。如果系列文件直接赋值，板型自己的设置会丢失。要为系列提供默认值，同时保留板型选择，请使用回退表达式：
 
 ```bash
 declare -g BOOTSCRIPT="${BOOTSCRIPT:-boot-sunxi.cmd}:boot.cmd"
 ```
 
-Check every board of the family to make sure the bootscript selection is the
-one intended.
+请检查系列内的每款板型，确认实际选中的脚本符合预期。
 
-## What the generic bootscript does
+## 通用启动脚本的执行流程 { #what-the-generic-bootscript-does }
 
-The generic bootscript, rendered from
-[`boot-generic.cmd.template`](https://github.com/armbian/build/blob/main/config/bootscripts/boot-generic.cmd.template),
-covers the boot steps that the `sunxi`, `mvebu` and `rockchip64` bootscripts
-used to repeat separately:
+由 [`boot-generic.cmd.template`](https://github.com/armbian/build/blob/main/config/bootscripts/boot-generic.cmd.template) 生成的通用脚本包含 `sunxi`、`mvebu` 和 `rockchip64` 启动脚本原本各自重复实现的步骤：
 
-1. Define U-Boot environment variables.
-2. Load the U-Boot environment from `armbianEnv.txt`.
-3. Build the kernel command line from the loaded environment settings.
-4. Process the device tree (DT).
-5. Process the kernel image.
-6. Process and load the initial ramdisk.
-7. Boot the kernel with the locations of the initial ramdisk and the device tree.
+1. 定义 U-Boot 环境变量。
+2. 从 `armbianEnv.txt` 加载 U-Boot 环境。
+3. 根据加载的环境设置生成内核命令行。
+4. 处理设备树（DT）。
+5. 处理内核镜像。
+6. 处理并加载初始内存盘。
+7. 启动内核并传入初始内存盘与设备树的位置。
 
-The device tree is loaded first, then the kernel image, with the initial
-ramdisk last. When U-Boot has the `setexpr` command built in, the bootscript
-calculates the load addresses of the kernel image and the initial ramdisk, so
-they cannot overlap in memory. Without `setexpr`, it falls back to the
-predefined load addresses from U-Boot or its default environment. The probe
-for `setexpr` only runs when `load_addr_calc` is empty, which is the default.
-Setting `load_addr_calc=off` in `/boot/armbianEnv.txt` forces fixed addresses
-even when U-Boot supports `setexpr`.
+先加载设备树，再加载内核镜像，最后加载初始内存盘。如果 U-Boot 支持 `setexpr`，脚本会计算后两者的加载地址，避免它们在内存中重叠。否则使用 U-Boot 或默认环境提供的固定地址。只有 `load_addr_calc` 为空（默认）时才探测 `setexpr`。若在 `/boot/armbianEnv.txt` 中设置 `load_addr_calc=off`，即使 U-Boot 支持 `setexpr` 也会使用固定地址。
 
-The generated `boot.cmd` starts with a header saying it was rendered from a
-template. Do not edit the generated file by hand: edit `/boot/armbianEnv.txt`
-to change the supported boot parameters instead.
+生成的 `boot.cmd` 开头会标注它来自模板。不要直接编辑生成文件；可通过 `/boot/armbianEnv.txt` 修改受支持的启动参数。
 
-## References
+## 参考资料 { #references }
 
-- Generic bootscript template:
+- 通用启动脚本模板：
   [`config/bootscripts/boot-generic.cmd.template`](https://github.com/armbian/build/blob/main/config/bootscripts/boot-generic.cmd.template)
-- Longer guide in the build repository:
+- 构建仓库中的详细指南：
   [`config/bootscripts/boot-generic.cmd.template.md`](https://github.com/armbian/build/blob/main/config/bootscripts/boot-generic.cmd.template.md)
-- Rendering code:
+- 渲染代码：
   [`render_bootscript_template` in `lib/functions/rootfs/distro-agnostic.sh`](https://github.com/armbian/build/blob/main/lib/functions/rootfs/distro-agnostic.sh)
-- Feature as merged:
+- 功能合并记录：
   [armbian/build pull request #8935](https://github.com/armbian/build/pull/8935)
-- [U-Boot shell commands](https://docs.u-boot.org/en/latest/usage/index.html#shell-commands)
-- [U-Boot environment variables](https://docs.u-boot.org/en/latest/usage/environment.html)
-- [Linux device tree usage](https://www.kernel.org/doc/html/latest/devicetree/usage-model.html)
-- [Linux initial ramdisk](https://docs.kernel.org/admin-guide/initrd.html)
+- [U-Boot Shell 命令](https://docs.u-boot.org/en/latest/usage/index.html#shell-commands)
+- [U-Boot 环境变量](https://docs.u-boot.org/en/latest/usage/environment.html)
+- [Linux 设备树的使用方式](https://www.kernel.org/doc/html/latest/devicetree/usage-model.html)
+- [Linux 初始内存盘](https://docs.kernel.org/admin-guide/initrd.html)

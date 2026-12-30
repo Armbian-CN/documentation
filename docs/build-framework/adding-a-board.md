@@ -1,38 +1,38 @@
 ---
-seo_title: "Armbian: add a new board or board family"
-description: "How to add a new board or board family to the Armbian build framework: board config fields, status suffixes, family configs, and a worked example for ARM SBCs."
+seo_title: "Armbian：添加开发板或板型系列"
+description: "如何在 Armbian 构建框架中添加板型，包括板型配置、支持状态、SoC 系列配置和示例。"
 ---
 
-# Adding a new board or board family
+# 添加开发板或板型系列 { #adding-a-new-board-or-board-family }
 
-Armbian describes hardware with two kinds of configuration file:
+Armbian 使用两种配置文件描述硬件：
 
-- a **board config** — one file per board, under [`config/boards/`](https://github.com/armbian/build/tree/main/config/boards), naming the board and pointing it at a family, a U-Boot config and a device tree;
-- a **board family config** — one file per SoC family, under [`config/sources/families/`](https://github.com/armbian/build/tree/main/config/sources/families), holding everything shared by the boards of that family (kernel source, U-Boot branch, CPU limits, family tweaks).
+- **板型配置**：每个板型一份，位于 [`config/boards/`](https://github.com/armbian/build/tree/main/config/boards)，定义板型名称，并选择所属系列、U-Boot 配置和设备树。
+- **板型系列配置**：每个 SoC 系列一份，位于 [`config/sources/families/`](https://github.com/armbian/build/tree/main/config/sources/families)，保存系列内各板型共用的内核源码、U-Boot 分支、CPU 限制和专用调优设置。
 
-A board config selects its family with `BOARDFAMILY`, and the build merges the two at run time. If your board belongs to an SoC family Armbian already supports, you usually only need a **new board config**. A genuinely new SoC needs a **new family** as well.
+板型配置通过 `BOARDFAMILY` 选定所属系列，框架在构建时合并两者。如果 SoC 系列已受支持，通常只需**新增板型配置**。引入尚未支持的 SoC 时，还需要**新增系列配置**。
 
-## Board config
+## 板型配置 { #board-config }
 
-Create `config/boards/<board>.<status>`. The file name without its extension is the `BOARD` identifier you pass to the build, e.g. `config/boards/bananapim5.conf` → `./compile.sh build BOARD=bananapim5`.
+创建 `config/boards/<board>.<status>`。去掉扩展名后就是构建命令的 `BOARD` 参数。例如 `config/boards/bananapim5.conf` 对应 `./compile.sh build BOARD=bananapim5`。
 
-### Status suffix
+### 支持状态后缀 { #status-suffix }
 
-The extension records the board's support status (shown at the login prompt and used by the board selector):
+扩展名表示板型的支持状态，用于选择板型时筛选，也会在登录提示中显示：
 
-| Extension | Meaning |
+| 扩展名 | 含义 |
 |---|---|
-| `.conf` | Standard support — an active maintainer ships stable images |
-| `.csc` | Community-supported config — community creations or no active maintainer |
-| `.tvb` | TV box — community-maintained, same tier as `.csc` |
-| `.wip` | Work in progress — a maintainer has committed but images are not yet stable |
-| `.eos` | End of service — no longer maintained |
+| `.conf` | 标准支持，有活跃维护者负责发布稳定镜像 |
+| `.csc` | 社区支持，通常由社区适配或没有活跃维护者 |
+| `.tvb` | 电视盒子，由社区维护，支持级别与 `.csc` 相同 |
+| `.wip` | 开发中，有维护者承诺负责，但镜像尚不稳定 |
+| `.eos` | 服务结束，不再维护 |
 
-New boards without a committed maintainer typically start as `.csc` (or `.wip` while bring-up is ongoing). See the [Board Support Rules](/contribute/board-support-rules/) for what each tier requires.
+尚无维护者承诺的新板型通常以 `.csc` 开始，正在适配的板型可能使用 `.wip`。各级别要求见[开发板支持规则](/contribute/board-support-rules/)。
 
-### Key fields
+### 关键字段 { #key-fields }
 
-A minimal board config sets the identity, the family, and the boot/kernel pointers:
+最小板型配置应包含板型标识、系列以及引导加载程序和内核所用设置：
 
 ```bash
 # Amlogic S905X3 quad core 2-4GB RAM SoC eMMC GBE USB3 SPI
@@ -48,49 +48,49 @@ KERNEL_TEST_TARGET="current"       # subset built by CI / release automation
 SERIALCON="ttyAML0"                # serial console device (optionally :baud)
 ```
 
-Commonly-used extras include `DESKTOP_SUPPORT`, `BOOT_LOGO`, `MODULES_BLACKLIST`, `DEFAULT_OVERLAYS`, `OVERLAY_PREFIX`, `IMAGE_PARTITION_TABLE`, `BOOTFS_TYPE`, `CPUMIN`/`CPUMAX`, and `PACKAGE_LIST_BOARD`. The board file can also define **hook functions** for board-specific steps — the Banana Pi M5 config, for example, fetches Amlogic FIP blobs and post-processes U-Boot via `fetch_sources_tools__…` and `post_uboot_custom_postprocess__…` hooks.
+常用的额外设置包括 `DESKTOP_SUPPORT`、`BOOT_LOGO`、`MODULES_BLACKLIST`、`DEFAULT_OVERLAYS`、`OVERLAY_PREFIX`、`IMAGE_PARTITION_TABLE`、`BOOTFS_TYPE`、`CPUMIN`、`CPUMAX` 和 `PACKAGE_LIST_BOARD`。还可以定义板型专用的**钩子函数**。例如，Banana Pi M5 的配置通过 `fetch_sources_tools__…` 和 `post_uboot_custom_postprocess__…` 钩子获取 Amlogic FIP 二进制文件，并对 U-Boot 进行后处理。
 
-!!! tip "Full field reference"
-    Every board option is documented in [Board configuration](board-configuration.md). If a field is unclear, grep the framework for it:
+!!! tip "完整字段参考"
+    每项板型配置均在[开发板配置](board-configuration.md)中说明。不清楚某个字段时，可在框架源码中搜索：
     ```bash
     grep -r -A5 -B5 "BOOT_FDT_FILE" lib/ config/
     ```
 
-## Board family config
+## 板型系列配置 { #board-family-config }
 
-If the SoC family is new, add `config/sources/families/<family>.conf` (its name is what boards set as `BOARDFAMILY`). The family config carries what all its boards share:
+如果是全新的 SoC 系列，添加 `config/sources/families/<family>.conf`，其中 `<family>` 是板型配置中的 `BOARDFAMILY`。系列配置保存以下共享内容：
 
-- **Kernel source and branch** per `BRANCH` — `KERNELSOURCE`, `KERNELBRANCH`, `KERNEL_MAJOR_MINOR`, `KERNELPATCHDIR`, `LINUXCONFIG`.
-- **U-Boot source and patch dir** — `BOOTBRANCH`, `BOOTPATCHDIR` (a board can override with `BOOTBRANCH_BOARD` / `BOOTPATCHDIR`).
-- **Architecture and platform** — `ARCH`, and often a shared include via `source "${BASH_SOURCE%/*}/include/<soc>_common.inc"`.
-- **CPU limits and governor** — `CPUMIN`, `CPUMAX`, `GOVERNOR`.
-- **Hook functions** — e.g. `family_tweaks()`, `uboot_custom_postprocess()`, `write_uboot_platform()`.
+- **内核源码和分支**：按 `BRANCH` 设置 `KERNELSOURCE`、`KERNELBRANCH`、`KERNEL_MAJOR_MINOR`、`KERNELPATCHDIR` 和 `LINUXCONFIG`。
+- **U-Boot 源码分支和补丁目录**：`BOOTBRANCH`、`BOOTPATCHDIR`，板型可用 `BOOTBRANCH_BOARD` 或 `BOOTPATCHDIR` 覆盖。
+- **架构和平台**：`ARCH`，通常还通过 `source "${BASH_SOURCE%/*}/include/<soc>_common.inc"` 加载共享配置。
+- **CPU 限制和调频策略**：`CPUMIN`、`CPUMAX` 和 `GOVERNOR`。
+- **钩子函数**：例如 `family_tweaks()`、`uboot_custom_postprocess()` 和 `write_uboot_platform()`。
 
-The `BOARDFAMILY` → build-time family mapping is listed in [`config/sources/README.md`](https://github.com/armbian/build/blob/main/config/sources/README.md).
+`BOARDFAMILY` 到构建时所用系列的映射见 [`config/sources/README.md`](https://github.com/armbian/build/blob/main/config/sources/README.md)。
 
-## Kernel and U-Boot patches
+## 内核和 U-Boot 补丁 { #kernel-and-u-boot-patches }
 
-Board- and family-specific patches live under [`patch/kernel/`](https://github.com/armbian/build/tree/main/patch/kernel) and [`patch/u-boot/`](https://github.com/armbian/build/tree/main/patch/u-boot), in the directory named by the family's `KERNELPATCHDIR` / `BOOTPATCHDIR`. Kernel config fragments live in `config/kernel/linux-<family>-<branch>.config` (regenerate with `./compile.sh rewrite-kernel-config`).
+板型和系列专用的补丁放在 [`patch/kernel/`](https://github.com/armbian/build/tree/main/patch/kernel) 和 [`patch/u-boot/`](https://github.com/armbian/build/tree/main/patch/u-boot) 下，由 `KERNELPATCHDIR` 或 `BOOTPATCHDIR` 指定子目录。内核配置位于 `config/kernel/linux-<family>-<branch>.config`，可用 `./compile.sh rewrite-kernel-config` 重新生成。
 
-## Test before you submit
+## 提交前测试 { #test-before-you-submit }
 
-Build and boot-test each kernel target you declared:
+为声明的每个内核目标构建并验证能否启动：
 
 ```bash
 ./compile.sh build BOARD=<board> BRANCH=current
 ```
 
-Write the image to media, confirm it boots to a login prompt over serial and/or network, and check the peripherals the board is expected to support. Bring-up that isn't ready for stable images belongs in `.wip`.
+将镜像写入介质，确认可通过串口或网络进入登录界面，并检查板型应支持的外设。尚不能生成稳定镜像的适配工作应使用 `.wip` 状态。
 
-## Submit
+## 提交配置 { #submit }
 
-Open a pull request against [armbian/build](https://github.com/armbian/build) with the new config (and any patches). Set `BOARD_MAINTAINER` to your GitHub login if you intend to maintain it, and pick the [status suffix](#status-suffix) that matches your commitment. The [Board Support Rules](/contribute/board-support-rules/) describe the obligations of each tier.
+向 [armbian/build](https://github.com/armbian/build) 提交包含新配置及必要补丁的拉取请求。如果打算维护该板型，将 `BOARD_MAINTAINER` 设为自己的 GitHub 用户名，并选择与维护承诺相符的[支持状态后缀](#status-suffix)。各级别的义务见[开发板支持规则](/contribute/board-support-rules/)。
 
-## Further reading
+## 参考资料 { #further-reading }
 
-Real pull requests that add boards/families are a good template for the exact set of files to touch:
+已提交的板型和系列适配拉取请求可以作为修改文件范围的参考：
 
-- [A whole new SoC family — Nexell S5P6818 (NanoPC-T3+, NanoPi M3, NanoPi Fire3)](https://github.com/armbian/build/pull/10674): a recent, end-to-end example — three board configs, a new family definition, boot environment and boot script, a kernel config, u-boot support, and the full mainline bring-up patch series.
+- [新增 Nexell S5P6818 SoC 系列（NanoPC-T3+、NanoPi M3、NanoPi Fire3）](https://github.com/armbian/build/pull/10674)：包含三份板型配置、一份系列配置、启动环境和脚本、内核配置、U-Boot 支持及完整的主线适配补丁系列。
 - [https://github.com/armbian/build/pull/3176/files](https://github.com/armbian/build/pull/3176/files)
 - [https://github.com/armbian/build/pull/3138/files](https://github.com/armbian/build/pull/3138/files)
 - [https://github.com/armbian/build/pull/7902/files](https://github.com/armbian/build/pull/7902/files)

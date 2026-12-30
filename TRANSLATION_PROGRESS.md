@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **148** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **33** 篇。
+共 **181** 篇，未开始 **126** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **55** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -311,19 +311,19 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/build-framework/switches/index.md) | Build switches | 概览 | 未开始 | — | — | `7078ced` | — |
-| [`target.md`](docs/build-framework/switches/target.md) | Target | 构建目标 | 未开始 | — | — | `7078ced` | — |
-| [`image-type.md`](docs/build-framework/switches/image-type.md) | Image | 镜像类型 | 未开始 | — | — | `7078ced` | — |
-| [`image-contents.md`](docs/build-framework/switches/image-contents.md) | Contents | 镜像内容 | 未开始 | — | — | `7078ced` | — |
-| [`branding.md`](docs/build-framework/switches/branding.md) | Branding | 品牌定制 | 未开始 | — | — | `7078ced` | — |
-| [`kernel-uboot.md`](docs/build-framework/switches/kernel-uboot.md) | Kernel | 内核 | 未开始 | — | — | `7078ced` | — |
-| [`filesystem.md`](docs/build-framework/switches/filesystem.md) | Filesystem | 文件系统 | 未开始 | — | — | `7078ced` | — |
-| [`host-docker.md`](docs/build-framework/switches/host-docker.md) | Host | 构建主机 | 未开始 | — | — | `7078ced` | — |
-| [`proxies-mirrors.md`](docs/build-framework/switches/proxies-mirrors.md) | Mirrors | 镜像站 | 未开始 | — | — | `7078ced` | — |
-| [`apt-cache.md`](docs/build-framework/switches/apt-cache.md) | Apt | Apt | 未开始 | — | — | `7078ced` | — |
-| [`performance.md`](docs/build-framework/switches/performance.md) | Performance | 性能 | 未开始 | — | — | `7078ced` | — |
-| [`patching.md`](docs/build-framework/switches/patching.md) | Patching | 补丁 | 未开始 | — | — | `7078ced` | — |
-| [`diagnostics.md`](docs/build-framework/switches/diagnostics.md) | Diagnostics | 诊断 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/build-framework/switches/index.md) | Build switches | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`target.md`](docs/build-framework/switches/target.md) | Target | 构建目标 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`image-type.md`](docs/build-framework/switches/image-type.md) | Image | 镜像类型 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`image-contents.md`](docs/build-framework/switches/image-contents.md) | Contents | 镜像内容 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`branding.md`](docs/build-framework/switches/branding.md) | Branding | 品牌定制 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`kernel-uboot.md`](docs/build-framework/switches/kernel-uboot.md) | Kernel | 内核 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`filesystem.md`](docs/build-framework/switches/filesystem.md) | Filesystem | 文件系统 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对加密和分区选项，按 Dropbear 手册更正公钥说明，未实测加密镜像 |
+| [`host-docker.md`](docs/build-framework/switches/host-docker.md) | Host | 构建主机 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`proxies-mirrors.md`](docs/build-framework/switches/proxies-mirrors.md) | Mirrors | 镜像站 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`apt-cache.md`](docs/build-framework/switches/apt-cache.md) | Apt | Apt | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`performance.md`](docs/build-framework/switches/performance.md) | Performance | 性能 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`patching.md`](docs/build-framework/switches/patching.md) | Patching | 补丁 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对补丁选项，修复用户补丁小节链接，未执行补丁流程 |
+| [`diagnostics.md`](docs/build-framework/switches/diagnostics.md) | Diagnostics | 诊断 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
@@ -333,19 +333,19 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/build-framework/extensions/index.md) | Extensions | 概览 | 未开始 | — | — | `7078ced` | — |
-| [`hooks.md`](docs/build-framework/extensions/hooks.md) | Extension Hooks | 钩子 | 未开始 | — | — | `7078ced` | — |
-| [`list.md`](docs/build-framework/extensions/list.md) | Extensions Reference | 参考 | 未开始 | — | — | `7078ced` | — |
-| [`kernel-rust.md`](docs/build-framework/extensions/kernel-rust.md) | Extension: kernel-rust | kernel-rust | 未开始 | — | — | `7078ced` | — |
-| [`ccache-remote.md`](docs/build-framework/extensions/ccache-remote.md) | Extension: ccache-remote | ccache-remote | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/build-framework/extensions/index.md) | Extensions | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`hooks.md`](docs/build-framework/extensions/hooks.md) | Extension Hooks | 钩子 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对生成内容的钩子名、变量和代码，标注两处上游描述疑点，未执行钩子 |
+| [`list.md`](docs/build-framework/extensions/list.md) | Extensions Reference | 参考 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对扩展名、配置项和支持范围，标注一条不完整的上游描述，未运行扩展 |
+| [`kernel-rust.md`](docs/build-framework/extensions/kernel-rust.md) | Extension: kernel-rust | kernel-rust | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已按上游核对术语、参数、代码和旧锚点，未执行实际构建或配置 |
+| [`ccache-remote.md`](docs/build-framework/extensions/ccache-remote.md) | Extension: ccache-remote | ccache-remote | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对缓存配置、发现顺序与认证提醒，未部署缓存服务 |
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`desktops.md`](docs/build-framework/desktops.md) | Desktops | 桌面环境 | 未开始 | — | — | `7078ced` | — |
+| [`desktops.md`](docs/build-framework/desktops.md) | Desktops | 桌面环境 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对 YAML、桌面档位、权限通配符和旧锚点，未运行安装流程或审计工作流 |
 | [`board-configuration.md`](docs/build-framework/board-configuration.md) | Board configuration | 开发板配置 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对变量、默认值、单位、示例和旧锚点，未在板卡上验证配置 |
-| [`bootscript-templating.md`](docs/build-framework/bootscript-templating.md) | Bootscript templating | 启动脚本模板 | 未开始 | — | — | `7078ced` | — |
-| [`adding-a-board.md`](docs/build-framework/adding-a-board.md) | Adding a new board or board family | 添加开发板 | 未开始 | — | — | `7078ced` | — |
-| [`testing-with-qemu.md`](docs/build-framework/testing-with-qemu.md) | Testing with QEMU | 使用 QEMU 测试 | 未开始 | — | — | `7078ced` | — |
+| [`bootscript-templating.md`](docs/build-framework/bootscript-templating.md) | Bootscript templating | 启动脚本模板 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对模板变量、加载步骤和链接，未在板卡上运行 |
+| [`adding-a-board.md`](docs/build-framework/adding-a-board.md) | Adding a new board or board family | 添加开发板 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对板型配置字段、后缀和构建示例，未构建板卡镜像 |
+| [`testing-with-qemu.md`](docs/build-framework/testing-with-qemu.md) | Testing with QEMU | 使用 QEMU 测试 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对 QEMU 参数和端口转发说明，未启动虚拟机 |
 
 ---
 

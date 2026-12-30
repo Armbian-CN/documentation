@@ -1,56 +1,56 @@
 ---
-seo_title: "Armbian patch & debug build switches"
-description: "Developer switches for the Armbian build: round-trip kernel/U-Boot patches to git, rewrite patch files, pause to create ATF/crust patches and debug patching."
+seo_title: "Armbian 补丁与调试构建选项"
+description: "通过构建选项在 Git 提交与补丁文件之间转换，创建 TF-A 与 crust 补丁并排查应用失败。"
 ---
 
-# Patching
+# 补丁 { #patching }
 
-Developer-oriented switches for round-tripping patches and debugging the build. Most are only relevant when working on the framework's patch sets — see also [User configurations](/build-framework/user-configurations/#user-provided-patches).
+本页面向维护框架补丁集的开发者，介绍如何在补丁和 Git 提交之间转换，以及排查构建问题。另见[用户配置](/build-framework/user-configurations/#patches)。
 
 #### DEBUG_PATCHING
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Raises the log level of the Python patching tool so it prints the details of every patch it tries — which file each hunk targets, and exactly where and why one fails to apply. Off by default because the output is noisy; turn it on when a patch stops applying after a source or kernel bump and you need to see what moved. (The global `SHOW_DEBUG=yes` implies it, so you rarely set this one directly.)
+提高 Python 补丁工具的日志级别，显示各分块对应的文件，以及应用失败的位置和原因。默认关闭，以免输出过多。升级源码或内核后补丁无法应用时可启用此项。`SHOW_DEBUG=yes` 已包含该功能，通常无需单独设置。
 
 #### PATCHES_TO_GIT
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Commits the patched kernel or U-Boot tree into a working git branch, turning each applied `.patch` file into a real git commit. This is the first half of the patch round-trip: once the patch set lives in git you can reorder, edit or drop commits with normal git tooling before regenerating the files with `REWRITE_PATCHES`. You seldom set it by hand — the `kernel-patches-to-git` / `uboot-patches-to-git` CLI commands force it on — but it is the switch the whole round-trip is built around.
+将应用过补丁的内核或 U-Boot 源码提交到一个工作分支，把每个 `.patch` 文件转换为单独的 Git 提交。这样可以用 Git 调整提交顺序、修改或删除提交，再用 `REWRITE_PATCHES` 重新生成补丁文件。`kernel-patches-to-git` 和 `uboot-patches-to-git` 命令会自动启用它。
 
 #### REWRITE_PATCHES
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Completes the round-trip started by `PATCHES_TO_GIT`: after the patches have been applied and committed to git, this regenerates the on-disk `.patch` files from those commits, so any edits you made in git (rebasing onto a newer source, fixing a fuzzy hunk, splitting a patch) are written back to the patch set. Off by default because it overwrites the framework's tracked patch files in place — only enable it when you intend to update them. In practice you reach for it through the `rewrite-kernel-patches` / `rewrite-uboot-patches` CLI commands, which set it for you.
+接续 `PATCHES_TO_GIT` 的处理结果，用 Git 提交重新生成磁盘上的 `.patch` 文件。在 Git 中将补丁移植到新源码、修复不能精确匹配的分块或拆分补丁后，可以用此选项将改动写回补丁集。它会直接覆盖框架追踪的补丁文件，因此默认关闭。`rewrite-kernel-patches` 和 `rewrite-uboot-patches` 命令会自动设置此选项。
 
 #### REWRITE_PATCHES_NEEDING_REBASE
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Narrows `REWRITE_PATCHES` so it only rewrites the patches that no longer apply cleanly and had to be rebased, leaving every patch that still applied as-is untouched. This keeps a bulk rewrite from reformatting and re-dating the whole patch set — and producing a huge, noisy diff — when only a handful of patches actually needed fixing after a source update. Use it (via the `rewrite-*-patches-needing-rebase` CLI commands) for the common maintenance case of refreshing a patch set against newer upstream sources.
+只改写无法直接应用、必须重新移植的补丁。原样应用成功的补丁保持不变，可避免批量改写时重新排版或改动所有补丁的日期。如果只有部分补丁在上游代码更新后需要适配，可使用 `rewrite-*-patches-needing-rebase` 命令。
 
 #### CREATE_PATCHES_ATF
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Interrupts the ARM Trusted Firmware (TF-A) build right after its patches are applied, so you can edit the source tree by hand; when you continue, the framework diffs your changes and writes them out as a new ATF patch. Off by default since it only makes sense during firmware development, and it makes the build interactive. Trigger it through the `atf-patch` CLI command rather than setting it directly. Note that ATF and crust still use the older bash "userpatch" flow, not the git-based round-trip above.
+TF-A（Arm Trusted Firmware）应用补丁后暂停构建，供开发者手动编辑源码。恢复构建时，框架会把改动写成新的 TF-A 补丁。启用后需要交互操作，因此默认关闭。建议用 `atf-patch` 命令触发。TF-A 和 crust 使用较旧的 Bash「userpatch」流程。
 
 #### CREATE_PATCHES_CRUST
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-The crust counterpart to `CREATE_PATCHES_ATF`: it pauses the crust (Allwinner power-management coprocessor) firmware build after patching so you can edit the source, then captures your changes as a new crust patch when you resume. Off by default for the same reasons — it is only for firmware work and turns the build interactive. Reach for it through the `crust-patch` CLI command.
+与 `CREATE_PATCHES_ATF` 类似。框架在应用 crust（全志电源管理协处理器固件）的补丁后暂停，供开发者编辑源码，恢复后生成新的 crust 补丁。默认关闭，可用 `crust-patch` 命令启用。
 
 #### FORCE_CHECK_MD5_PACKAGES
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Runs `debsums` over the freshly built rootfs to verify that every installed package's files still match the md5 checksums recorded in its `.deb`, catching a corrupted download or a botched install before the image is finished. The check is skipped by default because it adds time to every rootfs build, and even when forced it only runs for distributions whose status is `supported`. Turn it on when you suspect package corruption or want the extra integrity check on a release build.
+对新构建的根文件系统运行 `debsums`，检查已安装文件是否与 `.deb` 中记录的 MD5 校验和一致，以便发现文件损坏或安装异常。默认跳过，以免延长每次构建时间。即使启用，也只对状态为 `supported` 的发行版运行。怀疑软件包损坏或正式发布前需要附加完整性检查时可使用。
 
 #### WRITE_EXTENSIONS_METADATA
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Records which extensions were called at each hook point during the build and writes that metadata out, so tooling such as `show-extensions` can report exactly what ran and where. Left on by default because the cost is negligible and the data is useful for debugging extension behaviour. Set `no` to skip it — a few info-only helper commands (for example the deb-download tooling) do this automatically, since they run the config machinery but never actually build and have no use for the metadata.
+记录构建中各钩子调用了哪些扩展，让 `show-extensions` 等工具报告调用位置和执行内容。记录开销很小，默认开启，也可以设为 `no` 跳过。某些只获取信息的辅助命令（如 deb 下载工具）会自动关闭此选项，因为它们只处理配置而不执行实际构建。

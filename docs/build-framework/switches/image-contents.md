@@ -1,77 +1,77 @@
 ---
-seo_title: "Armbian image contents build switches"
-description: "Control what goes inside an Armbian image: networking stack, kernel headers, firmware, WiFi drivers, extensions and first-run behaviour."
+seo_title: "Armbian 镜像内容构建选项"
+description: "选择镜像所含的网络后端、内核头文件、固件、无线驱动和扩展，并配置首次启动行为。"
 ---
 
-# Contents
+# 镜像内容 { #contents }
 
-Control what lands inside the rootfs — firmware and kernel packages, the networking stack, extra drivers, extensions and first-run behaviour.
+选择根文件系统中的软件，包括固件、内核软件包、网络后端、额外驱动及构建扩展，并设置首次启动行为。
 
 #### INSTALL_ARMBIAN_FIRMWARE
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Installs the `armbian-firmware` package, a curated collection of binary firmware blobs (Wi-Fi, Bluetooth, GPU and other peripherals) that many boards need to bring their hardware up. Left on by default; set `no` only for images where you supply firmware yourself or want the smallest possible rootfs.
+安装 `armbian-firmware` 软件包，其中包含许多开发板上的 Wi-Fi、蓝牙、GPU 和其他外设所需的二进制固件。默认启用。只有自行提供固件或需要尽量缩小根文件系统时，才设为 `no`。
 
 #### BOARD_FIRMWARE_INSTALL
 
-`string` · default: empty
+`string` · 默认：空
 
-Selects which firmware variant is installed. Empty installs the standard `armbian-firmware`; set to `-full` to install `armbian-firmware-full`, the much larger package covering a far wider range of devices — useful when one image has to support many different peripherals, at the cost of extra size.
+选择要安装的固件软件包。空值安装标准 `armbian-firmware`；设置 `-full` 会安装覆盖更多外设的 `armbian-firmware-full`，但镜像占用的空间也会增加。
 
 #### INSTALL_HEADERS
 
 `string`
 
-- `yes`: pre-install kernel headers
-- `no` (default)
+- `yes`：预装内核头文件。
+- `no`（默认）
 
-Pre-installs the matching kernel headers into the image so that DKMS and other out-of-tree kernel modules can be compiled directly on the running board. Off by default because the headers add noticeable size; enable it when the board's users will build kernel modules themselves.
+在镜像中预装与内核版本匹配的头文件，便于在运行中的开发板上编译 DKMS 等树外内核模块。头文件会增加镜像体积，默认不安装。
 
 #### EXTRAWIFI
 
-`yes` (default) | `no`
+`yes`（默认） | `no`
 
-Builds and includes a set of out-of-tree Wi-Fi and Bluetooth adapter drivers that are not in the mainline kernel, covering many popular USB and SDIO chipsets. On by default; set `no` to build with in-kernel drivers only — for a leaner image, or when a mainline driver already covers your adapter. See the [driver list](https://github.com/armbian/build/blob/main/lib/functions/compilation/patch/drivers_network.sh).
+构建并提供主线内核之外的 Wi-Fi 和蓝牙适配器驱动，支持多种常见的 USB 和 SDIO 芯片。默认启用。设为 `no` 时只使用内核中已有的驱动，可用于精简镜像，或仅使用已受主线支持的适配器。参见[驱动列表](https://github.com/armbian/build/blob/main/lib/functions/compilation/patch/drivers_network.sh)。
 
 #### BSPFREEZE
 
 `string`
 
-- `yes`: hold the Armbian board-support packages so they are not upgraded
-- `no` (default)
+- `yes`：锁定 Armbian 板级支持软件包，不随常规升级更换版本。
+- `no`（默认）
 
-Marks the Armbian board-support packages (U-Boot, kernel, DTB and the BSP metapackage) as held, so `apt upgrade` on the running system will not replace them. Use it to pin a known-good board-support stack — handy for reproducible or long-lived deployments where an unattended kernel or U-Boot bump would be disruptive.
+锁定 Armbian 的 U-Boot、内核、DTB 和板级支持元软件包，让运行中系统的 `apt upgrade` 不替换它们。适用于需要固定已验证板级组件的长期部署或可复现部署。
 
 #### SKIP_ARMBIAN_REPO
 
 `string`
 
 - `yes`
-- `no` (default)
+- `no`（默认）
 
-Builds the image without adding Armbian's apt repository, so the system sees only the base Debian/Ubuntu repositories. Suitable when developing a new release before its repository exists, or for custom images that must not pull packages from Armbian.
+生成不含 Armbian APT 软件包仓库的镜像，只保留基础 Debian 或 Ubuntu 仓库。可用于开发尚未有对应仓库的新版本，或制作不能从 Armbian 仓库取包的镜像。
 
 #### ARMBIAN_ZSH_SOURCE
 
-`string` · default: `https://github.com/ohmyzsh/ohmyzsh`
+`string` · 默认：`https://github.com/ohmyzsh/ohmyzsh`
 
-Git repository that the `armbian-zsh` package fetches oh-my-zsh from. Override it to build against a fork or a local mirror — for example when building behind a firewall, or to pin a specific oh-my-zsh revision.
+`armbian-zsh` 软件包获取 oh-my-zsh 的 Git 仓库。可覆盖为派生仓库或本地镜像，以适应受限网络或使用特定修订。
 
 #### EXTRA_ROOTFS_NAME
 
-`string` · default: empty
+`string` · 默认：空
 
-Appends a suffix to the cached root filesystem's name so a customised build gets its own cache entry instead of reusing — or overwriting — the standard one. Set it when your userpatches change the rootfs in a way the cache key would not otherwise capture, to avoid stale-cache surprises.
+为已缓存的根文件系统名称增加后缀，使自定义构建有独立的缓存条目。若 userpatches 修改了根文件系统，而原有缓存键不会反映这种变化，可用此项避免复用或覆盖标准缓存。
 
 #### INCLUDE_HOME_DIR
 
 `string`
 
 - `yes`
-- `no` (default)
+- `no`（默认）
 
-Includes files placed under `/home` in the build tree in the final image, letting you bake user data or dotfiles into the rootfs. Off by default so that `/home` starts empty on a fresh image.
+将构建树中 `/home` 下的文件带入成品镜像，可预置用户资料或配置文件。默认关闭，因此新镜像的 `/home` 为空。
 
 #### NETWORKING_STACK
 
@@ -79,9 +79,9 @@ Includes files placed under `/home` in the build tree in the final image, lettin
 
 - `network-manager`
 - `systemd-networkd`
-- `none` (to not-add any networking extensions)
+- `none`（不添加网络扩展）
 
-Installs the desired networking stack. If the parameter is undefined, it sets `systemd-networkd` for minimal images (`BUILD_MINIMAL=yes`) and `network-manager` for the rest. Time synchronization is also changed accordingly: chrony is installed with network-manager, while systemd-timesyncd is used with systemd-networkd. In both cases, network settings are controlled through **Netplan**.
+选择安装的网络后端。未设置时，精简镜像（`BUILD_MINIMAL=yes`）使用 `systemd-networkd`，其他镜像使用 `network-manager`。同时会相应选择时间同步工具。选用 NetworkManager 时安装 chrony，选用 systemd-networkd 时采用 systemd-timesyncd。两种方式均通过 **Netplan** 管理网络配置。
 
 ```sh
 ./compile.sh NETWORKING_STACK="network-manager"
@@ -89,33 +89,33 @@ Installs the desired networking stack. If the parameter is undefined, it sets `s
 
 #### NTP_SERVER
 
-`string` · default: `pool.ntp.org`
+`string` · 默认：`pool.ntp.org`
 
-NTP server used to synchronise the clock on the **build host** during preparation (via `ntpdate`); it does not change the time source in the finished image. Point it at an internal server when the default `pool.ntp.org` is unreachable on your network.
+准备构建环境时，`ntpdate` 用这个 NTP 服务器同步**构建主机**的时间。此项不影响成品镜像的时间源。网络无法访问 `pool.ntp.org` 时可指定内部时间服务器。
 
 #### CONSOLE_AUTOLOGIN
 
 `string`
 
-- `yes` (default)
+- `yes`（默认）
 - `no`
 
-Automatically logs in as root on the local serial/HDMI console at first boot, so a freshly flashed board is immediately usable without a keyboard-and-password step. Set `no` if your security threat model requires a login prompt on the physical console.
+首次启动时在本地串口或 HDMI 控制台自动以 root 登录，省去键盘输入和密码步骤。如果你的安全要求需要物理控制台显示登录提示，请设为 `no`。
 
 #### ROOTPWD
 
-`string` · default: `1234`
+`string` · 默认：`1234`
 
-Presets the root account password baked into the image. The default `1234` is a placeholder that the first-run flow flags for change at first login; set your own for automated or kiosk deployments. Treat it as a secret — it is written into the image, so prefer a build config file or a CI secret over passing it on the command line.
+设置写入镜像的 root 账户密码。默认的 `1234` 是占位密码，首次登录流程会要求修改。自动化或自助终端部署可预设自定义值。应按机密信息管理此值，因为它会成为镜像的一部分。优先通过受控的构建配置或 CI Secret 传递，避免直接写在命令行上。
 
 #### OPENSSHD_REGENERATE_HOST_KEYS
 
 `boolean`
 
-- `true` (default): armbian-firstrun deletes the shipped OpenSSH host keys and regenerates them
-- `false`: keep the shipped keys untouched
+- `true`（默认）：armbian-firstrun 删除镜像随附的 OpenSSH 主机密钥并重新生成。
+- `false`：保留随附的密钥。
 
-Controls whether `armbian-firstrun` deletes the image's shipped OpenSSH host keys and regenerates fresh ones on first boot, so every device ends up with unique keys. Set `false` to keep the keys as-is — for example when cloud-init or another provisioning tool is responsible for setting them.
+默认在首次启动时重新生成 OpenSSH 主机密钥，使每台设备使用独立的主机密钥。若 cloud-init 或其他初始化工具负责设置主机密钥，可以设为 `false` 让此阶段不改动密钥。
 
 ```sh
 ./compile.sh OPENSSHD_REGENERATE_HOST_KEYS=false
@@ -123,15 +123,15 @@ Controls whether `armbian-firstrun` deletes the image's shipped OpenSSH host key
 
 #### KEEP_ORIGINAL_OS_RELEASE
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Keeps the base distribution's `/etc/os-release` instead of replacing it with Armbian's. By default Armbian overwrites the file so the system identifies itself as Armbian; set `yes` when software or tooling keys off the upstream Debian/Ubuntu identity.
+保留基础发行版的 `/etc/os-release`。默认会写入 Armbian 的标识。若软件或工具按上游 Debian 或 Ubuntu 的发行版标识判断行为，可设为 `yes`。
 
 #### ENABLE_EXTENSIONS
 
-`comma-separated list`
+以逗号分隔的列表
 
-[Extensions](/build-framework/extensions/) add optional functionality to a build without bloating the core — extra image formats, drivers, tooling and more. Pass a comma-separated list of extension names (the filenames under `extensions/`) to enable them for this build.
+[扩展](/build-framework/extensions/)为构建提供额外镜像格式、驱动及工具等可选功能。可使用由逗号分隔的扩展名称（即 `extensions/` 下的文件名），为本次构建启用所需扩展。
 
 ```sh
 ./compile.sh \

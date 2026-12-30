@@ -1,55 +1,55 @@
 ---
-seo_title: "Armbian image type switches: minimal & desktop"
-description: "Choose the Armbian image type: BUILD_MINIMAL for a bare CLI image, or BUILD_DESKTOP with DESKTOP_ENVIRONMENT and DESKTOP_TIER for a desktop build."
+seo_title: "Armbian 镜像类型选项：精简版与桌面版"
+description: "使用 BUILD_MINIMAL 构建精简命令行镜像，或使用 BUILD_DESKTOP、DESKTOP_ENVIRONMENT 和 DESKTOP_TIER 构建桌面镜像。"
 ---
 
-# Image
+# 镜像类型 { #image }
 
-Armbian builds three image flavours, chosen with the two switches below: a **minimal** bare-CLI image, the **standard** CLI/server image (the default when neither switch is set), and a **desktop** image. For desktop builds you then pick which environment to install and how many applications come with it.
+Armbian 提供三类镜像：仅含基本命令行软件的精简版、标准命令行或服务器版（以下两个选项均未启用时的默认类型），以及桌面版。构建桌面镜像时还可以选择桌面环境和预装应用档位。
 
 #### BUILD_MINIMAL
 
 `string`
 
-- `yes`: build a bare command-line image with only the essential packages
-- `no` (default)
+- `yes`：构建仅含必要软件包的精简命令行镜像。
+- `no`（默认）
 
-Produces the smallest possible image — no desktop and none of the extra server utilities that ship in the standard CLI image — so it boots fast and leaves the most room for your own workload. It suits headless appliances and single-application deployments where you install exactly what you need on top. **Not compatible** with `BUILD_DESKTOP=yes`; leaving both switches at `no` builds the standard CLI/server image instead.
+生成尽可能小的镜像，不安装桌面，也不包含标准命令行镜像附带的其他服务器工具。它启动较快，适用于无显示器的设备及单应用部署，便于按需安装软件。此选项与 `BUILD_DESKTOP=yes` 互斥。两个选项均为 `no` 时构建标准命令行或服务器镜像。
 
 #### BUILD_DESKTOP
 
 `string`
 
-- `yes`: build a graphical desktop image
-- `no` (default)
+- `yes`：构建带图形桌面的镜像。
+- `no`（默认）
 
-Adds a full graphical desktop on top of the base system. When set, choose the desktop with [`DESKTOP_ENVIRONMENT`](#desktop_environment) and how much software it bundles with [`DESKTOP_TIER`](#desktop_tier); in interactive mode the build prompts for both. Mutually exclusive with `BUILD_MINIMAL=yes`.
+在基础系统上安装图形桌面。使用 [`DESKTOP_ENVIRONMENT`](#desktop_environment) 选择桌面环境，使用 [`DESKTOP_TIER`](#desktop_tier) 选择预装软件档位。交互构建时会提示选择这两项。此选项与 `BUILD_MINIMAL=yes` 互斥。
 
 #### DESKTOP_ENVIRONMENT
 
 `string`
 
-Which desktop environment to install when `BUILD_DESKTOP=yes` — for example `xfce`, `gnome`, `kde-plasma`, `mate` or `cinnamon`. Setting it on the command line skips the interactive prompt. The list of available environments is defined per release by [armbian-config](/config/desktops/), so not every desktop is offered on every board and release combination.
+设置 `BUILD_DESKTOP=yes` 时要安装的桌面环境，例如 `xfce`、`gnome`、`kde-plasma`、`mate` 或 `cinnamon`。在命令行设置后会跳过交互提示。[armbian-config](/config/desktops/) 会按发行版定义可选桌面，各板型与发行版组合的可用环境可能不同。
 
 #### DESKTOP_TIER
 
 `string`
 
-- `minimal`: the desktop environment on its own, with almost no extra applications
-- `mid`: the desktop plus a common everyday application set — browser, file manager, media and utilities (the interactive default)
-- `full`: the desktop plus the complete bundled application set, including the heavier office and productivity apps
+- `minimal`：只安装桌面环境，几乎不附带额外应用。
+- `mid`：桌面环境及常用应用，例如浏览器、文件管理器、媒体播放器与工具（交互模式下的默认选项）。
+- `full`：桌面环境及全套预装应用，包括占用空间较多的办公和生产力软件。
 
-Controls how much software is preinstalled alongside the desktop, letting you trade image size against out-of-the-box convenience.
+控制桌面镜像中预装的软件数量，以便在镜像大小和开箱可用性之间取舍。
 
 #### TUNING_PROFILE
 
-`string` · default: `desktop` for desktop images, else `sbc`
+`string` · 默认：桌面镜像为 `desktop`，其他镜像为 `sbc`
 
-- `sbc`: SD card or eMMC boot. Minimise writes to extend flash life.
-- `balanced`: distribution defaults
-- `desktop`: interactive use. Keep the UI responsive.
-- `builder`: compile or CI host on SSD/NVMe
-- `nas`: file server with large streaming writes
-- `none`: do not apply a profile
+- `sbc`：从 SD 卡或 eMMC 启动，尽量减少写入以延长闪存寿命。
+- `balanced`：使用发行版默认设置。
+- `desktop`：交互式使用，优先保持图形界面的响应速度。
+- `builder`：使用 SSD 或 NVMe 的编译或 CI 主机。
+- `nas`：有大量持续写入的文件服务器。
+- `none`：不应用调优方案。
 
-The [armbian-config tuning profile](/config/storage/#tuning-profile) that the image applies on first boot. The profile sets swappiness, dirty limits, writeback intervals, the ext4 commit interval and the CPU energy bias. Change it later with `armbian-config`.
+指定镜像首次启动时应用的 [armbian-config 调优方案](/config/storage/#tuning-profile)。调优方案设置交换倾向、脏数据上限、回写间隔、ext4 提交间隔和 CPU 能耗偏好。启动后仍可通过 `armbian-config` 更改。

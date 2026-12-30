@@ -1,26 +1,26 @@
 ---
-seo_title: "Armbian filesystem & image build switches"
-description: "Root filesystem type, Btrfs options, LUKS encryption, partition sizes and labels, sector size and image compression for the Armbian build."
+seo_title: "Armbian 文件系统与镜像构建选项"
+description: "设置根文件系统、Btrfs、LUKS 加密、分区大小和卷标、扇区大小及镜像压缩。"
 ---
 
-# Filesystem
+# 文件系统 { #filesystem }
 
-Root filesystem type, encryption, partition sizes and labels, and how the finished image is compressed.
+配置根文件系统类型、加密、分区大小和卷标，以及成品镜像的压缩方式。
 
-## Root filesystem
+## 根文件系统 { #root-filesystem }
 
 #### ROOTFS_TYPE
 
-`string` · default: `ext4`
+`string` · 默认：`ext4`
 
-- `ext4` (default)
+- `ext4`（默认）
 - `f2fs`
 - `btrfs`
 - `nilfs2`
 - `xfs`
 - `nfs`
 
-Create image with different root filesystems instead of default `ext4`. Requires setting `FIXED_IMAGE_SIZE` to something smaller than the size of your SD card for `F2FS`
+可使用默认 `ext4` 以外的根文件系统。如果选择 F2FS，须将 `FIXED_IMAGE_SIZE` 设为小于目标 SD 卡实际容量的值。
 
 #### BTRFS_CHECKSUM
 
@@ -31,37 +31,34 @@ Create image with different root filesystems instead of default `ext4`. Requires
 - `sha256`
 - `blake2`
 
-Override the default `btrfs` filesystem [checksum algorithm](https://btrfs.readthedocs.io/en/stable/Checksumming.html).  If `BTRFS_CHECKSUM` is unspecified, the checksum is chosen automatically by `mkfs.btrfs`, which currently defaults to `crc32c`.
+覆盖 `btrfs` 文件系统的默认[校验和算法](https://btrfs.readthedocs.io/en/stable/Checksumming.html)。未指定 `BTRFS_CHECKSUM` 时，由 `mkfs.btrfs` 自动选择，默认使用 `crc32c`。
 
-!!! tip "Tip"
+!!! tip "选择校验和算法"
 
-    Choose `BTRFS_CHECKSUM=blake2` for better error detection at the cost of increased CPU usage.
+    设置 `BTRFS_CHECKSUM=blake2` 可获得更强的校验能力，但会增加 CPU 开销。
 
 #### BTRFS_COMPRESSION
 
-`string` · default: `zlib`
+`string` · 默认：`zlib`
 
 - `lzo`
 - `none`
-- `zlib` (default)
+- `zlib`（默认）
 - `zstd`
 
-When choosing `ROOTFS_TYPE=btrfs`, select `btrfs` filesystem compression method and compression level. By default, the compression is `zlib`.
+选择 `ROOTFS_TYPE=btrfs` 时，可指定 `btrfs` 的压缩方法和级别。默认使用 `zlib`。
 
-!!! tip "Note"
+!!! tip "压缩参数的生效范围"
 
-    The script does not check the legality of the input variable (compression ratio). Input like `zlib:1234` is legal to the script but illegal to the kernel. Beware that setting this option does affect image creation only (shrinking disk size) and will not adjust `/etc/fstab`, so it is up to the user to later edit `/etc/fstab` if compression in daily operation is also wanted (beware of severe performance penalties with random IO patterns and heavy compression algorithms!).
+    脚本不会校验压缩级别，例如会接受内核不支持的 `zlib:1234`。此选项只影响镜像创建时的压缩，不会更改 `/etc/fstab`。如果系统日常运行时也需要压缩，请自行设置挂载选项。对随机 I/O 密集的负载，较重的压缩算法可能明显降低性能。
 
 #### BTRFS_ROOT_SUBVOLUME
 
 `string`
 
-When using a BTRFS image as a file system, the volume `/` is placed on
-btrfs subvolume `@`. The same subvolume is set as default for mounting without
-specifying the `subvol=@` option at the time the image is mounted.
+使用 Btrfs 时，根目录 `/` 默认位于 `btrfs` 子卷 `@`。构建也会把该子卷设为默认挂载子卷，因此挂载镜像时不必指定 `subvol=@`。
 
-Using `BTRFS_ROOT_SUBVOLUME`, you can set a different name for the
-root filesystem subvolume:
+使用 `BTRFS_ROOT_SUBVOLUME` 可为根文件系统指定其他子卷名称：
 
 ```sh
 ./compile.sh ROOTFS_TYPE=btrfs BTRFS_ROOT_SUBVOLUME=@root
@@ -74,9 +71,9 @@ root filesystem subvolume:
 - yes
 - no
 
-LUKS (Linux Unified Key Setup) is a specification for block device encryption. It establishes an on-disk format for the data, as well as a passphrase/key management policy. LUKS uses the kernel device mapper subsystem via the dm-crypt module.
+LUKS（Linux Unified Key Setup）是用来加密块设备的规范，定义了磁盘上的数据格式及口令与密钥的管理规则。LUKS 通过 dm-crypt 模块使用内核的设备映射子系统。
 
-```title="When enabled, you need to provide additional information:"
+```title="启用 LUKS 时需提供的其他参数"
 CRYPTROOT_PASSPHRASE="MYSECRECTPASS"             # Mandatory, except with CRYPTROOT_AUTOUNLOCK
 CRYPTROOT_AUTOUNLOCK="yes"                       # Default: no. Unattended unlocking with a keyfile; CRYPTROOT_PASSPHRASE is not used
 CRYPTROOT_SSH_UNLOCK="yes"                       # Default: yes
@@ -85,101 +82,101 @@ CRYPTROOT_MAPPER=armbian-root                   # Default: armbian-root
 CRYPTROOT_PARAMETERS="custom cryptsetup options" # Default: --pbkdf pbkdf2
 ```
 
-!!! tip "Tips and warnings"
+!!! tip "设置提示和注意事项"
 
-    - Private key can be placed in `$USERPATCHES_PATH/dropbear_authorized_keys` or they will be generated in `output/images/*.key` file
-    - If you want to do the encryption part from scratch, check out [this](https://forum.armbian.com/topic/15618-full-root-filesystem%C2%A0encryption%C2%A0on-an-armbian-system-new-replaces-2017-tutorial-on-this-topic/) forum post.
-    - This function might not work well with all distributions.
-    - CRYPTROOT_MAPPER name might affect parallel image building
-    - CRYPTROOT_PARAMETERS may not contain `=`; separate switches with spaces
-    - CRYPTROOT_AUTOUNLOCK stores encryption key in the /etc/rootfs.key
-    - With CRYPTROOT_AUTOUNLOCK, the build formats the root with a generated keyfile only. It does not use CRYPTROOT_PASSPHRASE.
-    - With CRYPTROOT_AUTOUNLOCK, all copies of an image share one key. On first boot, `armbian-luks-rekey` gives each installation its own keyfile and re-encrypts the root online with a new volume key. The system is slower until this finishes. The motd and a desktop notice show the progress. A reboot is safe: the re-encryption continues. The partition resize runs after the re-key.
-    - The re-key needs LUKS2, the default. A LUKS1 root (`--type luks1` in CRYPTROOT_PARAMETERS) keeps the image key.
-    - When the motd notice is gone, check that the re-key finished: the log ends with `done`. The service also disables itself when it skips the re-key, for example on LUKS1. If it failed, the image key still unlocks the root. A common cause is a full `/boot`: see `BOOTSIZE`. The service tries again on the next boot.
-    - CRYPTROOT_AUTOUNLOCK protects against a reused image key, not against a stolen disk: the key is in the initramfs on the unencrypted `/boot`. To protect a stolen disk, disable CRYPTROOT_AUTOUNLOCK and set CRYPTROOT_PASSPHRASE. CRYPTROOT_SSH_UNLOCK lets you type that passphrase over SSH.
+    - 将用于 SSH 解锁的客户端**公钥**写入 `$USERPATCHES_PATH/dropbear_authorized_keys`，或由构建在 `output/images/*.key` 中生成密钥。不要将客户端私钥写入授权公钥列表。参见 [Dropbear 授权密钥说明](https://manpages.debian.org/trixie/dropbear-bin/dropbear.8.en.html)。
+    - 如需从头配置加密，参见[论坛教程](https://forum.armbian.com/topic/15618-full-root-filesystem%C2%A0encryption%C2%A0on-an-armbian-system-new-replaces-2017-tutorial-on-this-topic/)。
+    - 此功能在部分发行版中可能无法正常工作。
+    - `CRYPTROOT_MAPPER` 名称可能影响并行镜像构建。
+    - `CRYPTROOT_PARAMETERS` 中不能含有 `=`，选项用空格分隔。
+    - `CRYPTROOT_AUTOUNLOCK` 将加密密钥写入 `/etc/rootfs.key`。
+    - 使用 `CRYPTROOT_AUTOUNLOCK` 时，构建仅使用生成的密钥文件格式化根文件系统，不使用 `CRYPTROOT_PASSPHRASE`。
+    - 启用 `CRYPTROOT_AUTOUNLOCK` 时，同一镜像的所有副本在初始状态下共用卷密钥。首次启动时，`armbian-luks-rekey` 会为每个安装生成独立密钥文件，并用新的卷密钥对根文件系统在线重新加密。在此期间系统可能较慢，登录提示和桌面通知会显示进度。重启后会继续重新加密，更换密钥后才会执行分区扩容。
+    - 更换密钥需要 LUKS2（默认）。如果根文件系统使用 LUKS1（在 `CRYPTROOT_PARAMETERS` 中指定 `--type luks1`），会保留原镜像的密钥。
+    - 登录提示消失后，请检查日志最后是否为 `done`，确认已完成更换。服务在跳过更换时（如使用 LUKS1）也会自行关闭。失败时仍可用原镜像密钥解锁，常见原因是 `/boot` 空间不足，见 `BOOTSIZE`。下次启动会再次尝试。
+    - `CRYPTROOT_AUTOUNLOCK` 可避免多个镜像副本继续共用同一卷密钥，但密钥在未加密的 `/boot` 分区中的 initramfs 里，无法防范磁盘被盗后读取数据。需要防范此类风险时，请关闭自动解锁并设置 `CRYPTROOT_PASSPHRASE`。用 `CRYPTROOT_SSH_UNLOCK` 可通过 SSH 输入口令。
 
-```bash title="Check the first-boot re-key"
+```bash title="检查首次启动时的卷密钥更新"
 systemctl is-enabled armbian-luks-rekey          # disabled: finished or skipped
 sudo tail -n 3 /var/log/armbian-luks-rekey.log   # last line: "<date> | done"
 ```
 
-## Partitions, sizes and labels
+## 分区、大小与卷标 { #partitions-sizes-and-labels }
 
 #### SECTOR_SIZE
 
-`value`
+数值
 
-- `512` (default, for SD/EMMC/...)
-- `4096` (for UFS, requires util-linux >2.41. Tested on Debian Trixie host)
+- `512`（默认，适用于 SD 卡、eMMC 等）。
+- `4096`（用于 UFS，需要 util-linux 高于 2.41；上游在 Debian Trixie 构建主机上测试过）。
 
-Logical sector size the build passes to `sfdisk --sector-size` and to `losetup -b` when partitioning and attaching the raw image, so the partition table is aligned for the target media. Leave it at `512`, which suits SD cards, eMMC and most storage; set `4096` only for UFS-based devices, which expose 4K sectors and need a host with util-linux newer than 2.41.
+镜像分区和挂载时，构建框架向 `sfdisk --sector-size` 和 `losetup -b` 传入逻辑扇区大小，以便针对目标介质对齐分区表。SD 卡、eMMC 及多数介质使用默认的 `512`。只为使用 4 KiB 扇区的 UFS 设备设为 `4096`，并确保构建主机的 util-linux 高于 2.41。
 
 #### UEFISIZE
 
-`integer` (MiB) · default: `0`
+`integer`（MiB）· 默认：`0`
 
-Size in MiB of the UEFI/ESP (EFI System Partition) that carries the bootloader on UEFI-booting targets such as x86 and some ARM64 boards; `0` disables it, which is the default because most Armbian boards boot from U-Boot rather than UEFI. GRUB images default to 512. On GRUB images, set `BOOTFS_TYPE=ext4` (or `ext2`) with `BOOTSIZE` to get a separate `/boot`. The EFI partition then mounts at `/boot/efi`. With `CRYPTROOT_ENABLE=yes` and no separate `/boot`, the EFI partition is `/boot`: `BOOTSIZE` sets its size, and `UEFISIZE` overrides it. `BOOTSIZE` 1 to 8 gives the 512 MiB default.
+设置 EFI 系统分区（ESP）的大小，单位为 MiB。x86 和部分 ARM64 板型从 UEFI 启动时，引导加载程序位于此分区。`0` 表示不创建该分区，适用于多数从 U-Boot 启动的 Armbian 板型。GRUB 镜像默认使用 512 MiB。要在 GRUB 镜像中创建独立的 `/boot`，可设置 `BOOTFS_TYPE=ext4` 或 `ext2`，并设置 `BOOTSIZE`，此时 ESP 挂载到 `/boot/efi`。若启用 `CRYPTROOT_ENABLE=yes` 且没有单独的 `/boot`，ESP 就是 `/boot`；大小由 `BOOTSIZE` 决定，并可由 `UEFISIZE` 覆盖。此处 `BOOTSIZE` 为 1 至 8 时使用默认的 512 MiB。
 
 #### BIOSSIZE
 
-`integer` (MiB) · default: `0`
+`integer`（MiB）· 默认：`0`
 
-Size in MiB of a small legacy BIOS boot partition, needed only when a GPT-partitioned image must also boot on old BIOS/CSM x86 firmware so GRUB has somewhere to embed its core. It defaults to `0` (no such partition), since most images target either UEFI or ARM boards that do not need it. A non-zero value is rejected on MBR partition tables, where it has no meaning.
+传统 BIOS 启动分区的大小，单位为 MiB。只有在 GPT 镜像还要通过旧式 x86 BIOS 或 CSM 启动时，才需要这个小分区容纳 GRUB 核心。默认 `0` 表示不创建，适用于 UEFI 或多数 ARM 板型。MBR 分区表不接受非零值。
 
 #### BOOTSIZE
 
-`integer` · default: `256` (when a separate `/boot` is required)
+`integer` · 默认：`256`（需要独立的 `/boot` 时）
 
-Size in MB of a separate `/boot` partition, created when the root filesystem cannot hold the boot files itself — typically when `ROOTFS_TYPE` is something other than `ext4` (btrfs, f2fs, nilfs2, and so on) or a board otherwise requires a dedicated boot partition. GRUB images also get it when `BOOTFS_TYPE` is `ext4` or `ext2`; see `UEFISIZE`. On GRUB images with `CRYPTROOT_ENABLE=yes` and no separate `/boot`, `BOOTSIZE` sizes the EFI partition, which is `/boot`. Desktop images need room for two initramfs copies there: use `BOOTSIZE=2048`. With less, the first-boot re-key of CRYPTROOT_AUTOUNLOCK can fail. Individual board configs override it where their bootloader needs more room, and the partitioning step falls back to a 256 MB default if a boot partition is required but the value is left empty or unusably small. Leave it alone unless you know the target needs a larger `/boot`.
+指定独立 `/boot` 分区的大小。根文件系统无法放置启动文件时（例如 `ROOTFS_TYPE` 为 Btrfs、F2FS、NILFS2 等），或板型要求独立启动分区时，会创建该分区。GRUB 镜像在 `BOOTFS_TYPE` 为 `ext4` 或 `ext2` 时也会创建，详见 `UEFISIZE`。若 GRUB 镜像启用 `CRYPTROOT_ENABLE=yes` 且没有独立的 `/boot`，则由 `BOOTSIZE` 设置作为 `/boot` 的 ESP 大小。桌面镜像要留出两份 initramfs 的空间，可设 `BOOTSIZE=2048`，空间不足可能导致 CRYPTROOT_AUTOUNLOCK 首次启动时更换卷密钥失败。部分板型会覆盖此值。需要启动分区但未设置或所设值过小时，框架会回退到默认的 256。
 
 #### FIXED_IMAGE_SIZE
 
 `integer`
 
-Forces the output image to a fixed size in megabytes instead of the default behaviour, where the build makes the image just large enough to hold the root filesystem. Set it when you need a predictable image size — for example to fit a specific card, to leave free space for later growth, or because a filesystem such as f2fs requires a pre-sized image and the build will refuse to continue without it.
+将成品镜像固定为指定大小（单位按框架的镜像大小选项处理）。默认只分配足以容纳根文件系统的空间。如果要匹配特定存储卡、预留空间，或使用需要预设镜像大小的 F2FS，可设置此选项。
 
 #### EXTRA_ROOTFS_MIB_SIZE
 
-`integer` · default: `0`
+`integer` · 默认：`0`
 
-Adds this many MiB of free space to the root filesystem partition, on top of the size the build calculates from the rootfs contents. Use it when the default headroom is too tight — for packages added at first boot, logs or data — without pinning the whole image to a fixed size the way `FIXED_IMAGE_SIZE` does.
+在框架按根文件系统内容计算出的分区大小上，再增加指定的 MiB 空间。适用于首次启动需要新增软件包、日志或数据的场景，不必用 `FIXED_IMAGE_SIZE` 固定整个镜像。
 
 #### BOOT_FS_LABEL
 
-`string` · default: `armbi_boot`
+`string` · 默认：`armbi_boot`
 
-Filesystem label written to the separate `/boot` partition when one is created, used so `/etc/fstab` and boot scripts can refer to it by a stable name rather than a shifting device node. The default `armbi_boot` is fine for almost every build; override it only when a board's bootloader or an external tool expects a particular label.
+为独立的 `/boot` 分区写入文件系统卷标，使 `/etc/fstab` 和启动脚本可以引用稳定的名称，而不依赖可能改变的设备节点。一般使用默认的 `armbi_boot`；板型的引导加载程序或外部工具有指定要求时才覆盖。
 
 #### ROOT_FS_LABEL
 
-`string` · default: `armbi_root`
+`string` · 默认：`armbi_root`
 
-Filesystem label written to the root partition, letting the system and the kernel command line locate root by label (`root=LABEL=...`) rather than by a device path that can change between boards and adapters. The default `armbi_root` suits standard builds; change it only when something downstream keys off a specific root label.
+为根分区写入文件系统卷标，使系统和内核命令行可以通过 `root=LABEL=...` 定位根分区，而不依赖随板型和适配器变化的设备路径。通常保留 `armbi_root`，只有下游工具明确要求特定卷标时才更改。
 
 #### UEFI_FS_LABEL
 
-`string` · default: `armbi_efi`
+`string` · 默认：`armbi_efi`
 
-Filesystem label for the FAT32 EFI System Partition. The build forces it to uppercase before running `mkfs.fat`, as FAT32 volume labels are case-insensitive and conventionally uppercase, so a value like `armbi_efi` appears as `ARMBI_EFI`. Override it when the partition should show a specific name — this is the label Windows or macOS users see if they mount the card.
+FAT32 格式的 EFI 系统分区卷标。由于 FAT32 卷标不区分大小写且通常用大写，构建会在运行 `mkfs.fat` 前转成大写，例如 `armbi_efi` 最终显示为 `ARMBI_EFI`。Windows 或 macOS 用户挂载该卡时会看到此卷标。
 
 #### UEFI_MOUNT_POINT
 
-`string` · default: `/boot/efi`
+`string` · 默认：`/boot/efi`
 
-Directory where the EFI System Partition is mounted inside the image, and the path written into `/etc/fstab`. The default `/boot/efi` follows the usual Linux convention; some families override it, for example Raspberry Pi mounts it at `/boot/firmware` where its bootloader and config live. Change it only to match a board's expected firmware layout.
+EFI 系统分区在镜像中的挂载目录，也是写入 `/etc/fstab` 的路径。通常是 `/boot/efi`。例如 Raspberry Pi 会将其设为 `/boot/firmware`，因为引导加载程序和配置在那里。应按板型的固件布局设置。
 
 #### UEFI_MOUNT_POINT_SKIP_FSTAB
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Controls whether the EFI partition gets an active `/etc/fstab` entry. Left at `no`, the partition is mounted normally at boot; set `yes` and the build writes the same line commented out instead, so the EFI partition is not auto-mounted. Use it for boards or firmware that access the ESP directly and would be disturbed by it being mounted, or where you want to manage that mount yourself.
+控制是否为 EFI 分区在 `/etc/fstab` 中写入生效条目。设为 `no` 时正常自动挂载；设为 `yes` 时，框架会注释该条目。如果固件直接访问 ESP、不应由系统自动挂载，或要自行管理挂载，可使用此项。
 
 #### CHECK_LOOP_FOR_SIZE
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Guards against a race where the kernel has not yet reported the loop device's real size after it is attached, which can lead to a truncated or corrupt image. Left at the default `yes`, the build waits and checks the loop device reports the expected size before continuing. Set `no` only to work around a host where the check misbehaves, understanding you lose that safety net.
+防止环回设备刚连接、内核还没报告实际大小时继续构建，否则可能生成截断或损坏的镜像。默认 `yes` 会等待并核对设备报告的大小。只有确认主机检查异常且接受取消此项保护时，才设为 `no`。
 
 #### FORCE_BOOTSCRIPT_UPDATE
 
@@ -187,48 +184,48 @@ Guards against a race where the kernel has not yet reported the loop device's re
 
 - yes | no
 
-- yes: force bootscript to get updated during bsp package upgrade
+- yes：板级支持包升级时强制更新启动脚本。
 
-Normally the boot script (`boot.cmd`/`boot.scr`) is treated as user-editable and left alone once installed, so a board-support package upgrade does not clobber local boot changes. Set `yes` to force the BSP package to overwrite it on every upgrade instead — used by boards where the boot script must always track the packaged version. Several board configs set this themselves; leave it unset unless you specifically need that behaviour.
+默认情况下，启动脚本（`boot.cmd` 或 `boot.scr`）安装后允许用户编辑，升级板级支持包时会保留本地改动。设为 `yes` 后，每次升级都会覆盖脚本。部分板型要求启动脚本与软件包同步并已设置此项，一般无需手动更改。
 
-## Image compression
+## 镜像压缩 { #image-compression }
 
 #### SKIP_COMPRESSING
 
-`comma/space-separated list of file extensions`
+以逗号或空格分隔的文件扩展名列表
 
-- e.g. `iso,qcow2`: leave images of these formats uncompressed even when `COMPRESS_OUTPUTIMAGE` enables `xz`/`zstd`
-- empty: (default) compress everything
+- 例如 `iso,qcow2`：即使 `COMPRESS_OUTPUTIMAGE` 启用了 `xz` 或 `zstd`，也不压缩这些格式。
+- 空值（默认）：压缩所有适用格式。
 
-A global, comma- or space-separated list of image file extensions to leave uncompressed even when `COMPRESS_OUTPUTIMAGE` requests `xz` or `zstd`. It is empty by default, so every produced image is compressed. Images matched here are still checksummed when `COMPRESS_OUTPUTIMAGE` includes `sha`; only the compression step is skipped. Use it for formats consumed as-is — `qcow2` imported straight into a hypervisor, or `iso` mounted as a virtual CD — where compression would only add a pointless decompress step for the end user.
+全局设置由逗号或空格分隔的扩展名列表，用于在 `COMPRESS_OUTPUTIMAGE` 启用了 `xz` 或 `zstd` 的情况下跳过匹配的镜像格式。若设置了 `sha`，仍会生成校验和。可用于要直接导入虚拟化软件的 `qcow2`，或作为虚拟光驱挂载的 `iso`，省去使用前的解压步骤。
 
 #### COMPRESS_OUTPUTIMAGE
 
-`comma-separated list`
+以逗号分隔的列表
 
-Selects the post-processing applied to the finished image for redistribution — checksums, a GPG signature and/or a compressed archive — as a comma-separated list of the tokens below. If it is left empty (or `no`), the build falls back to `sha,img`, producing a plain uncompressed image with a SHA256 checksum. Add `xz` or `zstd` to ship a compressed image, and `gpg` to sign it; the two nested ratio switches tune how hard each compressor works.
+选择分发镜像时的后处理步骤，包括校验和、GPG 签名及压缩。用逗号分隔下方的选项。如果留空或设为 `no`，框架回退到 `sha,img`，生成未压缩镜像及 SHA-256 校验和。加入 `xz` 或 `zstd` 可压缩镜像，加入 `gpg` 可签名，压缩级别可用下方的嵌套选项调节。
 
-- sha: generate SHA256 hash for image
-- gpg: sign image using gpg
-- xz: compress image only using xz format
-  - **IMAGE_XZ_COMPRESSION_RATIO** ( 0 - 9 ) xz image compression level. Left unset it is auto-selected per host (and forced to `0` on stable `BETA=no` builds). Beware of memory consumption when going higher
-- zstd: compress image only using zstd format
-  - **ZSTD_COMPRESSION_LEVEL** ( 1 - 22 ) zstd image compression level. Left unset it is auto-selected per host (from `9`, up to `22` with more threads and memory). Beware of memory consumption when going higher
+- sha：生成镜像的 SHA-256 校验和。
+- gpg：用 GPG 对镜像签名。
+- xz：使用 xz 格式压缩镜像。
+  - **IMAGE_XZ_COMPRESSION_RATIO**（0–9）：xz 压缩级别。未设置时由主机条件决定，稳定构建（`BETA=no`）则强制设为 `0`。级别越高，可能消耗越多内存。
+- zstd：使用 zstd 格式压缩镜像。
+  - **ZSTD_COMPRESSION_LEVEL**（1–22）：zstd 压缩级别。未设置时按主机条件选择，通常从 `9` 起，在有更多线程与内存时可到 `22`。较高的级别可能消耗更多内存。
 
 #### IMAGE_XZ_MEMLIMIT
 
-`string` · default: ~10GiB
+`string` · 默认：约 10 GiB
 
-Hard memory ceiling handed to `xz --memlimit-compress` when compressing the image, a backstop that makes the encoder scale its own thread count down rather than risk an out-of-memory kill on a busy or small host. By default the build uses about 10 GiB, automatically lowered to the memory actually available when the host has less. Set an explicit value such as `4GiB` to cap it further on constrained machines, or raise it if you have plenty of RAM and want xz to parallelise more aggressively.
+通过 `xz --memlimit-compress` 为镜像压缩设置内存硬上限，让编码器在内存不足时自动降低线程数。框架通常使用约 10 GiB；主机可用内存更少时会自动调低。资源有限的主机可显式设为 `4GiB` 等值；内存充足时也可提高，以增加 xz 的并行度。
 
 #### ROOTFS_COMPRESSION_RATIO
 
-`integer` · default: `5`
+`integer` · 默认：`5`
 
-zstd compression level applied when packing the root filesystem tarball. The default `5` is a fast, light setting suited to the throwaway rootfs produced during a normal build; when the build is instead generating the shared rootfs cache artifact it raises this to `15`, trading CPU time for a smaller cached download that many later builds reuse. Raise it for smaller local rootfs archives at the cost of build time, or lower it to speed builds up.
+打包根文件系统 tar 包时的 zstd 压缩级别。普通构建默认使用较快的 `5`。生成供多次构建复用的根文件系统缓存产物时，级别提高为 `15`，以更多 CPU 时间换取更小的下载包。可按本地归档大小与构建速度的需要上调或下调。
 
 #### COMPRESS_MAX_THREADS
 
-`integer` · default: `16`
+`integer` · 默认：`16`
 
-Upper limit on how many threads xz/zstd may use when compressing the image and rootfs. The build normally uses as many threads as the host has, capped at `16`, because past that point extra threads give little wall-time gain while consuming a lot of memory. Lower it to leave CPU and RAM for other work, or raise it on a large, well-provisioned build host. A non-numeric or zero value is ignored and falls back to the default `16`.
+xz 或 zstd 压缩镜像与根文件系统时的线程上限。构建通常使用主机可用线程，最多 `16`；更高的线程数通常增加内存占用，但缩短的时间有限。可调低以保留 CPU 和内存，也可在资源充足的主机上调高。非数值或零值会回退到默认 `16`。

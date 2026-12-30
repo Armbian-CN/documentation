@@ -1,92 +1,92 @@
 ---
-seo_title: "Armbian image branding / vendor build switches"
-description: "Rebrand Armbian images: VENDOR, VENDORURL, VENDORLOGO, MAINTAINER and related switches that write /etc/os-release, /etc/issue, the login MOTD and .deb package metadata."
+seo_title: "Armbian 镜像品牌定制选项"
+description: "用 VENDOR、VENDORURL、VENDORLOGO、MAINTAINER 等选项设置系统标识、登录提示和 .deb 软件包元数据。"
 ---
 
-# Branding
+# 品牌定制 { #branding }
 
-Rebrand the built image's identity — the OS name, URLs, logo, MOTD colour and package maintainer. Set these to ship your own white-labelled images instead of stock Armbian. They are normally set together in a [build configuration file](/build-framework/getting-started/#cli).
+可以改写镜像的系统名称、URL、标志、登录提示颜色和软件包维护者信息，从而发布使用自有标识的镜像。一般在同一个[构建配置文件](/build-framework/getting-started/#cli)中设置这些选项。
 
-These switches populate the image's identity files: `/etc/os-release`, `/etc/issue` and `/etc/issue.net`, `/etc/armbian-release`, `/etc/armbian-image-release`, the login MOTD, and the `Maintainer` field of the generated `.deb` packages.
+这些选项会填充 `/etc/os-release`、`/etc/issue`、`/etc/issue.net`、`/etc/armbian-release`、`/etc/armbian-image-release`、登录提示（MOTD）以及生成的 `.deb` 软件包的 `Maintainer` 字段。
 
-!!! info "Defaults are deliberate placeholders"
-    Left unset, the framework fills these with placeholder fallbacks (shown as the defaults below), so an un-branded build identifies itself as `Armbian-unofficial` rather than masquerading as an official release. A branded build overrides the whole group — see the [example](#a-full-rebrand) at the end.
+!!! info "默认值用于标记非官方构建"
+    未设置这些选项时，框架采用下方列出的占位默认值。此时镜像标识为 `Armbian-unofficial`。如需定制品牌，请一并设置这些选项，参见文末[示例](#a-full-rebrand)。
 
 #### VENDOR
 
-`string` · default: `Armbian-unofficial`
+`string` · 默认：`Armbian-unofficial`
 
-The vendor / OS name. Written to `/etc/os-release` `PRETTY_NAME` (as `<VENDOR> <version> <release>`), `/etc/issue`, `/etc/issue.net` and `/etc/armbian-release`. When unset it becomes `Armbian-unofficial`, marking the image as not an official build.
+厂商或操作系统名称，写入 `/etc/os-release` 的 `PRETTY_NAME`（格式为 `<VENDOR> <version> <release>`），以及 `/etc/issue`、`/etc/issue.net` 和 `/etc/armbian-release`。未设置时使用 `Armbian-unofficial`。
 
 #### VENDORPRETTYNAME
 
-`string` · optional
+`string` · 可选
 
-A friendly vendor name recorded in `/etc/armbian-image-release` (`VENDORPRETTYNAME=`). Defaults to `VENDOR` in the image when left unset.
+供用户阅读的厂商名称，写入 `/etc/armbian-image-release` 的 `VENDORPRETTYNAME=`。留空时使用镜像中的 `VENDOR`。
 
 #### VENDORCOLOR
 
-`string` (ANSI 256 / `R;G;B`) · default: `247;16;0`
+`string`（ANSI 256 色或 `R;G;B`）· 默认：`247;16;0`
 
-Colour used for the vendor logo in the login MOTD. Written to `/etc/armbian-release`.
+登录提示中厂商标志的颜色，写入 `/etc/armbian-release`。
 
 #### VENDORURL
 
-`string` (URL) · default: `https://duckduckgo.com/`
+`string`（URL）· 默认：`https://duckduckgo.com/`
 
-Home page for the OS — os-release `HOME_URL`.
+操作系统主页，对应 os-release 中的 `HOME_URL`。
 
 #### VENDORDOCS
 
-`string` (URL) · default: `https://docs.armbian.com/`
+`string`（URL）· 默认：`https://docs.armbian.com/`
 
-Documentation URL, recorded in `/etc/armbian-release`.
+文档地址，写入 `/etc/armbian-release`。
 
 #### VENDORSUPPORT
 
-`string` (URL) · default: `https://community.armbian.com/`
+`string`（URL）· 默认：`https://community.armbian.com/`
 
-Support URL — os-release `SUPPORT_URL`.
+支持服务地址，对应 os-release 中的 `SUPPORT_URL`。
 
 #### VENDORPRIVACY
 
-`string` (URL) · default: `https://duckduckgo.com/`
+`string`（URL）· 默认：`https://duckduckgo.com/`
 
-Privacy-policy URL — os-release `PRIVACY_POLICY_URL`.
+隐私政策地址，对应 os-release 中的 `PRIVACY_POLICY_URL`。
 
 #### VENDORBUGS
 
-`string` (URL) · default: `https://armbian.atlassian.net/`
+`string`（URL）· 默认：`https://armbian.atlassian.net/`
 
-Bug-report URL — os-release `BUG_REPORT_URL`.
+缺陷报告地址，对应 os-release 中的 `BUG_REPORT_URL`。
 
 #### VENDORLOGO
 
-`string` · default: `armbian-logo`
+`string` · 默认：`armbian-logo`
 
-Freedesktop icon name written to os-release `LOGO=` — the icon that tools like the desktop **About** dialog or `fastfetch` resolve from the icon theme. The framework only ships the `armbian-logo` assets (e.g. `/usr/share/pixmaps/armbian-logo.svg`), so a custom value (say `acme-logo`) resolves to nothing unless you also install a matching icon of that name. It is **not** the boot splash; to change the Plymouth boot logo see [Boot splash (Plymouth)](#boot-splash-plymouth) below.
+写入 os-release 的 `LOGO=` 的 Freedesktop 图标名称。桌面的「关于」窗口和 `fastfetch` 等工具会从图标主题查找它。框架仅提供 `armbian-logo` 的资源（例如 `/usr/share/pixmaps/armbian-logo.svg`）。使用 `acme-logo` 等自定义名称时，须另行安装同名图标。要更换启动时显示的标志，请参见下方的 [Plymouth 启动画面](#boot-splash-plymouth)。
 
 #### MAINTAINER
 
-`string` · default: `John Doe`
+`string` · 默认：`John Doe`
 
-Maintainer name written to the `Maintainer:` field of the generated `.deb` packages (`DEBIAN/control` and the changelog trailer) and recorded in `/etc/armbian-release`. It does not cryptographically sign the packages.
+软件包维护者姓名，写入生成的 `.deb` 软件包的 `Maintainer:` 字段（`DEBIAN/control` 以及软件包更新日志末尾），并记录在 `/etc/armbian-release`。此项不负责为软件包签名。
 
 #### MAINTAINERMAIL
 
-`string` · default: `john.doe@somewhere.on.planet`
+`string` · 默认：`john.doe@somewhere.on.planet`
 
-Maintainer e-mail written alongside `MAINTAINER` into the `.deb` `Maintainer:` field.
+维护者电子邮件地址，与 `MAINTAINER` 一同写入 `.deb` 的 `Maintainer:` 字段。
 
 #### PLYMOUTH
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Builds and installs the Plymouth graphical boot splash (the `armbian-plymouth-theme` package). Set `no` to skip it for a text-only boot or a smaller image. It is forced `no` on boards without desktop support (`DESKTOP_SUPPORT=no`). See [Boot splash (Plymouth)](#boot-splash-plymouth) for customising the logo.
+构建并安装图形化的 Plymouth 启动画面（`armbian-plymouth-theme` 软件包）。设为 `no` 时只保留文本启动输出，并可缩小镜像。对于无桌面支持的开发板（`DESKTOP_SUPPORT=no`），会强制设为 `no`。标志定制见 [Plymouth 启动画面](#boot-splash-plymouth)。
 
-## A full rebrand
+## 完整品牌定制示例 { #a-full-rebrand }
 
-Branded builds set the whole group together in a build config. For example, the values official Armbian images use:
+可以在构建配置中一并设置这组选项。以下为 Armbian 官方镜像使用的值：
 
 ```bash
 declare -g VENDOR="Armbian"
@@ -101,21 +101,21 @@ declare -g MAINTAINER="Armbian Linux"
 declare -g MAINTAINERMAIL="info@armbian.com"
 ```
 
-!!! note "Official builds"
-    When `VENDOR=Armbian`, the framework also refuses vendor branding on community / unsupported combinations (it resets several of these fields), so only genuinely official images carry the full Armbian identity.
+!!! note "官方构建"
+    设置 `VENDOR=Armbian` 时，框架会重置社区维护或不受支持的构建组合中的若干品牌字段。官方镜像使用完整的 Armbian 标识。
 
-## Boot splash (Plymouth)
+## Plymouth 启动画面 { #boot-splash-plymouth }
 
-The graphical boot splash is a separate asset from the branding switches above — it is **not** controlled by `VENDORLOGO`. It ships in the `armbian-plymouth-theme` package.
+图形启动标志是 `armbian-plymouth-theme` 软件包中的单独资源。上面的 `VENDORLOGO` 不控制这个标志。
 
-To use your own boot logo, replace the source image in the build framework:
+如需使用自定义启动标志，请更换构建框架中的源图片：
 
-- **File:** `packages/plymouth-theme-armbian/armbian-logo.png`
-- **Size:** a **square PNG**, resized to **256×256** at build time — supply 256×256 (or a larger square; it is downscaled), on a transparent background (the splash background is black).
+- **文件：**`packages/plymouth-theme-armbian/armbian-logo.png`
+- **尺寸：**透明背景的正方形 PNG，构建时会缩放到 **256×256**。可以提供 256×256 或更大的正方形图片。启动画面的背景为黑色。
 
-The build installs it as `/usr/share/plymouth/themes/armbian/bgrt-fallback.png`. The `bgrt-fallback` name means it is the logo used when the firmware provides no BGRT boot logo — the case on virtually all SBCs, so this is the logo you actually see.
+构建会将图片安装为 `/usr/share/plymouth/themes/armbian/bgrt-fallback.png`。当固件没有提供 BGRT 启动标志时，会使用该后备图片。单板计算机通常采用这一后备路径。
 
-Companion assets in the same folder: `watermark.png` (333×50, a wordmark shown centred) and `spinner.gif` (resized to a 52×52 throbber).
+同一目录还有 `watermark.png`（333×50，居中显示的文字标志）和 `spinner.gif`（缩放成 52×52 的加载动画）。
 
-!!! tip "Without editing the framework tree"
-    From `userpatches/customize-image.sh` you can overwrite `/usr/share/plymouth/themes/armbian/bgrt-fallback.png` (256×256) in the rootfs. Plymouth's early-boot copy lives in the initramfs, which the build regenerates after `customize-image.sh`, so dropping the file there is enough.
+!!! tip "保留构建框架源码"
+    也可以从 `userpatches/customize-image.sh` 覆盖目标根文件系统中的 `/usr/share/plymouth/themes/armbian/bgrt-fallback.png`（256×256）。Plymouth 早期启动时使用的副本位于 initramfs，而构建会在 `customize-image.sh` 运行后重新生成 initramfs。

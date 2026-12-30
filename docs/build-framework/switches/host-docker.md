@@ -1,11 +1,11 @@
 ---
-seo_title: "Armbian build host & Docker switches"
-description: "Configure the Armbian build host and the Docker build container: base image, auto-pull, pruning, OCI cache, expert mode and clean levels."
+seo_title: "Armbian 构建主机与 Docker 选项"
+description: "配置 Armbian 构建主机、Docker 基础镜像、自动拉取、清理级别、OCI 缓存和专家模式。"
 ---
 
-# Host
+# 构建主机与 Docker { #host }
 
-Control the build host and the Docker build container.
+配置运行构建作业的主机及 Docker 容器。
 
 #### EXPERT
 
@@ -13,23 +13,23 @@ Control the build host and the Docker build container.
 
 - `yes`
 
-Unlocks development features in the interactive menus, exposing boards, kernel branches and distribution releases that are otherwise hidden because they are unsupported or still in development. Off by default so the menus only offer combinations Armbian officially supports; set `yes` when you knowingly want to build for a board or release below "supported" status. This only affects interactive mode — passing the relevant parameters on the command line already bypasses the filter.
+在交互菜单中显示开发中的功能、板型、内核分支及发行版。默认关闭，因此菜单只提供 Armbian 正式支持的组合。明确需要构建尚未达到支持级别的组合时，可设为 `yes`。此项只影响交互菜单，通过命令行传入参数时不受该筛选限制。
 
 #### CLEAN_LEVEL
 
-`comma-separated list`
+以逗号分隔的列表
 
-Selects which build artifacts and caches are wiped before the build runs, given as a comma-separated list of the targets below. Useful when rebuilding after source changes, or when building several images in a row and you need to force fresh compilation instead of reusing a stale tree. Include only the targets you actually need to invalidate — the `make-kernel` clean in particular is very slow, as it forces a full kernel rebuild.
+指定构建前要清除的缓存和产物，用逗号分隔以下目标。源码修改后需要重新编译，或发现过期产物被复用时，可以清除对应目标。`make-kernel` 会触发完整内核重编译，耗时较长。
 
-- `make-atf` = make clean for ATF, if it is built.
-- `make-uboot` = make clean for uboot, if it is built.
-- `make-kernel` = make clean for the kernel if it is built. very slow.<br>
-- `debs`, `alldebs` = delete all packages in "./output/debs"
-- `images` = delete "./output/images"
-- `cache` = delete "./output/cache"
-- `sources` = delete `cache/sources` (all downloaded sources)
-- `oldcache` = remove old cached rootfs except for the newest 8 files
-- `extras` = delete additional packages for the current release in `output/debs/extra`
+- `make-atf`：构建 TF-A 时对其执行 make clean。
+- `make-uboot`：构建 U-Boot 时对其执行 make clean。
+- `make-kernel`：构建内核时对其执行 make clean，耗时较长。<br>
+- `debs`、`alldebs`：删除 `./output/debs` 下的全部软件包。
+- `images`：删除 `./output/images`。
+- `cache`：删除 `./output/cache`。
+- `sources`：删除 `cache/sources`，即已下载的源码。
+- `oldcache`：删除旧的根文件系统缓存，仅保留最新的 8 份。
+- `extras`：删除 `output/debs/extra` 中为当前发行版生成的额外软件包。
 
 #### CARD_DEVICE
 
@@ -37,41 +37,38 @@ Selects which build artifacts and caches are wiped before the build runs, given 
 
 - `/dev/sdX`
 
-After a successful build, writes the finished image to the named block device and verifies it by reading the data back and comparing sha256 checksums. Left empty by default, so a build only produces an image file; set it to the card's device node — check `lsblk` for the right name — to flash in the same run. Double-check the path, as the target device is overwritten completely.
+构建成功后，将成品镜像写入指定块设备，并通过回读和比较 SHA-256 校验和验证。默认留空，此时仅生成镜像文件。若需要在同一次运行中写卡，请用 `lsblk` 确认设备节点再设置。指定的设备会被完全覆盖，请仔细核对。
 
 #### PREFER_DOCKER
 
 `string`
 
-- `yes` (default)
+- `yes`（默认）
 - `no`
 
-Armbian runs the build inside a Docker container by default, which isolates the toolchain from the host and gives reproducible results across different machines. Set to `no` to compile natively on the host instead — appropriate when Docker is unavailable, or when you have already prepared the host with all build dependencies and want to skip the container. Native builds place tighter requirements on the host OS, which is why the containerised path is preferred.
+默认在 Docker 容器中构建，以便将工具链与主机隔离，并在不同机器上获得一致的环境。Docker 不可用，或已安装全部构建依赖时，可设为 `no` 在主机上原生构建。原生构建对主机操作系统有更严格的要求。
 
 #### DOCKER_ARMBIAN_BASE_IMAGE
 
 `string`
 
-- `debian:trixie` (default)
+- `debian:trixie`（默认）
 - `debian:bookworm`
 - `ubuntu:jammy`
 - `ubuntu:noble`
 - `ubuntu:resolute`
 
-Defines the build host when using a Docker container (default). The image set is
-generated from [`config/distributions`](https://github.com/armbian/build/tree/main/config/distributions),
-skipping releases marked `eos` plus `sid` and `forky`; see the
-[published images](https://github.com/armbian/docker-armbian-build/pkgs/container/docker-armbian-build).
+指定 Docker 构建容器（默认运行方式）使用的基础发行版。镜像列表根据 [`config/distributions`](https://github.com/armbian/build/tree/main/config/distributions) 生成，跳过标为 `eos` 的发行版和 `sid`、`forky`。参见[已发布的构建容器镜像](https://github.com/armbian/docker-armbian-build/pkgs/container/docker-armbian-build)。
 
 #### ARMBIAN_DOCKER_AUTO_PULL
 
 `string`
 
-- `yes`: enable automatic Docker image pulling via system cronjob (every 12 hours)
-- `no`: disable and remove any existing auto-pull cronjob
-- undefined (default): no automatic pulling, manual pull when needed
+- `yes`：通过系统 cron 任务启用每 12 小时自动拉取 Docker 镜像。
+- `no`：关闭自动拉取，并移除已有的定时任务。
+- 未设置（默认）：不自动拉取，需要时手动拉取。
 
-Enables automatic background updates of Docker build images via a system cronjob that runs every 12 hours. This prevents waiting for image pulls during builds and keeps images fresh. The feature also includes automatic cleanup of old images (keeps only the 2 most recent per tag).
+启用后，系统 cron 任务每 12 小时在后台更新 Docker 构建镜像，缩短构建时等待拉取的时间。它也会清理旧镜像，每个标签只保留最新的两份。
 
 ```sh
 # Enable auto-pull cronjob
@@ -81,21 +78,21 @@ Enables automatic background updates of Docker build images via a system cronjob
 ./compile.sh docker ARMBIAN_DOCKER_AUTO_PULL=no
 ```
 
-!!! tip "Note"
+!!! tip "生成的文件"
 
-    This is an opt-in feature. When enabled, it creates:
-    - `/usr/local/bin/armbian-docker-pull` - wrapper script for cron execution
-    - `/etc/cron.d/armbian-docker-pull` - cronjob (runs at 00:00 and 12:00)
-    - `/var/lib/armbian/docker-pull.hash` - configuration hash for update detection
+    启用该可选功能时会创建：
+    - `/usr/local/bin/armbian-docker-pull`：供 cron 调用的脚本。
+    - `/etc/cron.d/armbian-docker-pull`：每天 00:00 和 12:00 执行的任务。
+    - `/var/lib/armbian/docker-pull.hash`：用于检测配置变化的哈希文件。
 
 #### DOCKER_FORCE_PULL
 
 `string`
 
-- `yes`: force a re-pull of the Docker base image, bypassing the local pull cache
-- `no` (default): reuse the local image if it is present and was pulled within the last ~24 hours
+- `yes`：跳过本地拉取缓存，重新拉取 Docker 基础镜像。
+- `no`（默认）：本地已有镜像且距上次拉取不足约 24 小时时复用。
 
-By default the build only pulls the base image when the local copy is missing or its pull marker is older than ~24 hours; otherwise it reuses the local image. Set `DOCKER_FORCE_PULL=yes` to pull the latest published image immediately — useful right after a new framework image is published, so builds pick it up without waiting for the cache to expire or removing the local image by hand.
+默认只有本地镜像缺失或拉取记录已超过约 24 小时，才会拉取基础镜像。设置 `DOCKER_FORCE_PULL=yes` 可立即获取最新发布的镜像，无需先手动删除镜像或等待缓存到期。
 
 ```sh
 # Force a fresh pull of the base image for this build
@@ -106,72 +103,72 @@ By default the build only pulls the base image when the local copy is missing or
 
 `string`
 
-- `yes`: prune old Armbian build images from the local Docker daemon at the start of each build
-- `no` (default): leave existing images in place
+- `yes`：在每次构建开始时清理本地 Docker 服务中的旧版 Armbian 构建镜像。
+- `no`（默认）：保留现有镜像。
 
-Whether the build framework automatically reclaims disk space by removing old Armbian build images during setup. Off by default — safe for hosts where multiple build invocations share one Docker daemon (typical for a server running several self-hosted GitHub Actions runners on the same machine), since concurrent pruning can race with another invocation that is still committing a freshly built image and surface as `failed to get digest sha256:…: no such file or directory`, aborting the in-flight build.
+选择是否在构建准备阶段自动清理旧镜像以释放磁盘空间。默认关闭，适用于多个作业共用 Docker 服务的主机。例如多个自托管 GitHub Actions 运行器并行构建时，清理操作可能和另一作业提交新镜像的操作冲突，出现 `failed to get digest sha256:…: no such file or directory` 并导致正在进行的构建中止。
 
-Set to `yes` on single-host setups where automatic disk reclaim is desirable.
+如需在独立构建环境中自动回收磁盘空间，可设为 `yes`。
 
-!!! warning "Behaviour change"
+!!! warning "默认清理行为已变更"
 
-    Earlier releases ran the cleanup unconditionally. The default is now `no`; users who relied on the automatic reclaim need to set `DOCKER_PRUNE=yes` explicitly.
+    早期版本会自动清理。现在默认设为 `no`，需要自动清理时，请显式设置 `DOCKER_PRUNE=yes`。
 
 #### CI
 
 `string`
 
 - `true`
-- `false` (default)
+- `false`（默认）
 
-Marks the build as running in a continuous-integration environment. When enabled (`true`), the Docker build container receives the host's Docker credentials (`${HOME}/.docker/config.json`) and the `OCI_TARGET_BASE` environment variable, so it can authenticate to and push cached artifacts to a registry. Left `false` for ordinary local builds; Armbian's own CI runners set it, and you rarely need to set it by hand.
+标记构建在持续集成环境中运行。设置为 `true` 时，Docker 构建容器会收到主机的 Docker 凭据（`${HOME}/.docker/config.json`）及 `OCI_TARGET_BASE` 环境变量，以便登录注册表并推送缓存产物。普通本地构建请保持 `false`，只应向受信任的构建容器提供凭据。
 
 #### OCI_SERVER
 
-`string` · default: `ghcr.io`
+`string` · 默认：`ghcr.io`
 
-Registry that stores the OCI-cached artifacts and git trees. The build uploads artifacts here and reads them from here. Set it to move the storage to another registry.
+存放 OCI 缓存产物和 Git 树的注册表。构建从该处读写产物。要搬迁到另一注册表，可设置此项。
 
 #### OCI_PATH
 
-`string` · default: `armbian/os`
+`string` · 默认：`armbian/os`
 
-Path of the artifacts on `OCI_SERVER`, for example compiled kernels, U-Boot and rootfs.
+`OCI_SERVER` 中的软件产物路径，用于存放编译好的内核、U-Boot 和根文件系统等。
 
 #### OCI_GIT_PATH
 
-`string` · default: `armbian/shallow`
+`string` · 默认：`armbian/shallow`
 
-Path of the premade kernel and U-Boot git trees on `OCI_SERVER`.
+`OCI_SERVER` 中预生成的内核和 U-Boot Git 树路径。
 
 #### OCI_PROXY
 
 `string` · `host[:port]`
 
-Read-only cache of `OCI_SERVER`, for example a local registry-cache. The build reads artifacts and git trees through it. Uploads never use it. If the proxy fails or does not have the content, the build reads from `OCI_SERVER`. The build does not compare proxy content with `OCI_SERVER`. Use only a proxy that you trust.
+`OCI_SERVER` 的只读缓存，例如本地注册表缓存。构建可以通过它读取产物和 Git 树，上传仍直接发往原注册表。代理失败或缺少内容时，框架回退到 `OCI_SERVER`。框架不会对比代理及源注册表的内容，因此只应使用可信代理。
 
-Example:
+示例：
 
 ```sh
 ./compile.sh OCI_PROXY=172.17.0.1:5000 ...
 ```
 
 !!! note
-    The build uses plain HTTP only for addresses on port `5000`.
+    构建仅对端口为 `5000` 的注册表地址使用明文 HTTP。
 
 #### OCI_TARGET_BASE
 
-`string` · deprecated
+`string` · 已弃用
 
-Full base path for artifacts, for example `registry.example.com/armbian/os/`. It overrides `OCI_SERVER` and `OCI_PATH`. Use `OCI_SERVER` and `OCI_PATH` instead.
+产物完整基础路径，例如 `registry.example.com/armbian/os/`，会覆盖 `OCI_SERVER` 和 `OCI_PATH`。新配置请分别设置这两个选项。
 
 #### GHCR_MIRROR_ADDRESS
 
 `string`
 
-Host name of the mirror for `GHCR_MIRROR=dockerproxy`. The default is `ghcr.dockerproxy.net`. The mirror is read-only.
+`GHCR_MIRROR=dockerproxy` 时所用的只读镜像主机名，默认是 `ghcr.dockerproxy.net`。
 
-Example:
+示例：
 
 ```sh
 ./compile.sh GHCR_MIRROR=dockerproxy GHCR_MIRROR_ADDRESS=ghcr.libcuda.so
@@ -181,9 +178,9 @@ Example:
 
 `string`
 
-GitHub token for API calls during the build. Some extensions ask the GitHub API for the latest release, for example `uefi-edk2-rk3588`. Without a token, GitHub allows 60 requests per hour per IP address. When that limit is used up, the build fails with `403 (unauthenticated - 60 requests/hour per IP)`. A token raises the limit. The build sends it in a request header, not on the command line, and passes it into the Docker container.
+构建期间访问 GitHub API 使用的令牌。部分扩展会通过 API 查询最新发布版本，例如 `uefi-edk2-rk3588`。不带令牌时受未认证限额约束，超限可能出现 `403 (unauthenticated - 60 requests/hour per IP)`。设置令牌后使用认证限额。框架通过请求头发送令牌，并将其传入 Docker 容器。
 
-Example:
+示例：
 
 ```sh
 GITHUB_TOKEN=$(gh auth token) ./compile.sh build BOARD=rock-5-itx
@@ -191,78 +188,78 @@ GITHUB_TOKEN=$(gh auth token) ./compile.sh build BOARD=rock-5-itx
 
 #### USERPATCHES_PATH
 
-`string` · default: `userpatches/`
+`string` · 默认：`userpatches/`
 
-Points the build at a different location for the `userpatches` folder, which holds your custom patches, overlays, config hooks, board definitions and first-run files. Defaults to `userpatches/` inside the build tree; set an absolute path to keep your customisations in a separate repository, or to share one set of patches across several checkouts.
+更改 `userpatches` 目录位置，用于保存自定义补丁、覆盖文件、配置钩子、板型定义和首次启动文件。默认位于构建目录内。可指定绝对路径，以独立维护自定义文件或在几个检出目录之间共用。
 
 #### NO_HOST_RELEASE_CHECK
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Bypasses the guard that refuses to build on host OS releases Armbian has not validated. Off by default, so an unsupported host fails early with a clear message instead of part-way through; set `yes` to force the build to proceed anyway. Useful on a newer or derivative distribution not yet on the supported list, at the risk of build failures the check would otherwise catch up front.
+默认情况下，框架会在开头拒绝未经验证的主机系统版本，以免构建中途才失败。设为 `yes` 可在较新的或衍生的发行版上继续尝试构建，但可能遇到兼容性问题。
 
 #### SYNC_CLOCK
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Synchronises the build host's clock with `ntpdate` (against `NTP_SERVER`) before image creation, since a badly skewed clock can break TLS certificate validation and produce misleading file timestamps. On by default; the build automatically skips it when `ntpd` is already running, and clock-sync failures are tolerated. Set `no` on hosts where you manage time yourself or have no network path to an NTP server.
+生成镜像前，通过 `ntpdate` 与 `NTP_SERVER` 对时，避免明显的时钟偏差导致 TLS 证书验证失败或文件时间戳错误。默认开启。若 `ntpd` 已在运行，则自动跳过。对时失败不会中止构建。主机已经自行对时或无法访问 NTP 服务器时可设为 `no`。
 
 #### OFFLINE_WORK
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Runs the build without touching the network: it skips git fetches and updates, the host clock sync and host checks, and serves cached sources and memoized data even when they are past their normal expiry. Set `yes` to build from what is already cached — for example on an air-gapped machine, or to guarantee a repeatable build against pinned sources. Anything not already present in the cache will make the build fail rather than trigger a download.
+设置 `yes` 后，框架跳过 Git 下载和更新、主机对时及主机检查，并使用已有缓存，即使缓存超过常规过期时间。适合完全离线的主机，或复用已固定的源码版本。缺少所需缓存时，构建会失败而不触发下载。
 
 #### FORCE_USE_RAMDISK
 
 `string`
 
-Overrides the automatic decision on whether to build the rootfs and image on a tmpfs ramdisk. Normally the framework weighs available memory against the expected rootfs size and enables tmpfs only when it will comfortably fit; set `yes` to force the ramdisk on — much faster, but it needs plenty of RAM — or `no` to force it off, which is safer on memory-constrained hosts. Leave it unset to keep the autodetection.
+覆盖框架对是否在 tmpfs 内存盘中构建根文件系统和镜像的判断。默认按可用内存和预计根文件系统大小自动决定。设为 `yes` 可强制使用内存盘，速度较快但需要充足内存；内存不足时可设为 `no`。
 
 #### DISABLE_IPV6
 
-`string` · default: `true`
+`string` · 默认：`true`
 
-Defaults to `true`, which keeps the downloader (aria2c) on IPv4 only. This avoids stalled or hanging downloads on hosts that advertise IPv6 connectivity but cannot actually route it — a surprisingly common failure. Set `false` to allow IPv6 for downloads when your network genuinely supports it.
+默认为 `true`，只让 aria2c 使用 IPv4，以免主机虽然配置了 IPv6 但路由不通，造成下载卡住。确认网络支持 IPv6 时可设为 `false`。
 
 #### DOCKER_NICE
 
-`integer`, -20 to 19
+`integer`，范围为 -20 至 19
 
-Sets the scheduling priority (niceness) of the build process inside the Docker container. It is captured automatically from the `nice` value of the initial `compile.sh` invocation and propagated into the container, so a build you launch with `nice` stays equally polite to the rest of the host. You normally do not set this by hand; lower values mean higher priority, higher values yield CPU to other work.
+设置 Docker 容器内构建进程的 nice 值。框架会自动读取首次运行 `compile.sh` 时的 `nice` 值，并传入容器。通常无需手动设置，较低的值意味着较高的优先级，较高的值会为其他工作让出 CPU 时间。
 
 #### DOCKER_PRIVILEGED
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Controls whether the build container runs with Docker's `--privileged` flag. On (`yes`) by default because the build needs loop devices, mounts and other host-level operations to assemble an image; set `no` to run with a narrower profile instead (loop-control device plus unconfined seccomp), which is more restrictive but may not support every build type. Leave it at the default unless you have a specific reason to tighten container privileges.
+控制构建容器是否使用 Docker 的 `--privileged` 参数。默认 `yes`，因为组装镜像要使用环回设备、挂载等主机级功能。设为 `no` 可缩小授权范围（提供 loop-control 设备，并使用 unconfined seccomp），但可能不支持所有构建类型。特权容器应只运行可信源码和镜像。
 
 #### DOCKER_SKIP_CARD_DEVICE
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Stops the launcher from passing `CARD_DEVICE` through to the Docker container. Off by default, so when you set `CARD_DEVICE` the target card is exposed inside the container and the image is flashed after the build; set `yes` to keep the device off the container even though `CARD_DEVICE` is set — useful when you would rather flash the resulting image manually on the host.
+设置 `CARD_DEVICE` 后，框架默认会把目标设备传给容器，构建完成后写入镜像。如果希望在主机上手动写入，可设为 `yes`，不向容器提供该设备。
 
 #### FAST_DOCKER
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Skips the step that regenerates and rebuilds the container's Dockerfile before launch, so the build starts straight from the existing image. Off by default, which keeps the container image in step with the framework; set `yes` when you know the image is already current and want to shave the refresh time off each launch — common in CI, where the image is pulled or built once up front.
+跳过启动前重新生成 Dockerfile 和重建容器镜像的步骤，直接使用现有镜像。默认关闭，以便容器跟上框架变化。已确认镜像为当前版本时可设为 `yes`，例如 CI 已在准备阶段统一拉取或构建了镜像。
 
 #### PRE_PREPARED_HOST
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Tells the build that the host already has every required dependency installed, so it skips the host-preparation stage that would otherwise check and install packages. Off by default; set `yes` on a pre-provisioned image — such as a purpose-built CI runner or a container that was baked with all build tools — to save the preparation time. Enabling it on an incompletely prepared host will surface as missing-tool errors later in the build.
+告知框架主机已安装所有依赖，跳过主机准备阶段的检查和软件包安装。只在已预先配置好的系统中设为 `yes`，例如专用 CI 运行器或预装构建工具的容器。在依赖不全的环境中启用可能导致后续步骤找不到工具。
 
 #### ARMBIAN_DOCKER_PULL_USER
 
-`string` · default: `$SUDO_USER`
+`string` · 默认：`$SUDO_USER`
 
-Chooses the user account that owns the Docker image auto-pull cronjob (see `ARMBIAN_DOCKER_AUTO_PULL`). Defaults to the invoking user — `$SUDO_USER` when running under sudo, falling back to the current user — so the scheduled pull runs as the same person who builds. Set it explicitly when the cron should run as a different, dedicated build user.
+指定运行 Docker 镜像自动拉取 cron 任务的账户（参见 `ARMBIAN_DOCKER_AUTO_PULL`）。通过 sudo 运行时默认用 `$SUDO_USER`，否则用当前用户。如果希望使用专用构建账户，可显式指定。
 
 #### NEEDS_BINFMT
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Requires that `binfmt_misc` and `qemu-user-static` are set up so the build can run foreign-architecture binaries inside the rootfs (for example running arm64 tools on an x86 host). Set to `no` by default, but the framework forces it to `yes` for any build that assembles a rootfs or image, since those must execute target-architecture code in a chroot. You rarely set it yourself; it exists so lighter operations that never enter a foreign chroot can skip the binfmt setup.
+要求配置 `binfmt_misc` 和 `qemu-user-static`，使构建能在根文件系统中执行不同架构的程序，例如在 x86 主机上运行 arm64 工具。一般默认关闭，但组装根文件系统或镜像时会强制开启，因为这些任务需要在 chroot 中运行目标架构程序。无需进入不同架构 chroot 的轻量任务可以跳过该配置。

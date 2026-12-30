@@ -1,155 +1,155 @@
 ---
-seo_title: "Armbian build proxy & mirror switches"
-description: "Route the Armbian build through proxies and faster mirrors: HTTP/HTTPS proxies, kernel, U-Boot and GitHub download mirrors, a git proxy and regional presets."
+seo_title: "Armbian 构建代理与镜像站选项"
+description: "使用 HTTP、HTTPS 或 Git 代理及区域镜像站下载构建所需的源码、固件和软件包。"
 ---
 
-# Mirrors
+# 镜像站与代理 { #mirrors }
 
-Route source downloads and package fetches through HTTP proxies, faster regional mirrors, or a git proxy — useful behind a corporate proxy or in regions where the default upstreams are slow.
+这些选项控制源码和软件包的下载途径。如果构建主机通过单位代理上网，或访问默认上游源较慢，可选择 HTTP 代理、区域镜像站或 Git 代理。
 
 #### USE_MAINLINE_GOOGLE_MIRROR
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Fetches mainline kernel sources from the `googlesource.com` mirror instead of the official `git.kernel.org`. Off by default; enable it when `git.kernel.org` is slow or unreliable from your location, as the Google mirror is often faster. This is a shorthand for `MAINLINE_MIRROR=google`.
+从 `googlesource.com` 镜像而非官方的 `git.kernel.org` 获取主线内核源码。访问官方源较慢或不稳定时可启用。它等同于设置 `MAINLINE_MIRROR=google`。
 
 #### USE_GITHUB_UBOOT_MIRROR
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Legacy shorthand for `UBOOT_MIRROR=github`. The GitHub mirror is already the default. Set it to `yes` to force GitHub over any `UBOOT_MIRROR` value, including the `gitee` mirror from `REGIONAL_MIRROR=china`.
+旧版简写，等效于 `UBOOT_MIRROR=github`。默认已经使用 GitHub 镜像。设为 `yes` 时会覆盖其他 `UBOOT_MIRROR` 值，包括通过 `REGIONAL_MIRROR=china` 选中的 `gitee`。
 
 #### DOWNLOAD_MIRROR
 
 `string`
 
-Selects the download mirror used for the cross-toolchain and the Debian/Ubuntu package repositories. Leave it empty to use the official sources; choose one of the regional mirrors below when the defaults are slow, which is typically the case for users in mainland China.
+选择下载交叉编译工具链及访问 Debian 或 Ubuntu 软件包仓库使用的镜像站。留空使用官方源。默认源较慢时可选下列区域镜像：
 
-- `china`: use `mirrors.tuna.tsinghua.edu.cn`; it will be very fast thanks to Tsinghua University
-- `bfsu`: use `mirrors.bfsu.edu.cn`, the mirror of Beijing Foreign Studies University
-- leave empty to use official source
+- `china`：使用清华大学镜像站 `mirrors.tuna.tsinghua.edu.cn`。
+- `bfsu`：使用北京外国语大学镜像站 `mirrors.bfsu.edu.cn`。
+- 留空：使用官方源。
 
 #### LOCAL_MIRROR
 
-`string` · default: auto
+`string` · 默认：自动选择
 
-Forces a specific Armbian apt mirror, overriding the automatic mirror selection the build would otherwise make. Give it the mirror's **host and path only, without a scheme** — the build prepends `http://` when it writes the apt source, so `LOCAL_MIRROR="apt.example.com/armbian"` becomes `http://apt.example.com/armbian` (a value like `https://…` would produce an invalid `http://https://…`). Left on auto by default; set it to build against an internal or geographically closer mirror — handy on isolated networks or to reduce load on the public infrastructure.
+指定 Armbian APT 镜像站，覆盖自动选择结果。**只填写主机名和路径，不含协议。** 构建写入 APT 源时会加上 `http://`，例如 `LOCAL_MIRROR="apt.example.com/armbian"` 变成 `http://apt.example.com/armbian`。若填 `https://…` 则会生成无效的 `http://https://…`。需要使用内部镜像或就近镜像时可手动指定。
 
 #### MAINLINE_MIRROR
 
 `string`
 
-Selects which mirror of `linux-stable.git` the mainline kernel sources are cloned from. Leave it empty to use the official `git.kernel.org`; pick one of the mirrors below when that server is slow for you, as it commonly is for users in mainland China.
+选择从哪个 `linux-stable.git` 镜像克隆主线内核。留空使用官方的 `git.kernel.org`。访问官方源较慢时可尝试下列镜像：
 
-- `google`: use the mirror provided by Google, the same as `USE_MAINLINE_GOOGLE_MIRROR=yes`
-- `tuna`: use the mirror provided by Tsinghua University
-- `bfsu`: use the mirror provided by Beijing Foreign Studies University, which is similar to `tuna`
-- `gitverse`: use the GitVerse (`gitverse.ru`) mirror
-- `github`: use the stable tree mirror on GitHub (`github.com/gregkh/linux`); firmware stays on `git.kernel.org`
-- leave empty to use the official `git.kernel.org`, which may be very slow for mainland China users
+- `google`：使用 Google 镜像，与 `USE_MAINLINE_GOOGLE_MIRROR=yes` 相同。
+- `tuna`：使用清华大学镜像。
+- `bfsu`：使用北京外国语大学镜像，内容与 `tuna` 类似。
+- `gitverse`：使用 GitVerse（`gitverse.ru`）镜像。
+- `github`：内核使用 GitHub 上的稳定版镜像（`github.com/gregkh/linux`），固件仍从 `git.kernel.org` 获取。
+- 留空：使用 `git.kernel.org`。
 
 #### UBOOT_MIRROR
 
 `string`
 
-Selects the `u-boot.git` source for mainline U-Boot (`MAINLINE_UBOOT_SOURCE`).
+为主线 U-Boot（`MAINLINE_UBOOT_SOURCE`）选择 `u-boot.git` 源。
 
-- empty (default) or `github`: the GitHub mirror, under `GITHUB_SOURCE`
-- `gitee`: the Gitee mirror, for users in mainland China
-- `denx`: the official upstream, `git.u-boot-project.org`. `source.denx.de` redirects there.
+- 留空（默认）或 `github`：由 `GITHUB_SOURCE` 指定的 GitHub 镜像。
+- `gitee`：Gitee 镜像，可供中国大陆用户选用。
+- `denx`：官方上游 `git.u-boot-project.org`。`source.denx.de` 会重定向到该地址。
 
 #### GITHUB_MIRROR
 
 `string`
 
-Selects a mirror or proxy for the many GitHub-hosted repositories the build clones. Leave it empty to connect to GitHub directly; choose one of the options below when GitHub is slow or unreachable — again, most relevant for users in mainland China or behind a corporate git proxy.
+为构建要克隆的 GitHub 仓库选择镜像或代理。直接连接 GitHub 时留空。默认直连较慢或受网络环境限制时，可选择以下选项：
 
-- `fastgit`: use the fastgit.org mirror (`hub.fastgit.xyz`)
-- `ghproxy`: use a GitHub proxy — defaults to `ghfast.top`; override the host with `GHPROXY_ADDRESS`
-- `gitclone`: use the gitclone.com mirror
-- `gitproxy`: use a pass-through git proxy whose full base URL is given in `GITPROXY_ADDRESS` (e.g. `https://gitproxy.example.com/github.com`, no trailing slash). Selected automatically when a CI runner exports `GITPROXY_ADDRESS`.
-- leave empty to connect directly to GitHub, which may be very slow for mainland China users
+- `fastgit`：使用 FastGit 镜像（`hub.fastgit.xyz`）。
+- `ghproxy`：使用 GitHub 代理，默认主机为 `ghfast.top`，可用 `GHPROXY_ADDRESS` 覆盖。
+- `gitclone`：使用 gitclone.com 镜像。
+- `gitproxy`：使用 Git 透传代理，由 `GITPROXY_ADDRESS` 提供基础 URL，例如不带末尾斜杠的 `https://gitproxy.example.com/github.com`。CI 运行器导出 `GITPROXY_ADDRESS` 后会自动选用。
+- 留空：直接连接 GitHub。
 
 #### GHCR_MIRROR
 
 `string`
 
-- `nju`: `ghcr.nju.edu.cn`
-- `dockerproxy`: `ghcr.dockerproxy.net`, or `GHCR_MIRROR_ADDRESS`
+- `nju`：`ghcr.nju.edu.cn`。
+- `dockerproxy`：`ghcr.dockerproxy.net`，也可通过 `GHCR_MIRROR_ADDRESS` 指定地址。
 
-Selects a public ghcr.io mirror as `OCI_PROXY`. The build reads artifacts and git trees through the mirror and trusts its content. Uploads still go to `OCI_SERVER`.
+选择公开的 ghcr.io 镜像，用作 `OCI_PROXY`。构建通过该镜像读取产物和 Git 树，并信任其内容。上传仍发往 `OCI_SERVER`。
 
 #### GITPROXY_ADDRESS
 
 `string`
 
-Full base URL of the pass-through git proxy used by `GITHUB_MIRROR=gitproxy`; it replaces `https://github.com` for all source clones (for example `https://gitproxy.example.com/github.com`, no trailing slash). When a CI runner exports this variable, `GITHUB_MIRROR` is switched to `gitproxy` automatically, so self-hosted runners route their clones through the proxy without extra configuration. Set it by hand only if you run such a proxy yourself.
+`GITHUB_MIRROR=gitproxy` 使用的透传代理基础 URL。所有源码克隆请求都以该地址替换 `https://github.com`。例如 `https://gitproxy.example.com/github.com`，末尾不带斜杠。CI 运行器导出该变量时，`GITHUB_MIRROR` 自动设为 `gitproxy`。仅在有可信的自管代理时手动设置。
 
 #### REGIONAL_MIRROR
 
 `string`
 
-Sets a whole group of mirrors at once from a single regional preset, so you do not have to configure each source individually. It never overrides a mirror you have already set explicitly, so you can adopt the regional defaults and still override any single one. Leave it empty for the standard upstream sources.
+一次应用一组区域镜像预设。显式指定的镜像优先于预设，可分别覆盖。留空使用标准上游源。
 
 - `china`: MAINLINE_MIRROR=`tuna`, UBOOT_MIRROR=`gitee`, GITHUB_MIRROR=`ghproxy`, GHCR_MIRROR=`nju`, DOWNLOAD_MIRROR=`china`
-- leave empty to use default settings
+- 留空：使用默认设置。
 
 #### HTTP_PROXY
 
-`string` · default: empty
+`string` · 默认：空
 
-Proxy URL for HTTP traffic, propagated into the build container and the tools it runs. Empty by default; set it when the build host reaches the internet only through an HTTP proxy.
+HTTP 流量使用的代理 URL，会传给构建容器和其中运行的工具。只有需要通过 HTTP 代理联网时才设置。
 
 #### HTTPS_PROXY
 
-`string` · default: empty
+`string` · 默认：空
 
-Proxy URL for HTTPS traffic, propagated into the build container and the tools it runs. Empty by default; set it when the build host reaches the internet only through an HTTPS proxy.
+HTTPS 流量使用的代理 URL，会传给构建容器和其中运行的工具。只有需要通过代理访问 HTTPS 时才设置。
 
 #### FTP_PROXY
 
-`string` · default: empty
+`string` · 默认：空
 
-Proxy URL for FTP traffic, propagated into the build container and the tools it runs. Empty by default; set it when the build host reaches FTP resources only through a proxy.
+FTP 流量使用的代理 URL，会传给构建容器和其中运行的工具。只有需要通过代理访问 FTP 时才设置。
 
 #### NO_PROXY
 
-`string` · default: empty
+`string` · 默认：空
 
-Comma-separated list of hosts and domains that should bypass the proxies above, propagated into the build container and the tools it runs. Empty by default; set it to keep local mirrors, registries or internal hosts off the proxy.
+不走上述代理的主机和域名列表，以逗号分隔。此项会传给构建容器及其中运行的工具，可用于让内部主机、镜像站或注册表直连。
 
 #### NAMESERVER
 
-`IPv4 address` · default: autodetected, else `1.0.0.1`
+IPv4 地址 · 默认：自动检测，检测失败时用 `1.0.0.1`
 
-DNS resolver used **inside the build chroot** while packages are downloaded; it does not affect the finished image (DNS there is left to DHCP/systemd). When you leave it unset the framework autodetects a usable resolver from the host's `/etc/resolv.conf`, falling back to `1.0.0.1` (Cloudflare); set it explicitly to force a specific resolver — for example on an isolated network where the host's resolver is unreachable from the chroot.
+**构建期间 chroot 内**下载软件包使用的 DNS 解析器。成品镜像仍由 DHCP 或 systemd 管理 DNS。未设置时，框架从主机的 `/etc/resolv.conf` 中自动选择可用的解析器，失败时回退到 Cloudflare 的 `1.0.0.1`。例如在隔离网络中，如果 chroot 无法访问主机所用的解析器，可以显式设置。
 
 #### GITHUB_SOURCE
 
-`string` · default: `https://github.com`
+`string` · 默认：`https://github.com`
 
-Base GitHub URL used when the build downloads helper tools and some sources (for example `bat`, `oras` and oh-my-zsh). Defaults to `https://github.com`; override it to route those fetches through a GitHub mirror or a caching proxy. Unlike `GITHUB_MIRROR`, this substitutes the URL directly rather than selecting a named mirror preset.
+下载辅助工具和部分源码时使用的 GitHub 基础 URL，例如 `bat`、`oras` 和 oh-my-zsh。可指定 GitHub 镜像或缓存代理。和 `GITHUB_MIRROR` 选择镜像预设不同，此项会直接替换 URL。
 
 #### ARMBIAN_FIRMWARE_SOURCE
 
-`string` · default: `https://github.com/armbian/firmware`
+`string` · 默认：`https://github.com/armbian/firmware`
 
-Git repository of the Armbian firmware blobs, for the firmware packages. Point it at a fork or a local mirror to build custom firmware or to work behind a firewall. Select the ref with `ARMBIAN_FIRMWARE_BRANCH`.
+构建 Armbian 固件软件包时使用的二进制固件 Git 仓库。可指向派生项目或本地镜像。用 `ARMBIAN_FIRMWARE_BRANCH` 选择 Git 引用。
 
-The old name `ARMBIAN_FIRMWARE_GIT_SOURCE` still works.
+旧名称 `ARMBIAN_FIRMWARE_GIT_SOURCE` 仍可使用。
 
 #### ARMBIAN_FIRMWARE_BRANCH
 
-`string` · default: `branch:master`
+`string` · 默认：`branch:master`
 
-Git ref of `ARMBIAN_FIRMWARE_SOURCE` for the firmware packages. Use `branch:<name>`, `tag:<name>` or `commit:<sha1>`.
+构建固件软件包时使用的 `ARMBIAN_FIRMWARE_SOURCE` 引用。使用 `branch:<name>`、`tag:<name>` 或 `commit:<sha1>`。
 
-The old name `ARMBIAN_FIRMWARE_GIT_BRANCH` still works. It takes a plain branch name, for example `master`.
+旧名称 `ARMBIAN_FIRMWARE_GIT_BRANCH` 仍可使用，接受 `master` 等普通分支名。
 
 #### MAINLINE_FIRMWARE_BRANCH
 
-`string` · default: empty
+`string` · 默认：空
 
-Git ref of `linux-firmware` for the `armbian-firmware-full` package. Empty selects the newest release tag. The build caches the tag lookup for 6 hours.
+`armbian-firmware-full` 软件包所用的 `linux-firmware` Git 引用。留空时选用最新的发布标签，构建框架会缓存查询结果 6 小时。
 
-Set it to pin a version, for example `tag:20260916` or `commit:<sha1>`. `branch:main` follows upstream every day, so the firmware version changes every day.
+可以设为 `tag:20260916` 或 `commit:<sha1>` 等值固定版本。使用 `branch:main` 则会持续跟随上游，固件版本可能每天变化。

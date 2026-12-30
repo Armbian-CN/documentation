@@ -1,41 +1,41 @@
 ---
-seo_title: "Armbian build apt cache switches"
-description: "Speed up repeated Armbian builds with a package cache: apt-cacher-ng, a local .deb cache, the apt proxy address and the ORAS client source."
+seo_title: "Armbian 构建的 APT 缓存选项"
+description: "使用 apt-cacher-ng、本地 .deb 缓存和 APT 代理加速重复构建，并配置 ORAS 客户端来源。"
 ---
 
-# Apt
+# APT 缓存 { #apt }
 
-Cache Debian and Ubuntu packages between builds so they are not re-downloaded every time.
+跨多次构建保存 Debian 和 Ubuntu 软件包，避免重复下载。
 
 #### MANAGE_ACNG
 
-`string` · default: `no`
+`string` · 默认：`no`
 
-Controls use of `apt-cacher-ng`, a caching proxy for Debian/Ubuntu apt repositories that speeds up repeated builds by serving already-downloaded packages from disk. Off by default. It accepts either a plain `yes`/`no` or a full URL, as described below; anything that is not `yes`, `no` or empty must be a valid `http`/`https` URL, or the build aborts.
+控制是否使用 `apt-cacher-ng`。它是面向 Debian 和 Ubuntu 软件仓库的缓存代理，可以从磁盘提供已下载的软件包，加快重复构建。默认关闭。接受 `yes`、`no` 或下述完整 URL。除 `yes`、`no` 或空值外，必须提供有效的 `http` 或 `https` URL，否则构建会中止。
 
-- `yes` sets up an automatically managed `apt-cacher-ng` instance on the build host. This mode is incompatible with container builds.
-- but you can provide a URL for a self-managed `apt-cacher-ng` instance, e.g. `"http://apt-cacher.example.com:3142"`
+- `yes` 在构建主机上启动由框架管理的 `apt-cacher-ng` 实例。此模式不兼容容器构建。
+- 也可提供自行管理的 `apt-cacher-ng` 实例地址，例如 `"http://apt-cacher.example.com:3142"`。
 
 #### APT_PROXY_ADDR
 
-`string` · default: empty
+`string` · 默认：空
 
-Address of an external apt caching proxy to route package downloads through during the rootfs bootstrap and chroot apt operations. **Empty by default** — no proxy is used unless you set it. When set (and `MANAGE_ACNG` is not managing its own instance), debootstrap and the chroot apt operations are pointed at this proxy. CI runners commonly export it to reuse a shared package cache. The managed `apt-cacher-ng` path (`MANAGE_ACNG=yes`) assumes the standard `localhost:3142` when this is unset.
+外部 APT 缓存代理地址，用于初始化根文件系统及在 chroot 中执行 APT 操作。**默认留空**，也就是不使用外部代理。设置后，如果 `MANAGE_ACNG` 未管理自己的实例，debootstrap 和 chroot 中的 APT 会使用此代理。CI 运行器通常设置该值以共享缓存。如果用 `MANAGE_ACNG=yes` 管理实例且未指定此地址，则默认使用 `localhost:3142`。
 
 #### APT_CACHER_NG_CACHE_DIR
 
-`string` · default: `/var/cache/apt-cacher-ng`
+`string` · 默认：`/var/cache/apt-cacher-ng`
 
-Filesystem directory where the managed `apt-cacher-ng` instance (`MANAGE_ACNG=yes`) stores its cached packages. Defaults to `/var/cache/apt-cacher-ng`; point it at a larger or faster volume when the default location lacks space, or to keep the cache on persistent storage across builds.
+由 `MANAGE_ACNG=yes` 管理的 `apt-cacher-ng` 实例保存软件包缓存的位置。默认使用 `/var/cache/apt-cacher-ng`。容量不足时可改用更大或更快的卷，也可以将其指向持久存储，让不同构建共享缓存。
 
 #### USE_LOCAL_APT_DEB_CACHE
 
-`string` · default: `yes`
+`string` · 默认：`yes`
 
-Keeps a local cache of downloaded `.deb` packages under `$SRC/cache/aptcache` and reuses it across builds, so unchanged packages are not fetched again. On by default because it noticeably speeds up repeated builds; set `no` to always download fresh packages, at the cost of build time and bandwidth — the build warns that this is generally not a good idea.
+将已下载的 `.deb` 文件缓存在 `$SRC/cache/aptcache`，后续构建可复用未变化的软件包。默认启用，可缩短重复构建的时间。设为 `no` 时每次都重新下载，耗时和流量会增加，框架也会给出提示。
 
 #### ORAS_REPO
 
-`string` · default: `oras-project`
+`string` · 默认：`oras-project`
 
-GitHub organisation the build downloads the ORAS OCI client binary from, ORAS being the tool used to push and pull OCI-cached artifacts. Defaults to `oras-project`, the upstream releases; override it to pull the binary from a fork or mirror. The build already switches this automatically for architectures without an official upstream binary (such as loong64), so you rarely set it by hand.
+指定下载 ORAS 客户端二进制文件的 GitHub 组织。ORAS 用于推送和拉取 OCI 缓存产物。默认从上游 `oras-project` 下载，也可指定分支项目或镜像。没有官方二进制文件的架构（如 loong64）由框架自动切换来源，通常无需手动设置。
