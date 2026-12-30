@@ -1,301 +1,301 @@
 ---
-title: Installing to internal storage
-seo_title: "Install Armbian to eMMC, SSD, NVMe or UFS"
-description: "Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard."
+title: 安装到内部存储
+seo_title: "将 Armbian 安装到 eMMC、SSD、NVMe 或 UFS"
+description: "用 armbian-install 或 UEFI 首次启动向导迁移系统，了解 SPI 启动、Windows 双启动、文件系统和使用口令或 FIDO2 安全密钥的 LUKS 加密。"
 ---
-# Installing to internal storage
+# 安装到内部存储 { #installing-to-internal-storage }
 
-`armbian-install` copies the running system to a different disk. It can also flash only the bootloader. Run it from the SD card or USB stick that you booted:
+`armbian-install` 可以把正在运行的系统复制到另一块磁盘，也可以只写入引导加载程序。请从用于启动的 SD 卡或 U 盘中运行：
 
     sudo armbian-install
 
-The installer shows only the options that the board supports.
+安装程序只显示当前开发板支持的选项。
 
-On UEFI systems, the [first-run wizard](first-boot-and-login.md) can also copy the system to an internal drive at the end of the setup. See [Copy from the first-run wizard](#copy-from-the-first-run-wizard).
+在 UEFI 系统上，[首次启动向导](first-boot-and-login.md)也可在设置结束后把系统复制到内部存储。参见[通过首次启动向导复制系统](#copy-from-the-first-run-wizard)。
 
-!!! warning "Back up your data"
+!!! warning "备份数据"
 
-    The installer erases the target disk. The only exception is the Windows dual-boot mode.
-    The `split-emmc` mode also erases the internal eMMC. Back up both devices.
+    安装程序会擦除目标磁盘。Windows 双启动模式除外。
+    `split-emmc` 模式还会擦除内部 eMMC，请备份两块存储设备。
 
-## Steps
+## 安装步骤 { #steps }
 
-1. **Select an action.** The installer asks for an action only when the board supports more than one.
+1. **选择操作。** 只有开发板支持多种操作时，安装程序才会显示这个选项。
 
-    ![Select an action](../images/armbian-install-action.png)
+    ![选择操作](../images/armbian-install-action.png)
 
-2. **Select the destination disk.** The list shows SD, eMMC, NVMe, SATA, USB and UFS disks. A disk that is in use does not show.
+2. **选择目标磁盘。** 列表可显示 SD 卡、eMMC、NVMe、SATA、USB 和 UFS 设备。正在使用的磁盘不会显示。
 
-    ![Select the destination disk](../images/armbian-install-disk.png)
+    ![选择目标磁盘](../images/armbian-install-disk.png)
 
-3. **Select the boot mode.** See [Boot modes](#boot-modes).
+3. **选择启动模式。** 参见[启动模式](#boot-modes)。
 
-    ![Select the boot mode](../images/armbian-install-mode.png)
+    ![选择启动模式](../images/armbian-install-mode.png)
 
-4. **Select the root file system.** See [File systems](#file-systems).
+4. **选择根文件系统。** 参见[文件系统](#file-systems)。
 
-    ![Select the root file system](../images/armbian-install-fs.png)
+    ![选择根文件系统](../images/armbian-install-fs.png)
 
-5. **Select encryption.** You can encrypt the root file system. See [Encrypted root](#encrypted-root-luks).
+5. **选择是否加密。** 可以对根文件系统加密。参见[加密根文件系统](#encrypted-root-luks)。
 
-    ![Encrypt the root file system](../images/armbian-install-encrypt.png)
+    ![加密根文件系统](../images/armbian-install-encrypt.png)
 
-6. **Confirm.** The installer partitions the disk, copies the system and writes the bootloader.
+6. **确认安装。** 安装程序会对磁盘分区、复制系统并写入引导加载程序。
 
-    ![Confirm the install](../images/armbian-install-confirm.png)
+    ![确认安装](../images/armbian-install-confirm.png)
 
-Reboot. Remove the boot media, except in the `sd` and `standalone` modes.
+重新启动。除 `sd` 和 `standalone` 模式外，重启前请拔下原启动介质。
 
-## Copy from the first-run wizard
+## 通过首次启动向导复制系统 { #copy-from-the-first-run-wizard }
 
-On UEFI systems, the first-run wizard offers a copy of the system to another drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows a drive when it is large enough and the computer can start from it: NVMe, SATA, eMMC, UFS, and also USB. The image resizes its root file system only after the setup, so that the copy stays small.
+UEFI 系统在首次设置完成后会提供复制选项，其他系统目前没有这项功能。可选设备必须有足够空间，并且系统能够从它启动，包括 NVMe、SATA、eMMC、UFS 和 USB。镜像在首次设置完成后才扩展根文件系统，使复制的数据量保持较小。
 
-1. **Select where the system runs.** Keep running from the boot media, or copy the system to another drive. When you keep the boot media, its root file system grows to the full size of the media.
+1. **选择系统运行位置。** 可以继续从启动介质运行，也可以复制到另一块磁盘。如果保留启动介质，根文件系统会扩展到占满该介质的可用空间。
 
-    ![Graphical wizard: install to an internal drive](../images/firstrun-gui-install.png)
+    ![图形向导：安装到内部存储](../images/firstrun-gui-install.png)
 
-    A drive with Windows also shows **Install next to Windows**. See [Next to Windows](#next-to-windows-from-the-first-run-wizard).
+    如果磁盘上有 Windows，还会显示 **Install next to Windows**（与 Windows 并存安装）。参见[通过向导配置 Windows 双启动](#next-to-windows-from-the-first-run-wizard)。
 
-2. **Confirm.** This step is for a copy to the whole drive. The copy erases all partitions and all data on the drive. Select **Erase all data**. The copy is this system as it is: the same partitions, file system and encryption. For your own partitions, keep running from the boot media and use `armbian-install`.
+2. **确认操作。** 这一步将复制到整块磁盘，擦除目标盘上的所有分区和数据。确认后选择 **Erase all data**（擦除所有数据）。向导会按原样复制系统，保留相同的分区布局、文件系统和加密设置。如果需要自定义分区，请继续从启动介质运行，并使用 `armbian-install`。
 
-    ![Graphical wizard: erase the drive](../images/firstrun-gui-erase.png)
+    ![图形向导：擦除磁盘](../images/firstrun-gui-erase.png)
 
-    **Advanced** (graphical wizard only) makes a new install instead of the copy:
+    图形向导的 **Advanced**（高级）选项会执行全新安装：
 
-    * **File system**: `ext4`, `btrfs` or `f2fs`, as the running kernel supports them.
-    * **Encryption**: an encrypted root file system. The row opens its own page. See [Encryption from the first-run wizard](#encryption-from-the-first-run-wizard).
+    * **文件系统**：可选择当前内核支持的 `ext4`、`btrfs` 或 `f2fs`。
+    * **加密**：可加密根文件系统。点击此项会打开独立页面，参见[通过首次启动向导配置加密](#encryption-from-the-first-run-wizard)。
 
-    ![Graphical wizard: Advanced install with encryption](../images/firstrun-gui-advanced.png)
+    ![图形向导：启用加密的高级安装](../images/firstrun-gui-advanced.png)
 
-3. **Wait.** First the wizard checks the drives and saves open files. Then the bar shows the copy. Do not power off.
+3. **等待完成。** 向导会先检查磁盘并保存打开的文件，然后显示复制进度。期间请勿关机。
 
-    ![Graphical wizard: copy](../images/firstrun-gui-copying.png)
+    ![图形向导：正在复制](../images/firstrun-gui-copying.png)
 
-4. **Power off.** Press **Power off**, or **Enter**. Remove the boot media, then start the computer again. The computer starts from the internal drive, and the root file system grows to the full size of the drive.
+4. **关机。** 选择 **Power off**（关机）或按 **Enter**。拔下启动介质，再开机。计算机会从内部存储启动，根文件系统会扩展到占满磁盘的可用空间。
 
-    ![Graphical wizard: copy complete](../images/firstrun-gui-copied.png)
+    ![图形向导：复制完成](../images/firstrun-gui-copied.png)
 
-After a copy, remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.
+复制完成后请在下次启动前拔下原启动介质。它和目标磁盘有相同的分区和文件系统标识。
 
-The text wizard has the same steps, without Advanced. On a live ISO, the text wizard offers encryption after the confirmation. To confirm, type `yes`:
+文本向导的步骤相同，但没有「高级」选项。从 Live ISO 启动时，文本向导会在确认后提供加密选项。输入 `yes` 确认：
 
-![Text wizard: install to an internal drive](../images/firstrun-text-install.png)
+![文本向导：安装到内部存储](../images/firstrun-text-install.png)
 
-![Text wizard: erase the drive](../images/firstrun-text-erase.png)
+![文本向导：擦除磁盘](../images/firstrun-text-erase.png)
 
-![Text wizard: copy complete](../images/firstrun-text-copied.png)
+![文本向导：复制完成](../images/firstrun-text-copied.png)
 
-On a live ISO, the wizard installs the system instead: it makes new partitions with the default file system of `armbian-install`. **Advanced** also has the file system, encryption, and the [desktop and kernel](first-boot-and-login.md#desktop-and-kernel) of the installed system. The other choice, **Try without installing**, keeps the system in memory only: all changes are lost at power-off.
+从 Live ISO 启动时，向导会重新创建分区，并使用 `armbian-install` 的默认文件系统安装。**Advanced**（高级）选项还包含文件系统、加密及目标系统的[桌面和内核](first-boot-and-login.md#desktop-and-kernel)设置。选择 **Try without installing**（试用而不安装）时，系统只在内存中运行，关机后改动会丢失。
 
-The same copy from the command line:
+也可以通过命令行执行同样的复制操作：
 
     sudo armbian-install clone --target /dev/nvme0n1 --yes
 
-### Encryption from the first-run wizard
+### 通过首次启动向导配置加密 { #encryption-from-the-first-run-wizard }
 
-Select **Encrypt Armbian**. Then select how Armbian unlocks at each start:
+选择 **Encrypt Armbian**（加密 Armbian），再选择开机时如何解锁：
 
-* **Passphrase**: type it twice. The computer asks for it at each start.
-* **No passphrase**: a key file unlocks the root at each start. This gives no protection if somebody steals the drive.
-* **Unlock with a FIDO security key ([YubiKey](https://link.amazon/B06zAnnZm))**: touch the key at each start. The option shows only while a FIDO2 key is plugged in. The passphrase fields then hide.
-* **Also log in with a touch**: on by default with a security key. The key also logs you in, unlocks the lock screen and confirms `sudo`. See [Security key](first-boot-and-login.md#security-key).
+* **Passphrase**（口令）：输入两次口令，以后每次启动都需输入。
+* **No passphrase**（无口令）：使用密钥文件自动解锁根文件系统。磁盘被盗时，此方式无法防止他人访问数据。
+* **Unlock with a FIDO security key**（用 FIDO 安全密钥解锁，例如 [YubiKey](https://link.amazon/B06zAnnZm)）：开机时触碰安全密钥。插入 FIDO2 密钥后才会出现此选项，选中后会隐藏口令输入框。
+* **Also log in with a touch**（也可触碰登录）：使用安全密钥时默认开启。也可用它登录、解锁锁屏和确认 `sudo`，参见[安全密钥](first-boot-and-login.md#security-key)。
 
-![Graphical wizard: encryption with a security key](../images/firstrun-gui-encryption.png)
+![图形向导：使用安全密钥加密](../images/firstrun-gui-encryption.png)
 
-With a security key, the install asks for touches of the key. Each prompt tells which touch it is and why:
+使用安全密钥时，安装程序会提示触碰密钥。每次提示都会说明这是第几次触碰及其用途：
 
-1. The key registers for login. This touch is only for **Also log in with a touch**.
-2. The key makes the disk key.
-3. The key confirms the disk key.
+1. 注册登录功能，仅在启用 **Also log in with a touch** 时进行。
+2. 创建磁盘密钥。
+3. 确认磁盘密钥。
 
-Touch the key when it blinks.
+密钥闪烁时请触碰它。
 
-![Graphical wizard: touch the security key](../images/firstrun-gui-touch.png)
+![图形向导：触碰安全密钥](../images/firstrun-gui-touch.png)
 
-At the end, the wizard shows a **recovery key**: 8 groups of 5 digits. The recovery key unlocks Armbian without the security key. Write it down. The wizard shows it only once. **Power off** works after you select **I wrote down the recovery key**.
+最后，向导会显示由 8 组 5 位数字组成的**恢复密钥**。没有安全密钥时可用它解锁 Armbian。恢复密钥只显示一次，请记录下来。选择 **I wrote down the recovery key**（我已记下恢复密钥）后才能关机。
 
-![Graphical wizard: recovery key](../images/firstrun-gui-recovery.png)
+![图形向导：恢复密钥](../images/firstrun-gui-recovery.png)
 
-You can also keep the recovery key on a USB stick with FAT or exFAT. Plug in the stick, then select **Write the recovery key to the USB stick**. The stick gets the file `armbian-recovery-<id>.key`. With this stick plugged in, Armbian starts without the security key. Write down the recovery key too: a new stick needs it. Keep the stick in a safe place, away from the device: it unlocks the disk.
+也可以将恢复密钥保存到采用 FAT 或 exFAT 格式的 U 盘。插入 U 盘后选择 **Write the recovery key to the USB stick**（将恢复密钥写入 U 盘），向导会生成 `armbian-recovery-<id>.key` 文件。插着这个 U 盘启动时，不需要安全密钥。请同时记下恢复密钥，以便制作新的恢复 U 盘。恢复 U 盘可以解锁磁盘，应安全存放在设备之外。
 
-![Graphical wizard: recovery key on a USB stick](../images/firstrun-gui-recovery-usb.png)
+![图形向导：将恢复密钥保存到 U 盘](../images/firstrun-gui-recovery-usb.png)
 
-In the text wizard, **Left** and **Right** select the encryption: no encryption, passphrase, or FIDO security key. The next step asks about the login with a touch.
+在文本向导中，按**左方向键**和**右方向键**选择不加密、口令或 FIDO 安全密钥。下一步会询问是否启用触碰登录。
 
-![Text wizard: encryption](../images/firstrun-text-encryption.png)
+![文本向导：加密方式](../images/firstrun-text-encryption.png)
 
-![Text wizard: log in with a touch](../images/firstrun-text-login-touch.png)
+![文本向导：触碰登录](../images/firstrun-text-login-touch.png)
 
-![Text wizard: touch the security key](../images/firstrun-text-touch.png)
+![文本向导：触碰安全密钥](../images/firstrun-text-touch.png)
 
-On the last page, press **w** to write the recovery key to the USB stick. Press **p** to power off after you wrote down the recovery key. **Enter** does not power off: a touch of a [YubiKey](https://link.amazon/B06zAnnZm) can type **Enter**.
+在最后一页，按 **w** 将恢复密钥写入 U 盘。记下恢复密钥后，按 **p** 关机。**Enter** 不会关机，因为触碰 [YubiKey](https://link.amazon/B06zAnnZm) 可能输入 **Enter**。
 
-![Text wizard: recovery key](../images/firstrun-text-recovery.png)
+![文本向导：恢复密钥](../images/firstrun-text-recovery.png)
 
-### Next to Windows (from the first-run wizard)
+### 通过向导配置 Windows 双启动 { #next-to-windows-from-the-first-run-wizard }
 
-**Install next to Windows** keeps Windows and its files. Armbian gets its own partition. Windows is not erased.
+**Install next to Windows**（与 Windows 并存安装）会保留 Windows 及其文件，并为 Armbian 分配独立分区。
 
-1. **Select the size for Armbian.** The install uses the free space first. Windows gets smaller only when the free space is not enough. Then select **Make Windows smaller** to confirm. Back up Windows first: a power cut during this step can damage Windows. If Windows cannot get smaller, the wizard tells why, for example BitLocker or Fast Startup.
-2. **Wait, then power off.** At the next start, choose Armbian or Windows in the boot menu.
+1. **选择 Armbian 所需空间。** 安装程序优先使用可用空间。只有空间不足才缩小 Windows 分区。选择 **Make Windows smaller**（缩小 Windows 分区）确认。请先备份 Windows，分区调整时断电可能损坏系统。如果分区无法缩小，向导会给出原因，例如 BitLocker 或快速启动。
+2. **等待完成并关机。** 下次开机时可在启动菜单选择 Armbian 或 Windows。
 
-If the drive has an earlier Linux install, the first page also offers **Replace the Linux on** the drive. Armbian then goes in place of its partitions. Windows does not change.
+如果磁盘上已有 Linux，第一页还会提供 **Replace the Linux on**（替换磁盘上的 Linux）。Armbian 会替换原有 Linux 分区，Windows 保持不变。
 
-**Advanced** is available here too.
+这里也提供 **Advanced**（高级）选项。
 
-## Boot modes
+## 启动模式 { #boot-modes }
 
-The installer offers each mode only when the hardware and the bootloader support it.
+安装程序只提供当前硬件和引导加载程序均支持的模式。
 
-| Mode | Target disk | Result |
+| 模式 | 目标磁盘 | 安装结果 |
 |---|---|---|
-| `emmc` | eMMC or SD | Bootloader and system on this device. |
-| `sd` | any | Bootloader stays on the current media. The system goes to the target disk. Keep the current media in the board. |
-| `split-emmc` | NVMe, SATA, USB | Erases the internal eMMC and the target disk. Bootloader and `/boot` on the eMMC. System on the target disk. The rest of the eMMC mounts at `/emmc_storage`. |
-| `mtd` | NVMe, SATA, USB, UFS | The installer writes the bootloader to SPI flash. Full system on the target disk. |
-| `spi` | NVMe, SATA, USB | The bootloader is already in the on-board SPI flash, for example on the SpacemiT K3. Full system on the target disk. The installer does not change the SPI flash. |
-| `standalone` | NVMe, SATA, USB | The current bootloader can load `/boot` from the target disk. Full system on the target disk. The installer does not change the current media. |
-| `ufs` | UFS | Bootloader on the UFS boot LU. System on the UFS disk. |
-| `native` | any | Self-contained install for boards without U-Boot, for example Raspberry Pi. |
-| `uefi` | any | UEFI install with GRUB. |
-| `bios` | any | Legacy BIOS install with GRUB. |
-| `uefi-dualboot` | disk with Windows | Install next to Windows 10 or 11. See [Dual-boot with Windows](#dual-boot-with-windows). |
+| `emmc` | eMMC 或 SD 卡 | 引导加载程序和系统都放在此设备上。 |
+| `sd` | 任意支持的磁盘 | 引导加载程序留在当前介质，系统放在目标磁盘。请保留当前介质。 |
+| `split-emmc` | NVMe、SATA、USB | 擦除内部 eMMC 和目标磁盘。引导加载程序与 `/boot` 位于 eMMC，系统位于目标磁盘，eMMC 剩余空间挂载到 `/emmc_storage`。 |
+| `mtd` | NVMe、SATA、USB、UFS | 将引导加载程序写入 SPI 闪存，把完整系统安装到目标磁盘。 |
+| `spi` | NVMe、SATA、USB | 引导加载程序已位于板载 SPI 闪存，例如 SpacemiT K3。完整系统在目标磁盘，安装程序不改 SPI 闪存。 |
+| `standalone` | NVMe、SATA、USB | 当前引导加载程序可从目标磁盘加载 `/boot`。完整系统在目标磁盘，当前介质保持原样。 |
+| `ufs` | UFS | 引导加载程序在 UFS 启动逻辑单元（LU）中，系统在 UFS 磁盘上。 |
+| `native` | 任意支持的磁盘 | 为 Raspberry Pi 等不使用 U-Boot 的板型提供独立安装。 |
+| `uefi` | 任意支持的磁盘 | 使用 GRUB 的 UEFI 安装。 |
+| `bios` | 任意支持的磁盘 | 使用 GRUB 的传统 BIOS 安装。 |
+| `uefi-dualboot` | 已安装 Windows 的磁盘 | 与 Windows 10 或 11 并存安装。参见[与 Windows 双启动](#dual-boot-with-windows)。 |
 
-For boards with SPI flash and an NVMe disk, `mtd` or `spi` is the recommended mode. The board then does not need the SD card.
+开发板具备 SPI 闪存和 NVMe 磁盘时，推荐使用 `mtd` 或 `spi`，此后无需保留 SD 卡。
 
-## File systems
+## 文件系统 { #file-systems }
 
-* `ext4`: the default. Select it if you are not sure.
-* `btrfs`: copy-on-write, compression and snapshots. The installer creates the root subvolume `@` and installs `armbian-snapshots`.
-* `f2fs`: a file system for flash storage.
+* `ext4`：默认选项。不确定时请选择它。
+* `btrfs`：支持写时复制、压缩和快照。安装程序会创建根子卷 `@` 并安装 `armbian-snapshots`。
+* `f2fs`：适用于闪存存储的文件系统。
 
-The installer shows `btrfs` and `f2fs` only when the running kernel supports them. U-Boot cannot read `btrfs`, `f2fs` or an encrypted root. For these roots, the installer adds a small `ext4` `/boot` partition.
+当前内核支持时才会显示 `btrfs` 和 `f2fs`。这里的 U-Boot 启动方案不能直接读取 `btrfs`、`f2fs` 或加密的根文件系统。采用这些根文件系统时，安装程序会添加一个小型 `ext4` `/boot` 分区。
 
-## Encrypted root (LUKS)
+## 加密根文件系统（LUKS） { #encrypted-root-luks }
 
-The installer can encrypt the root file system with LUKS. `/boot` stays on its own unencrypted partition. The `sd` mode does not support encryption.
+安装程序可使用 LUKS 加密根文件系统。`/boot` 仍位于独立的未加密分区。`sd` 模式不支持加密。
 
-Select how the root unlocks at boot:
+选择启动时根文件系统的解锁方式：
 
-* **passphrase**: type the passphrase on the console.
-* **ssh**: type the passphrase on the console or over SSH. The initramfs runs dropbear on port 2022 by default. Put your public key in `/root/.ssh/authorized_keys` first.
-* **key**: a touch of a FIDO2 security key, for example a [YubiKey](https://link.amazon/B06zAnnZm), unlocks the root. A recovery key unlocks the root without the security key. The installer shows this option only when the system supports it. Plug in the key before you select it.
-* **auto**: a keyfile in `/boot` unlocks the root. This option gives no protection if somebody steals the disk.
+* **passphrase**：在控制台输入口令。
+* **ssh**：在控制台或通过 SSH 输入口令。initramfs 中的 Dropbear 默认监听 2022 端口。请先将公钥写入 `/root/.ssh/authorized_keys`。
+* **key**：触碰 FIDO2 安全密钥（例如 [YubiKey](https://link.amazon/B06zAnnZm)）解锁。没有安全密钥时，可用恢复密钥解锁。系统支持时才会显示这一选项，请在选择前插入安全密钥。
+* **auto**：用 `/boot` 中的密钥文件解锁。磁盘被盗时，此方式无法防止他人访问数据。
 
-![Select the unlock method](../images/armbian-install-unlock.png)
+![选择解锁方式](../images/armbian-install-unlock.png)
 
-With **key**, the install asks for two touches of the key:
+选择 **key** 后，安装程序会要求触碰安全密钥两次：
 
-![Touch the security key](../images/armbian-install-touch.png)
+![触碰安全密钥](../images/armbian-install-touch.png)
 
-At the end, the installer shows the recovery key: 8 groups of 5 digits. Write it down.
+最后会显示由 8 组 5 位数字组成的恢复密钥。请记下它。
 
-![The recovery key](../images/armbian-install-recovery.png)
+![恢复密钥](../images/armbian-install-recovery.png)
 
-Then the installer offers to write a recovery key file to a USB stick with FAT or exFAT. At boot, this stick unlocks the root without the security key. Keep the stick safe. Select **Cancel** to skip.
+随后可以把恢复密钥写入 FAT 或 exFAT 格式的 U 盘。用该 U 盘可以在没有安全密钥时解锁根文件系统。请妥善保管它。选择 **Cancel**（取消）可跳过。
 
-![Write the recovery key file to a USB stick](../images/armbian-install-recovery-usb.png)
+![将恢复密钥文件写入 U 盘](../images/armbian-install-recovery-usb.png)
 
-On the command line, plug in the key and add `--security-key`. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With `--autounlock`, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.
+使用命令行安装时，插入密钥并添加 `--security-key`。安装程序会要求触碰两次，然后显示恢复密钥。如果使用 `--autounlock`，只能用安全密钥或恢复密钥解锁。如果设置了口令，口令也仍有效。
 
     sudo armbian-install --target /dev/nvme0n1 --boot uefi --fs ext4 --encrypt --autounlock --security-key --yes
 
-`--recovery-key-file FILE` writes the recovery key to `FILE` instead of the screen.
+使用 `--recovery-key-file FILE` 可把恢复密钥写入 `FILE`，而不显示在屏幕上。
 
-To add a security key to an encrypted system later, run `sudo armbian-security-key enroll-disk`. It also prints a recovery key. An encrypted image shares its LUKS volume key with all copies of the image. Then a security key adds no protection: renew the volume key first with **LUKS re-key** in `armbian-config`. An install from the wizard or from `armbian-install` makes a new volume key.
+如果要为现有加密系统添加安全密钥，请运行 `sudo armbian-security-key enroll-disk`，该命令也会输出恢复密钥。由同一加密镜像生成的副本共用一个 LUKS 卷密钥。添加安全密钥无法消除共用卷密钥的风险，请先用 `armbian-config` 的 **LUKS re-key** 更新卷密钥。通过首次启动向导或 `armbian-install` 安装时会生成新卷密钥。
 
-### A lost security key, recovery key or recovery stick
+### 遗失安全密钥、恢复密钥或恢复 U 盘 { #a-lost-security-key-recovery-key-or-recovery-stick }
 
-A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sdX2` is the LUKS partition of the root.
+遗失的密钥或 U 盘仍可解锁磁盘，请撤销相应凭据。以下命令中的 `/dev/sdX2` 代表根文件系统所在的 LUKS 分区。
 
-* **Recovery stick**: write a new stick. The new stick revokes the older ones. The command asks for the recovery key.
+* **恢复 U 盘**：制作新的恢复 U 盘，这会撤销旧 U 盘。命令会要求输入恢复密钥。
 
         sudo armbian-install --api recovery-usb --luks /dev/sdX2 --usb /dev/sdY1
 
-* **Recovery key**: touch the security key. The command prints a new recovery key and removes the slot of the old one.
+* **恢复密钥**：按提示触碰安全密钥。命令会输出新的恢复密钥，并移除旧恢复密钥所在的槽位。
 
         sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
 
-    Write down the new recovery key before you close the output. It has letters, not digits. The installer and `armbian-security-key enroll-disk` mark the slot of the digit recovery key, so the command also removes it.
+    关闭输出前，请记下新的恢复密钥。新密钥使用字母。安装程序和 `armbian-security-key enroll-disk` 会对数字恢复密钥的槽位作标记，因此该命令也会移除它。
 
-    Check the result. The list shows one `recovery` slot, the new one:
+    检查输出，列表应只显示一个 `recovery` 槽位，即刚创建的槽位：
 
         sudo systemd-cryptenroll /dev/sdX2
 
-    If you have a copy of the old recovery key, also check that it fails:
+    如果手头有旧恢复密钥，也请确认它已无法解锁：
 
         sudo cryptsetup open --test-passphrase /dev/sdX2
 
-* **Security key**:
+* **安全密钥**：
 
-    1. Check the recovery key first. Type it at the prompt. No message means it works.
+    1. 先验证恢复密钥。按提示输入密钥，没有输出即表示验证通过。
 
             sudo cryptsetup open --test-passphrase /dev/sdX2
 
-    2. Remove the security keys of the disk. The command removes all of them, and asks for no key.
+    2. 移除该磁盘登记的安全密钥。该命令会移除所有安全密钥条目，不要求输入密钥。
 
             sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
 
-    3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one. Write down the new recovery key before you close the output.
+    3. 插入并登记新安全密钥。命令会要求输入恢复密钥，生成新的恢复密钥并撤销旧密钥。关闭输出前请记下新的恢复密钥。
 
             sudo armbian-security-key enroll-disk
 
-        Check that the old recovery key from step 1 fails. Type it at the prompt. An error means it no longer unlocks the disk.
+        确认第 1 步中的旧恢复密钥已失效。在提示中输入旧密钥，出现错误表示它已无法解锁磁盘。
 
             sudo cryptsetup open --test-passphrase -v /dev/sdX2
 
-        If it still unlocks, the output names its slot, for example `Key slot 1 unlocked`. Remove only this slot. Do not use `--wipe-slot=recovery` here: it also removes the new recovery key.
+        如果仍可解锁，输出会指出槽位，例如 `Key slot 1 unlocked`。只删除这个槽位。此处不要用 `--wipe-slot=recovery`，否则新恢复密钥也会被移除。
 
             sudo systemd-cryptenroll --wipe-slot=1 /dev/sdX2
 
-    4. Remove the login with a touch for each user. Then enroll the new key.
+    4. 移除每位用户原有的触碰登录，再登记新密钥。
 
             sudo armbian-security-key remove-login jane
             sudo armbian-security-key enroll-login jane
 
-    5. Remove the SSH keys of the lost key from `~/.ssh/authorized_keys` and from GitHub.
+    5. 从 `~/.ssh/authorized_keys` 和 GitHub 中删除遗失密钥对应的 SSH 公钥。
 
-## Dual-boot with Windows
+## 与 Windows 双启动 { #dual-boot-with-windows }
 
-On UEFI systems, the installer offers `uefi-dualboot` when the disk holds Windows. Windows stays on the disk, and GRUB lets you select the system at boot.
+在 UEFI 系统上，如果目标盘装有 Windows，安装程序会提供 `uefi-dualboot`。Windows 会保留在磁盘上，开机时可以用 GRUB 选择系统。
 
-* The installer uses free space first. Then it shrinks the Windows partition.
-* The installer can also replace the partitions of an earlier Linux install.
-* BitLocker volumes cannot shrink. Run `manage-bde -off C:` in Windows and wait for the decryption to complete.
-* Disable Fast Startup and hibernation in Windows.
+* 安装程序会先使用空闲空间，必要时再缩小 Windows 分区。
+* 也可以替换以前安装的 Linux 分区。
+* 无法缩小启用 BitLocker 的卷。如需缩小，请在 Windows 中运行 `manage-bde -off C:` 并等解密完成。
+* 在 Windows 中关闭快速启动和休眠。
 
-![Dual-boot with Windows](../images/armbian-install-dualboot-mode.png)
+![与 Windows 双启动](../images/armbian-install-dualboot-mode.png)
 
-## Bootloader only
+## 只安装引导加载程序 { #bootloader-only }
 
-Use this option to install or update U-Boot without a change to the system. Select **Flash / update the bootloader only** in the first menu, or use the command line:
+此选项用于安装或更新 U-Boot，系统本身保持不变。请在第一个菜单中选择 **Flash / update the bootloader only**（只写入或更新引导加载程序），也可以用命令行：
 
-![Flash the bootloader only](../images/armbian-install-bootloader.png)
+![只写入引导加载程序](../images/armbian-install-bootloader.png)
 
     sudo armbian-install bootloader --target mtd --yes            # SPI flash
     sudo armbian-install bootloader --target ufs --yes            # UFS boot LU
     sudo armbian-install bootloader --target /dev/mmcblk1 --yes   # SD or eMMC
 
-## Non-interactive install
+## 非交互安装 { #non-interactive-install }
 
-Use command line options for scripts or for installs over SSH. The installer changes the disk only with `--yes`.
+可以在脚本或通过 SSH 安装时使用命令行选项。仅当传入 `--yes` 时，安装程序才会写入磁盘。
 
     sudo armbian-install --target /dev/nvme0n1 --boot spi --fs ext4 --yes
 
-Encrypted NVMe install. The installer asks for the passphrase:
+以下示例安装到加密的 NVMe 存储。安装程序会提示输入口令：
 
     sudo armbian-install --target /dev/nvme0n1 --boot spi --fs ext4 --encrypt --yes
 
-Dual-boot with 32 GiB for Armbian:
+以下示例配置双启动，为 Armbian 分配 32 GiB：
 
     sudo armbian-install --target /dev/nvme0n1 --boot uefi-dualboot --fs ext4 --size 32 --yes
 
-Run `armbian-install --help` for all options. The installer writes its log to `/var/log/armbian-install.log`.
+运行 `armbian-install --help` 查看全部选项。安装日志写入 `/var/log/armbian-install.log`。
 
 ---
 
-**Previous:** [First steps after login](first-steps.md)
+**上一篇：** [登录后的配置](first-steps.md)
 
-**Next:** [Keeping Armbian up to date](updating.md)
+**下一篇：** [更新系统](updating.md)
 
-Back to the [Getting Started](index.md) overview.
+返回[入门指南](index.md)概览。

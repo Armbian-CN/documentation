@@ -1,48 +1,47 @@
 ---
-title: Getting Started
-seo_title: "Armbian getting started: flash, boot & update"
-description: "Step-by-step guide to running Armbian on a single-board computer: choose an image, write it to media, first boot and login, then install and keep it updated."
+title: 入门指南
+seo_title: "Armbian 入门：写入镜像、启动与更新"
+description: "了解如何在单板计算机上运行 Armbian，包括选择和写入镜像、首次启动和登录、安装以及更新系统。"
 ---
-# Armbian Getting Started Guide
+# Armbian 入门指南 { #armbian-getting-started-guide }
 
-Before you start, please make sure you have:
+开始之前，请准备：
 
-- a proper power supply according to the board manufacturer's requirements <!-- TODO: link to power issues -->
-- a reliable SD card — at least Class 10, A1-rated or better ([how to choose one](sd-cards.md))
+- 符合开发板厂商要求的电源。 <!-- TODO: link to power issues -->
+- 可靠的 SD 卡，至少达到 Class 10 和 A1 等级。参见[如何选择 SD 卡](sd-cards.md)。
 
-You will also need an existing operating system and an SD card writer tool. We recommend using **[Armbian Imager](https://imager.armbian.com/)** — the official Armbian flashing tool.
+还需要一台已有操作系统的电脑，以及 SD 卡写入工具。推荐使用官方的 **[Armbian Imager](https://imager.armbian.com/)**。
 
-![Armbian Imager workflow](../images/armbian-imager-ani.gif)
+![Armbian Imager 操作流程](../images/armbian-imager-ani.gif)
 
-Armbian Imager is a **lightweight, native flashing tool** that supports both **selecting and downloading an Armbian image before flashing**, as well as **flashing an already downloaded image**.
+Armbian Imager 是一款轻量的原生写入工具。你可以用它选择并下载镜像后直接写入，也可以写入已下载的镜像。
 
 !!! warning
 
-    Most boot and stability problems come from the **SD card** or the **power supply**, not the board — in over 95% of cases. Use a good, reliable, fast card and verify it before you rely on it. See [**Choosing an SD card**](sd-cards.md) for what to buy (A1/A2 explained), which brands qualify, how to avoid counterfeits, and how to check a card with F3 or H2testw.
+    据上游文档估计，超过 95% 的启动和稳定性问题与 **SD 卡**或**电源**有关。请选择可靠的高速卡并在使用前验证。参见[**选择 SD 卡**](sd-cards.md)，了解 A1/A2 等级、选购建议、假卡辨别，以及如何用 F3 或 H2testw 测试。
 
 
-!!! tip "New users"
+!!! tip "新用户"
 
-    Some users might find it easier to follow this video tutorial.
+    可以结合下面的视频教程学习。
 
     <iframe width="607" height="342" src="https://www.youtube.com/embed/hFrdyLc4g50" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-    Some word of advice, though. The video has been created a few years ago. You might therefore find differences between this video and our current site. So, in doubt, also follow the sections below while watching the video.
+    视频录制时间较早，界面和本站目前的内容可能有所不同。遇到差异时，请对照下列步骤。
 
 
-## The steps
+## 操作步骤 { #the-steps }
 
-This guide is split into stages. Work through them in order, or jump
-straight to the one you need.
+可以按顺序完成各步骤，也可以直接跳到所需小节。
 
-1. **[Choosing an Armbian image](choosing-an-image.md)** — Debian or Ubuntu, minimal, server or desktop, and which kernel branch.
-2. **[Writing the image to media](writing-the-image.md)** — Armbian Imager to an SD card, or straight to eMMC, UFS or SPI.
-3. **[First boot and login](first-boot-and-login.md)** — Power up, set the root password, create your user, get on the network.
-4. **[First steps after login](first-steps.md)** — `armbian-config` for the basics, then preconfigured software titles.
-5. **[Installing to internal storage](install-to-internal-storage.md)** — `armbian-install` moves the system off the SD card.
-6. **[Keeping Armbian up to date](updating.md)** — `armbian-upgrade` for the OS, `armbian-install` for the boot loader.
-7. **[If something goes wrong](troubleshooting.md)** — When a step fails, and how to report a real bug.
+1. **[选择镜像](choosing-an-image.md)**：选择 Debian 或 Ubuntu、镜像类型和内核分支。
+2. **[写入镜像](writing-the-image.md)**：使用 Armbian Imager 写入 SD 卡，或直接写入 eMMC、UFS 或 SPI 存储。
+3. **[首次启动与登录](first-boot-and-login.md)**：开机，设置 root 密码，创建用户并连接网络。
+4. **[登录后的配置](first-steps.md)**：使用 `armbian-config` 配置系统并安装预配置的软件。
+5. **[安装到内部存储](install-to-internal-storage.md)**：用 `armbian-install` 将系统从 SD 卡迁移到内部存储。
+6. **[更新系统](updating.md)**：使用 `armbian-upgrade` 更新系统软件包，使用 `armbian-install` 更新引导加载程序。
+7. **[遇到问题怎么办](troubleshooting.md)**：了解如何排查故障、报告缺陷。
 
-Start with **[Choosing an Armbian image](choosing-an-image.md)**.
+请从**[选择镜像](choosing-an-image.md)**开始。
 
-Do not have a board yet? You can [try an image in QEMU first](/build-framework/testing-with-qemu/) and check that it boots before you flash anything.
+如果手边还没有开发板，可以[先在 QEMU 中试用镜像](/build-framework/testing-with-qemu/)，确认能启动后再写入设备。

@@ -2,7 +2,7 @@
 
 翻译分支为 `main-cn-v2`，上游基线为 `7078ced`。
 
-共 **181** 篇，未开始 **174** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **7** 篇。
+共 **181** 篇，未开始 **167** 篇，进行中 **0** 篇，待校对 **0** 篇，已完成 **14** 篇。
 
 开始翻译时，将对应页面标为「进行中」并填写开始日期。交付初稿后标为「待校对」。完成技术校对与构建验证后标为「已完成」，填写完成日期。每次修改后同步更新汇总。
 
@@ -59,22 +59,22 @@
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/index.md) | Armbian OS | 简介 | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/index.md) | Armbian OS | 简介 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已对照上游核对产品定位、支持等级和链接 |
 
 ### 入门指南
 
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [`index.md`](docs/getting-started/index.md) | Armbian Getting Started Guide | 概览 | 未开始 | — | — | `7078ced` | — |
-| [`armbian-vs-debian-and-ubuntu.md`](docs/getting-started/armbian-vs-debian-and-ubuntu.md) | Armbian vs Debian & Ubuntu | Armbian 与 Debian、Ubuntu | 未开始 | — | — | `7078ced` | — |
+| [`index.md`](docs/getting-started/index.md) | Armbian Getting Started Guide | 概览 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对入门顺序、术语和各步骤链接 |
+| [`armbian-vs-debian-and-ubuntu.md`](docs/getting-started/armbian-vs-debian-and-ubuntu.md) | Armbian vs Debian & Ubuntu | Armbian 与 Debian、Ubuntu | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对技术术语、比较表和交叉链接，未重新跑硬件测试 |
 | [`choosing-an-image.md`](docs/getting-started/choosing-an-image.md) | Choosing an image | 选择镜像 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已校对分支、版本和镜像校验说明，未下载镜像实测签名 |
 | [`sd-cards.md`](docs/getting-started/sd-cards.md) | Choosing an SD card | 选择 SD 卡 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已校对速度等级与选卡建议，未做读写实测 |
 | [`writing-the-image.md`](docs/getting-started/writing-the-image.md) | Writing the image to your media | 写入镜像 | 已完成 | 2026-12-30 | 2026-12-31 | `7078ced` | 术语和步骤已核对，EDL 线缆说明已按厂商文档修订，未做板卡实测 |
 | [`first-boot-and-login.md`](docs/getting-started/first-boot-and-login.md) | First boot and login | 首次启动与登录 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已校对向导步骤、按键和命令，未在实机运行向导 |
 | [`first-steps.md`](docs/getting-started/first-steps.md) | First steps | 登录后的配置 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已校对系统配置和软件分类，与中文版导航名称对照 |
-| [`install-to-internal-storage.md`](docs/getting-started/install-to-internal-storage.md) | Installing to internal storage | 安装到内部存储 | 未开始 | — | — | `7078ced` | — |
-| [`updating.md`](docs/getting-started/updating.md) | Keeping the system up to date | 更新系统 | 未开始 | — | — | `7078ced` | — |
-| [`troubleshooting.md`](docs/getting-started/troubleshooting.md) | If something goes wrong | 遇到问题怎么办 | 未开始 | — | — | `7078ced` | — |
+| [`install-to-internal-storage.md`](docs/getting-started/install-to-internal-storage.md) | Installing to internal storage | 安装到内部存储 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对擦除警告、目标盘、双启动、加密、恢复步骤和命令，未在实机执行 |
+| [`updating.md`](docs/getting-started/updating.md) | Keeping the system up to date | 更新系统 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已校对更新、冻结与跨版本升级说明，未在实机执行 |
+| [`troubleshooting.md`](docs/getting-started/troubleshooting.md) | If something goes wrong | 遇到问题怎么办 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对调试命令及上传说明，未实际上传日志 |
 
 ### 高级用法
 
@@ -87,7 +87,7 @@
 | 页面 | 原文标题 | 中文标题 | 状态 | 开始日期 | 完成日期 | 对应上游版本 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [`troubleshooting.md`](docs/user-guide/troubleshooting.md) | Hardware troubleshooting guide | 故障排除与恢复 | 已完成 | 2026-12-30 | 2026-12-31 | `7078ced` | 已更正 NetworkManager 路径并统一写入工具建议，旧版恢复命令未实测 |
-| [`faq.md`](docs/user-guide/faq.md) | Frequently asked questions | 常见问题 | 未开始 | — | — | `7078ced` | — |
+| [`faq.md`](docs/user-guide/faq.md) | Frequently asked questions | 常见问题 | 已完成 | 2026-12-31 | 2026-12-31 | `7078ced` | 已核对支援等级、日志、更新与跨版本升级说明 |
 
 ---
 
