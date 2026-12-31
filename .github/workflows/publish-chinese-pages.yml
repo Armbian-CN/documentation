@@ -2,7 +2,7 @@ name: Publish Chinese documentation
 
 on:
   push:
-    branches: [main-cn-v2]
+    branches: [main-cn]
   workflow_dispatch:
 
 permissions: {}
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'Armbian-CN/documentation' && github.ref == 'refs/heads/main-cn-v2'
+    if: github.repository == 'Armbian-CN/documentation' && github.ref == 'refs/heads/main-cn'
     runs-on: ubuntu-latest
     permissions:
       contents: read

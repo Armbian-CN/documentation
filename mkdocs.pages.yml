@@ -3,7 +3,7 @@ INHERIT: mkdocs.yml
 site_url: !ENV [PAGES_SITE_URL, 'https://armbian-cn.github.io/documentation/']
 repo_url: https://github.com/Armbian-CN/documentation
 repo_name: Armbian-CN/documentation
-edit_uri: edit/main-cn-v2/docs/
+edit_uri: edit/main-cn/docs/
 
 hooks:
   - tools/pages-paths.py
