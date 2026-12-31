@@ -1,0 +1,58 @@
+name: Publish Chinese documentation
+
+on:
+  push:
+    branches: [main-cn-v2]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: chinese-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Armbian-CN/documentation' && github.ref == 'refs/heads/main-cn-v2'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Read Pages settings
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build documentation
+        env:
+          PAGES_SITE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: |
+          python -m pip install -r requirements.txt
+          python -m mkdocs build --strict --config-file mkdocs.pages.yml --site-dir site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
