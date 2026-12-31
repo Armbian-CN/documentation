@@ -82,7 +82,7 @@ extra_css:
 extra:
   analytics:
     provider: google
-    property: UA-284946-9
+    property: G-2RVVZZDGEG
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/armbian
