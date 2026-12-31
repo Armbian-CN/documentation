@@ -34,8 +34,10 @@ jobs:
 
       - name: Build documentation
         env:
-          PAGES_SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
+          PAGES_BASE_URL="${PAGES_BASE_URL%/}"
+          export PAGES_SITE_URL="${PAGES_BASE_URL/#http:/https:}/"
           python -m pip install -r requirements.txt
           python -m mkdocs build --strict --config-file mkdocs.pages.yml --site-dir site
 
